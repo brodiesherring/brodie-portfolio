@@ -54,7 +54,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
               </div>
             </div>
             <p className="text-apple-gray mb-4">
-              {project.description}
+              Mapped end-to-end customer journeys for key pharmacy personas, designing targeted automations that made our marketing more relevant and scalable.
             </p>
           </div>
           <div className="ml-4">
