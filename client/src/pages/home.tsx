@@ -157,7 +157,6 @@ export default function Home() {
   return (
     <div className="bg-apple-light min-h-screen">
       <HeroSection />
-
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16 text-apple-dark">
@@ -176,12 +175,9 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-apple-gray">
-            © 2024 Alex Morgan. Product Designer.
-          </p>
+          <p className="text-apple-gray">© 2025 Brodie Sherring. AI & Automation.</p>
         </div>
       </footer>
       {/* Vapi AI Widget */}
