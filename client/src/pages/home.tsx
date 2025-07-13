@@ -64,8 +64,8 @@ export default function Home() {
       title: "EcoShop Platform Redesign",
       subtitle: "E-commerce Web Design • 2024",
       description: "Complete redesign of an eco-friendly e-commerce platform, focusing on sustainability messaging and streamlined checkout experience.",
-      challenge: "The existing platform had a 70% cart abandonment rate and failed to effectively communicate the brand's sustainability mission to environmentally conscious consumers.",
-      solution: "Redesigned the entire user journey with sustainability at the core, implementing trust signals and a frictionless checkout process.",
+      challenge: "Manually personalising outreach was slow, inconsistent, and couldn’t scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
+      solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for every prospect in seconds.",
       improvements: [
         "Simplified 3-step checkout process",
         "Carbon footprint calculator for each product",
