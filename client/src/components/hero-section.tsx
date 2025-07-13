@@ -19,10 +19,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        >
-          I'm Alex Morgan, a product designer with 5+ years of experience creating intuitive, 
-          user-centered digital products for startups and Fortune 500 companies.
-        </motion.p>
+        >I'm Brodie Sherring, a systems thinker who loves solving messy, real-world problems. Over a decade in retail and e-comm, I’ve blended AI, automation and data to build tools that cut out the busywork and keep brands moving forward.</motion.p>
       </div>
     </section>
   );
