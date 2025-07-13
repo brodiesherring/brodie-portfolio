@@ -88,6 +88,9 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                 {project.showVapiWidget && (
                   <div className="mb-6">
                     <h4 className="font-semibold mb-4 text-apple-dark">Interactive AI Assistant</h4>
+                    <div className="bg-red-100 border border-red-300 p-4 mb-4 text-red-800 rounded-lg">
+                      DEBUG: Widget should appear here - showVapiWidget is {String(project.showVapiWidget)}
+                    </div>
                     <ChatWidget />
                   </div>
                 )}
