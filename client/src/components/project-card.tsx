@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Check } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { useEffect, useRef } from "react";
+import ChatWidget from "./chat-widget";
 
 interface Project {
   id: string;
@@ -36,36 +36,6 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps) {
-  const vapiRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (project.showVapiWidget && isExpanded && vapiRef.current) {
-      // Create the vapi-widget element
-      const vapiWidget = document.createElement('vapi-widget');
-      vapiWidget.setAttribute('mode', 'chat');
-      vapiWidget.setAttribute('theme', 'light');
-      vapiWidget.setAttribute('base-color', '#ffffff');
-      vapiWidget.setAttribute('accent-color', '#14B8A6');
-      vapiWidget.setAttribute('button-base-color', '#000000');
-      vapiWidget.setAttribute('button-accent-color', '#ffffff');
-      vapiWidget.setAttribute('radius', 'large');
-      vapiWidget.setAttribute('size', 'full');
-      vapiWidget.setAttribute('position', 'bottom-right');
-      vapiWidget.setAttribute('main-label', 'TALK WITH AI');
-      vapiWidget.setAttribute('start-button-text', 'Start');
-      vapiWidget.setAttribute('end-button-text', 'End Call');
-      vapiWidget.setAttribute('require-consent', 'true');
-      vapiWidget.setAttribute('local-storage-key', 'vapi_widget_consent');
-      vapiWidget.setAttribute('show-transcript', 'true');
-      vapiWidget.setAttribute('public-key', 'c642ebce-d59c-4d12-8c75-3a970261bd13');
-      vapiWidget.setAttribute('assistant-id', 'e4003728-49d8-4140-9a1e-44668cf745e1');
-      
-      // Clear and append the widget
-      vapiRef.current.innerHTML = '';
-      vapiRef.current.appendChild(vapiWidget);
-    }
-  }, [project.showVapiWidget, isExpanded]);
-
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <div 
@@ -118,9 +88,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                 {project.showVapiWidget && (
                   <div className="mb-6">
                     <h4 className="font-semibold mb-4 text-apple-dark">Interactive AI Assistant</h4>
-                    <div className="bg-gray-50 rounded-xl p-4">
-                      <div ref={vapiRef} className="min-h-[200px]"></div>
-                    </div>
+                    <ChatWidget />
                   </div>
                 )}
                 
