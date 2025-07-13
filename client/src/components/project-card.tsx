@@ -51,32 +51,52 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
   }, [project.showVapiWidget]);
 
   const openVapiChat = () => {
-    // Create the vapi widget dynamically when button is clicked
+    console.log('Button clicked - attempting to open Vapi chat');
+    
+    // Check if the Vapi script is loaded
+    const scriptLoaded = document.querySelector('script[src*="vapi"]');
+    console.log('Vapi script found:', scriptLoaded);
+    
+    // Remove existing widget if any
     const existingWidget = document.querySelector('vapi-widget');
     if (existingWidget) {
+      console.log('Removing existing widget');
       existingWidget.remove();
     }
 
-    const vapiWidget = document.createElement('vapi-widget');
-    vapiWidget.setAttribute('public-key', 'c642ebce-d59c-4d12-8c75-3a970261bd13');
-    vapiWidget.setAttribute('assistant-id', 'e4003728-49d8-4140-9a1e-44668cf745e1');
-    vapiWidget.setAttribute('mode', 'chat');
-    vapiWidget.setAttribute('theme', 'light');
-    vapiWidget.setAttribute('base-color', '#ffffff');
-    vapiWidget.setAttribute('accent-color', '#14B8A6');
-    vapiWidget.setAttribute('button-base-color', '#000000');
-    vapiWidget.setAttribute('button-accent-color', '#ffffff');
-    vapiWidget.setAttribute('radius', 'large');
-    vapiWidget.setAttribute('size', 'full');
-    vapiWidget.setAttribute('position', 'bottom-right');
-    vapiWidget.setAttribute('main-label', 'TALK WITH AI');
-    vapiWidget.setAttribute('start-button-text', 'Start');
-    vapiWidget.setAttribute('end-button-text', 'End Call');
-    vapiWidget.setAttribute('require-consent', 'true');
-    vapiWidget.setAttribute('local-storage-key', 'vapi_widget_consent');
-    vapiWidget.setAttribute('show-transcript', 'true');
+    try {
+      const vapiWidget = document.createElement('vapi-widget');
+      vapiWidget.setAttribute('public-key', 'c642ebce-d59c-4d12-8c75-3a970261bd13');
+      vapiWidget.setAttribute('assistant-id', 'e4003728-49d8-4140-9a1e-44668cf745e1');
+      vapiWidget.setAttribute('mode', 'chat');
+      vapiWidget.setAttribute('theme', 'light');
+      vapiWidget.setAttribute('base-color', '#ffffff');
+      vapiWidget.setAttribute('accent-color', '#14B8A6');
+      vapiWidget.setAttribute('button-base-color', '#000000');
+      vapiWidget.setAttribute('button-accent-color', '#ffffff');
+      vapiWidget.setAttribute('radius', 'large');
+      vapiWidget.setAttribute('size', 'full');
+      vapiWidget.setAttribute('position', 'bottom-right');
+      vapiWidget.setAttribute('main-label', 'TALK WITH AI');
+      vapiWidget.setAttribute('start-button-text', 'Start');
+      vapiWidget.setAttribute('end-button-text', 'End Call');
+      vapiWidget.setAttribute('require-consent', 'true');
+      vapiWidget.setAttribute('local-storage-key', 'vapi_widget_consent');
+      vapiWidget.setAttribute('show-transcript', 'true');
 
-    document.body.appendChild(vapiWidget);
+      console.log('Created widget element:', vapiWidget);
+      document.body.appendChild(vapiWidget);
+      console.log('Widget appended to body');
+      
+      // Check if widget was actually added
+      setTimeout(() => {
+        const addedWidget = document.querySelector('vapi-widget');
+        console.log('Widget in DOM after timeout:', addedWidget);
+      }, 1000);
+      
+    } catch (error) {
+      console.error('Error creating Vapi widget:', error);
+    }
   };
 
   return (
