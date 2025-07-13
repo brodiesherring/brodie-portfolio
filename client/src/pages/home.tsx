@@ -25,6 +25,7 @@ interface Project {
   icon: React.ReactNode;
   accentColor: string;
   miroEmbedUrl?: string;
+  showVapiWidget?: boolean;
 }
 
 export default function Home() {
@@ -55,7 +56,8 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-blue-50 to-purple-50",
-      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970"
+      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970",
+      showVapiWidget: true
     },
     {
       id: "ecommerce-redesign",

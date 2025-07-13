@@ -25,6 +25,7 @@ interface Project {
   icon: React.ReactNode;
   accentColor: string;
   miroEmbedUrl?: string;
+  showVapiWidget?: boolean;
 }
 
 interface ProjectCardProps {
@@ -82,6 +83,33 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                   alt={project.imageAlt}
                   className="rounded-xl w-full h-64 object-cover mb-6" 
                 />
+                
+                {project.showVapiWidget && (
+                  <div className="mb-6">
+                    <h4 className="font-semibold mb-4 text-apple-dark">Interactive AI Assistant</h4>
+                    <div className="bg-gray-50 rounded-xl p-4">
+                      <vapi-widget 
+                        mode="chat" 
+                        theme="light" 
+                        base-color="#ffffff" 
+                        accent-color="#14B8A6" 
+                        button-base-color="#000000" 
+                        button-accent-color="#ffffff" 
+                        radius="large" 
+                        size="full" 
+                        position="bottom-right" 
+                        main-label="TALK WITH AI" 
+                        start-button-text="Start" 
+                        end-button-text="End Call" 
+                        require-consent="true" 
+                        local-storage-key="vapi_widget_consent" 
+                        show-transcript="true" 
+                        public-key="c642ebce-d59c-4d12-8c75-3a970261bd13" 
+                        assistant-id="e4003728-49d8-4140-9a1e-44668cf745e1"
+                      />
+                    </div>
+                  </div>
+                )}
                 
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div>
