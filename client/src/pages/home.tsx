@@ -1,6 +1,5 @@
 import HeroSection from "@/components/hero-section";
 import ProjectCard from "@/components/project-card";
-import ContactSection from "@/components/contact-section";
 import { useState } from "react";
 
 interface Project {
@@ -170,7 +169,13 @@ export default function Home() {
         </div>
       </section>
       
-      <ContactSection />
+      <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
+        <div className="max-w-4xl mx-auto text-center">
+          <p className="text-apple-gray">
+            © 2024 Alex Morgan. Product Designer.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }
