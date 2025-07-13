@@ -89,7 +89,6 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-green-50 to-teal-50",
-      showVapiWidget: true,
       loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
     },
     {
