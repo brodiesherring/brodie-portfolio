@@ -65,7 +65,7 @@ export default function Home() {
       subtitle: "E-commerce Web Design • 2024",
       description: "Complete redesign of an eco-friendly e-commerce platform, focusing on sustainability messaging and streamlined checkout experience.",
       challenge: "Manually personalising outreach was slow, inconsistent, and couldn’t scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
-      solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for every prospect in seconds.",
+      solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
       improvements: [
         "Simplified 3-step checkout process",
         "Carbon footprint calculator for each product",
