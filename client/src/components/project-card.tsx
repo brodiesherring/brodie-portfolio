@@ -24,6 +24,7 @@ interface Project {
   iconGradient: string;
   icon: React.ReactNode;
   accentColor: string;
+  miroEmbedUrl?: string;
 }
 
 interface ProjectCardProps {
@@ -162,6 +163,24 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                     ))}
                   </div>
                 </div>
+                
+                {project.miroEmbedUrl && (
+                  <div className="mt-6">
+                    <h4 className="font-semibold mb-4 text-apple-dark">Customer Journey Map</h4>
+                    <div className="bg-gray-50 rounded-xl p-4">
+                      <iframe
+                        width="100%"
+                        height="496"
+                        src={project.miroEmbedUrl}
+                        frameBorder="0"
+                        scrolling="no"
+                        allow="fullscreen; clipboard-read; clipboard-write"
+                        allowFullScreen
+                        className="rounded-lg"
+                      />
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </motion.div>

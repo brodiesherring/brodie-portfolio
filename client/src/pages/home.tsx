@@ -24,6 +24,7 @@ interface Project {
   iconGradient: string;
   icon: React.ReactNode;
   accentColor: string;
+  miroEmbedUrl?: string;
 }
 
 export default function Home() {
@@ -37,7 +38,7 @@ export default function Home() {
       description: "A comprehensive fintech mobile application that simplifies personal finance management and investment tracking for millennials and Gen Z users.",
       challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
       solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
-      features: ["Smart Analytics", "Goal Tracking", "AI Insights", "Secure Banking"],
+
       impact: {
         metrics: [
           { value: "40%", label: "Increase in user engagement", color: "text-blue-600" },
@@ -53,7 +54,8 @@ export default function Home() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
         </svg>
       ),
-      accentColor: "from-blue-50 to-purple-50"
+      accentColor: "from-blue-50 to-purple-50",
+      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970"
     },
     {
       id: "ecommerce-redesign",
@@ -91,7 +93,7 @@ export default function Home() {
       description: "An enterprise-grade analytics dashboard that transforms complex data into actionable insights for marketing teams and data analysts.",
       challenge: "Marketing teams spent hours manually creating reports from multiple data sources, leading to delayed decision-making and missed opportunities.",
       solution: "Created an intuitive dashboard with real-time data visualization, customizable reports, and automated alert systems for key performance indicators.",
-      features: ["Real-time Analytics", "Custom Dashboards", "Automated Reporting", "Team Collaboration"],
+
       impact: {
         metrics: [
           { value: "80%", label: "Reduction in report creation time", color: "text-purple-600" },
