@@ -67,7 +67,6 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
           </div>
         </div>
       </div>
-      
       <AnimatePresence>
         {isExpanded && (
           <motion.div
@@ -127,7 +126,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                 
                 {project.improvements && (
                   <div className="mb-6">
-                    <h4 className="font-semibold mb-3 text-apple-dark">Design Improvements</h4>
+                    <h4 className="font-semibold mb-3 text-apple-dark">Impact</h4>
                     <div className="space-y-3">
                       {project.improvements.map((improvement, index) => (
                         <div key={index} className="flex items-center gap-3 bg-gray-50 rounded-lg p-4">
