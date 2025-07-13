@@ -15,7 +15,7 @@ export default function HeroSection() {
           <span className="block text-blue-500">Business Impact</span>
         </motion.h1>
         
-        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+        <div className="flex flex-col md:flex-row items-center md:items-start gap-6 md:gap-8 lg:gap-12">
           <motion.div
             className="flex-shrink-0"
             initial={{ opacity: 0, x: -20 }}
@@ -25,12 +25,12 @@ export default function HeroSection() {
             <img 
               src={headshotImage}
               alt="Brodie Sherring - Professional headshot"
-              className="w-48 h-48 lg:w-64 lg:h-64 rounded-full object-cover shadow-lg"
+              className="w-40 h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 rounded-full object-cover shadow-lg"
             />
           </motion.div>
           
           <motion.p 
-            className="text-lg sm:text-xl text-apple-gray leading-relaxed flex-1 text-center lg:text-left"
+            className="text-lg sm:text-xl lg:text-2xl text-apple-gray leading-relaxed flex-1 text-center md:text-left"
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
