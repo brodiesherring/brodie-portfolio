@@ -1,8 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Check, MessageCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { useEffect, useRef } from "react";
 
 interface Project {
   id: string;
@@ -37,98 +35,6 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps) {
-  const widgetRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    // Ensure Vapi scripts are loaded
-    if (project.showVapiWidget && typeof window !== 'undefined') {
-      // Check if scripts are already loaded
-      if (!document.querySelector('script[src*="vapi"]')) {
-        console.log('Vapi scripts not found in DOM');
-      }
-    }
-  }, [project.showVapiWidget]);
-
-  const openVapiChat = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    
-    console.log('Button clicked - attempting to open Vapi chat');
-    
-    // Check if Vapi is loaded
-    if (typeof window !== 'undefined' && (window as any).vapiSDK) {
-      try {
-        // Use Vapi SDK if available
-        const vapi = (window as any).vapiSDK;
-        vapi.start({
-          publicKey: 'c642ebce-d59c-4d12-8c75-3a970261bd13',
-          assistantId: 'e4003728-49d8-4140-9a1e-44668cf745e1'
-        });
-        console.log('Vapi SDK started');
-      } catch (error) {
-        console.error('Error with Vapi SDK:', error);
-      }
-    } else {
-      // Fallback to widget creation
-      console.log('Vapi SDK not found, trying widget approach');
-      
-      // Remove existing widget if any
-      const existingWidget = document.querySelector('vapi-widget');
-      if (existingWidget) {
-        existingWidget.remove();
-      }
-
-      try {
-        const vapiWidget = document.createElement('vapi-widget') as any;
-        
-        // Set required attributes
-        vapiWidget.setAttribute('public-key', 'c642ebce-d59c-4d12-8c75-3a970261bd13');
-        vapiWidget.setAttribute('assistant-id', 'e4003728-49d8-4140-9a1e-44668cf745e1');
-        vapiWidget.setAttribute('mode', 'chat');
-        vapiWidget.setAttribute('show', 'true');
-        
-        console.log('Creating widget element:', vapiWidget);
-        document.body.appendChild(vapiWidget);
-        widgetRef.current = vapiWidget;
-        
-        // Force widget to show
-        setTimeout(() => {
-          const widget = document.querySelector('vapi-widget') as any;
-          if (widget) {
-            // Try multiple methods to activate the widget
-            if (widget.show) widget.show();
-            if (widget.open) widget.open();
-            if (widget.start) widget.start();
-            
-            // Dispatch events
-            widget.dispatchEvent(new Event('click'));
-            widget.dispatchEvent(new Event('show'));
-            
-            console.log('Widget activation attempted');
-          }
-        }, 200);
-        
-      } catch (error) {
-        console.error('Error creating widget:', error);
-        
-        // Final fallback - open a simple chat interface
-        const confirmed = confirm('AI Chat widget initialization failed. Would you like to try a direct approach?');
-        if (confirmed) {
-          // Try opening Vapi directly in a popup
-          const popup = window.open(
-            `https://api.vapi.ai/chat?publicKey=c642ebce-d59c-4d12-8c75-3a970261bd13&assistantId=e4003728-49d8-4140-9a1e-44668cf745e1`,
-            'vapiChat',
-            'width=400,height=600,scrollbars=yes,resizable=yes'
-          );
-          
-          if (!popup) {
-            alert('Please allow popups to use the AI chat feature.');
-          }
-        }
-      }
-    }
-  };
-
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
       <div 
@@ -185,17 +91,10 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                       <div className="text-center">
                         <div className="mb-4">
                           <MessageCircle className="w-12 h-12 text-teal-600 mx-auto mb-3" />
-                          <p className="text-apple-gray text-sm mb-4">
-                            Ask questions about this project and get detailed insights from our AI assistant.
+                          <p className="text-apple-gray text-sm">
+                            Look for the "TALK WITH AI" button in the bottom-right corner to ask questions about this project and get detailed insights.
                           </p>
                         </div>
-                        <Button
-                          onClick={openVapiChat}
-                          className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-3 rounded-lg font-medium flex items-center gap-2 mx-auto"
-                        >
-                          <MessageCircle className="w-4 h-4" />
-                          Start AI Chat
-                        </Button>
                       </div>
                     </div>
                   </div>
