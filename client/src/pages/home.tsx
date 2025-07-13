@@ -98,7 +98,7 @@ export default function Home() {
       subtitle: "AI Voice Agent Orchestration • 2024",
       description: "An AI voice agent that handles inbound calls, answers questions about the venue, menu, and events, takes bookings, and gives provides full visibility into call analytics and customer trends.",
       challenge: "Marketing teams spent hours manually creating reports from multiple data sources, leading to delayed decision-making and missed opportunities.",
-      solution: "Created an intuitive dashboard with real-time data visualization, customizable reports, and automated alert systems for key performance indicators.",
+      solution: "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
 
       impact: {
         metrics: [
