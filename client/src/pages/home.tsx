@@ -61,8 +61,8 @@ export default function Home() {
     },
     {
       id: "ecommerce-redesign",
-      title: "EcoShop Platform Redesign",
-      subtitle: "E-commerce Web Design • 2024",
+      title: "AI Personalisation in B2B Outreach",
+      subtitle: "Agency Lead Generation • 2023",
       description: "Turned hours of manual research into seconds by using AI and Google Sheets to crank out accurate, ultra-personalized B2B emails that actually get replies.",
       challenge: "Manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
       solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
