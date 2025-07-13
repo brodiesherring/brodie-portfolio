@@ -33,7 +33,7 @@ export default function Home() {
   const projects: Project[] = [
     {
       id: "fintech-app",
-      title: "FinanceFlow Mobile App",
+      title: "Detailed Customer Journey & Automation Map",
       subtitle: "Mobile App Design • 2024",
       description: "A comprehensive fintech mobile application that simplifies personal finance management and investment tracking for millennials and Gen Z users.",
       challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
