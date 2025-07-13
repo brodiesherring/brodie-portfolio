@@ -37,7 +37,7 @@ export default function Home() {
       id: "fintech-app",
       title: "Detailed Customer Journey & Automation Map",
       subtitle: "Mobile App Design • 2024",
-      description: "A comprehensive fintech mobile application that simplifies personal finance management and investment tracking for millennials and Gen Z users.",
+      description: "Mapped end-to-end customer journeys for key pharmacy personas, designing targeted automations that made our marketing more relevant and scalable.",
       challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
       solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
 
