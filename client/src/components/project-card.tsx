@@ -85,42 +85,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                   className="rounded-xl w-full h-64 object-cover mb-6" 
                 />
                 
-                {project.showVapiWidget && (
-                  <div className="mb-6">
-                    <h4 className="font-semibold mb-4 text-apple-dark">Interactive AI Assistant</h4>
-                    <div className="bg-gray-50 rounded-xl p-6">
-                      <div className="text-center">
-                        <div className="mb-4">
-                          <MessageCircle className="w-12 h-12 text-teal-600 mx-auto mb-3" />
-                          <p className="text-apple-gray text-sm mb-4">
-                            Get detailed insights about this project by chatting with our AI assistant.
-                          </p>
-                          <Button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              // Show the Vapi widget
-                              const widget = document.querySelector('vapi-widget') as any;
-                              if (widget) {
-                                widget.setAttribute('show', 'true');
-                                widget.style.display = 'block';
-                                // Try different methods to activate the widget
-                                if (widget.show) widget.show();
-                                if (widget.open) widget.open();
-                                if (widget.start) widget.start();
-                                // Trigger click event
-                                widget.click();
-                              }
-                            }}
-                            className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
-                          >
-                            <MessageCircle className="w-4 h-4 mr-2" />
-                            TALK WITH AI
-                          </Button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
+                
                 
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div>
