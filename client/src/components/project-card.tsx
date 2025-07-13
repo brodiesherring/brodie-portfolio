@@ -1,6 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Check, MessageCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 interface Project {
   id: string;
@@ -91,9 +92,30 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                       <div className="text-center">
                         <div className="mb-4">
                           <MessageCircle className="w-12 h-12 text-teal-600 mx-auto mb-3" />
-                          <p className="text-apple-gray text-sm">
-                            Look for the "TALK WITH AI" button in the bottom-right corner to ask questions about this project and get detailed insights.
+                          <p className="text-apple-gray text-sm mb-4">
+                            Get detailed insights about this project by chatting with our AI assistant.
                           </p>
+                          <Button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              // Show the Vapi widget
+                              const widget = document.querySelector('vapi-widget') as any;
+                              if (widget) {
+                                widget.setAttribute('show', 'true');
+                                widget.style.display = 'block';
+                                // Try different methods to activate the widget
+                                if (widget.show) widget.show();
+                                if (widget.open) widget.open();
+                                if (widget.start) widget.start();
+                                // Trigger click event
+                                widget.click();
+                              }
+                            }}
+                            className="bg-teal-600 hover:bg-teal-700 text-white px-6 py-2 rounded-lg font-medium transition-colors"
+                          >
+                            <MessageCircle className="w-4 h-4 mr-2" />
+                            TALK WITH AI
+                          </Button>
                         </div>
                       </div>
                     </div>
