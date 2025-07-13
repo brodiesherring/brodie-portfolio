@@ -11,7 +11,7 @@ export default function HeroSection() {
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
           Crafting Digital Experiences
-          <span className="block text-blue-500">That Matter</span>
+          <span className="block text-blue-500">Business Impact</span>
         </motion.h1>
         
         <motion.p 
