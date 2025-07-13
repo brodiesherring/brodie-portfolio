@@ -49,7 +49,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                 {project.icon}
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-apple-dark">{project.title}</h3>
+                <h3 className="text-xl font-semibold text-apple-dark">Using AI to Personalise B2B Outreach at Scale</h3>
                 <p className="text-apple-gray text-sm">{project.subtitle}</p>
               </div>
             </div>
