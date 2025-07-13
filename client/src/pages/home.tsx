@@ -181,6 +181,28 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      {/* Vapi AI Widget */}
+      <div dangerouslySetInnerHTML={{
+        __html: `<vapi-widget 
+          mode="chat" 
+          theme="dark" 
+          base-color="#000000" 
+          accent-color="#14B8A6" 
+          button-base-color="#000000" 
+          button-accent-color="#ffffff" 
+          radius="large" 
+          size="full" 
+          position="bottom-right" 
+          main-label="TALK WITH AI" 
+          start-button-text="Start" 
+          end-button-text="End Call" 
+          require-consent="false" 
+          local-storage-key="vapi_widget_consent" 
+          show-transcript="true" 
+          public-key="c642ebce-d59c-4d12-8c75-3a970261bd13" 
+          assistant-id="e4003728-49d8-4140-9a1e-44668cf745e1">
+        </vapi-widget>`
+      }} />
     </div>
   );
 }
