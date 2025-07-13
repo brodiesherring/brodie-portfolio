@@ -49,12 +49,12 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                 {project.icon}
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-apple-dark">Using AI to Personalise B2B Outreach at Scale</h3>
-                <p className="text-apple-gray text-sm">Agency Lead Generation • 2023</p>
+                <h3 className="text-xl font-semibold text-apple-dark">{project.title}</h3>
+                <p className="text-apple-gray text-sm">{project.subtitle}</p>
               </div>
             </div>
             <p className="text-apple-gray mb-4">
-              Turned hours of manual research into seconds by using AI and Google Sheets to crank out unique, ultra-personalised B2B emails that actually got replies.
+              {project.description}
             </p>
           </div>
           <div className="ml-4">
