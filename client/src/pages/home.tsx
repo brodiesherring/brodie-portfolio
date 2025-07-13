@@ -56,8 +56,7 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-blue-50 to-purple-50",
-      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970",
-      showVapiWidget: true
+      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970"
     },
     {
       id: "ecommerce-redesign",
@@ -86,7 +85,8 @@ export default function Home() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
         </svg>
       ),
-      accentColor: "from-green-50 to-teal-50"
+      accentColor: "from-green-50 to-teal-50",
+      showVapiWidget: true
     },
     {
       id: "saas-dashboard",

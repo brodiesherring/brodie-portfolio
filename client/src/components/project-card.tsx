@@ -1,7 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Check } from "lucide-react";
 import { Card } from "@/components/ui/card";
-import ChatWidget from "./chat-widget";
 
 interface Project {
   id: string;
@@ -88,10 +87,34 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                 {project.showVapiWidget && (
                   <div className="mb-6">
                     <h4 className="font-semibold mb-4 text-apple-dark">Interactive AI Assistant</h4>
-                    <div className="bg-red-100 border border-red-300 p-4 mb-4 text-red-800 rounded-lg">
-                      DEBUG: Widget should appear here - showVapiWidget is {String(project.showVapiWidget)}
+                    <div className="bg-gray-50 rounded-xl p-4">
+                      <div 
+                        id="vapi-widget-container"
+                        dangerouslySetInnerHTML={{
+                          __html: `
+                            <vapi-widget 
+                              mode="embedded" 
+                              theme="light" 
+                              base-color="#ffffff" 
+                              accent-color="#14B8A6" 
+                              button-base-color="#000000" 
+                              button-accent-color="#ffffff" 
+                              radius="large" 
+                              size="full" 
+                              main-label="TALK WITH AI" 
+                              start-button-text="Start" 
+                              end-button-text="End Call" 
+                              require-consent="true" 
+                              local-storage-key="vapi_widget_consent" 
+                              show-transcript="true" 
+                              public-key="c642ebce-d59c-4d12-8c75-3a970261bd13" 
+                              assistant-id="e4003728-49d8-4140-9a1e-44668cf745e1"
+                              style="width: 100%; height: 400px;">
+                            </vapi-widget>
+                          `
+                        }}
+                      />
                     </div>
-                    <ChatWidget />
                   </div>
                 )}
                 
