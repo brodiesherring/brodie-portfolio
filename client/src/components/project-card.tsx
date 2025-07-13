@@ -49,7 +49,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                 {project.icon}
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-apple-dark">Using AI to Personalise B2B Outreach at Scale</h3>
+                <h3 className="text-xl font-semibold text-apple-dark">Customer Journey Mapping for Marketing Automation</h3>
                 <p className="text-apple-gray text-sm">Agency Lead Generation • 2023</p>
               </div>
             </div>
