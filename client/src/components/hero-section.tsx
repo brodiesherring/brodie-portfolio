@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import headshotImage from "@assets/brodie_headshot_1752422572148.jpeg";
 
 export default function HeroSection() {
   return (
@@ -22,7 +23,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
           >
             <img 
-              src="/attached_assets/brodie_headshot_1752422572148.jpeg"
+              src={headshotImage}
               alt="Brodie Sherring - Professional headshot"
               className="w-48 h-48 lg:w-64 lg:h-64 rounded-full object-cover shadow-lg"
             />
