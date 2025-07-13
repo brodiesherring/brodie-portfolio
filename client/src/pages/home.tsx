@@ -27,6 +27,8 @@ interface Project {
   accentColor: string;
   miroEmbedUrl?: string;
   showVapiWidget?: boolean;
+  loomEmbedUrl?: string; // Added loomEmbedUrl
+  youtubeEmbedUrl?: string; // Added youtubeEmbedUrl
 }
 
 export default function Home() {
@@ -67,7 +69,7 @@ export default function Home() {
       challenge: "Manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
       solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
       improvements: [
-        "Instantly pinpoints each brand’s exact niche and top competitors to make emails feel one-to-one",
+        "Instantly pinpoints each brand's exact niche and top competitors to make emails feel one-to-one",
         "Generates personalised PS lines that name-drop real competitors, boosting relevance and reply rates",
         "Cuts hours of manual research down to seconds by running everything through a smart AI + Google Sheets setup"
       ],
@@ -87,7 +89,8 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-green-50 to-teal-50",
-      showVapiWidget: true
+      showVapiWidget: true,
+      loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
     },
     {
       id: "saas-dashboard",
@@ -112,7 +115,8 @@ export default function Home() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
         </svg>
       ),
-      accentColor: "from-purple-50 to-pink-50"
+      accentColor: "from-purple-50 to-pink-50",
+      youtubeEmbedUrl: "https://youtu.be/OUHiLn71wHA"
     },
     {
       id: "mobile-health",
