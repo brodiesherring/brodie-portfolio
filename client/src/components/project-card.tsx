@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Check, MessageCircle } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 interface Project {
   id: string;
@@ -37,25 +37,23 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps) {
+  const widgetRef = useRef<HTMLElement | null>(null);
+
   useEffect(() => {
-    // Initialize Vapi widget when component mounts
+    // Ensure Vapi scripts are loaded
     if (project.showVapiWidget && typeof window !== 'undefined') {
-      const script = document.createElement('script');
-      script.innerHTML = `
-        if (!window.vapiWidgetInitialized) {
-          window.vapiWidgetInitialized = true;
-        }
-      `;
-      document.head.appendChild(script);
+      // Check if scripts are already loaded
+      if (!document.querySelector('script[src*="vapi"]')) {
+        console.log('Vapi scripts not found in DOM');
+      }
     }
   }, [project.showVapiWidget]);
 
-  const openVapiChat = () => {
-    console.log('Button clicked - attempting to open Vapi chat');
+  const openVapiChat = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
     
-    // Check if the Vapi script is loaded
-    const scriptLoaded = document.querySelector('script[src*="vapi"]');
-    console.log('Vapi script found:', scriptLoaded);
+    console.log('Button clicked - attempting to open Vapi chat');
     
     // Remove existing widget if any
     const existingWidget = document.querySelector('vapi-widget');
@@ -65,7 +63,10 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
     }
 
     try {
-      const vapiWidget = document.createElement('vapi-widget');
+      // Create the widget element
+      const vapiWidget = document.createElement('vapi-widget') as any;
+      
+      // Set all required attributes
       vapiWidget.setAttribute('public-key', 'c642ebce-d59c-4d12-8c75-3a970261bd13');
       vapiWidget.setAttribute('assistant-id', 'e4003728-49d8-4140-9a1e-44668cf745e1');
       vapiWidget.setAttribute('mode', 'chat');
@@ -85,17 +86,32 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
       vapiWidget.setAttribute('show-transcript', 'true');
 
       console.log('Created widget element:', vapiWidget);
-      document.body.appendChild(vapiWidget);
-      console.log('Widget appended to body');
       
-      // Check if widget was actually added
+      // Append to body
+      document.body.appendChild(vapiWidget);
+      widgetRef.current = vapiWidget;
+      
+      // Try to trigger the widget to show
       setTimeout(() => {
-        const addedWidget = document.querySelector('vapi-widget');
+        const addedWidget = document.querySelector('vapi-widget') as any;
         console.log('Widget in DOM after timeout:', addedWidget);
-      }, 1000);
+        
+        // Try to call the show method if it exists
+        if (addedWidget && typeof addedWidget.show === 'function') {
+          addedWidget.show();
+        }
+        
+        // Also try to dispatch a click event on the widget
+        if (addedWidget) {
+          addedWidget.click();
+        }
+      }, 100);
       
     } catch (error) {
       console.error('Error creating Vapi widget:', error);
+      
+      // Fallback: Try to use a simple chat interface
+      alert('AI Chat widget is not available. Please check if the Vapi scripts are properly loaded.');
     }
   };
 
