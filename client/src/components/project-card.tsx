@@ -54,7 +54,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
               </div>
             </div>
             <p className="text-apple-gray mb-4">
-              {project.description}
+              Turned hours of manual research into seconds by using AI and Google Sheets to crank out unique, ultra-personalised B2B emails that actually got replies.
             </p>
           </div>
           <div className="ml-4">
