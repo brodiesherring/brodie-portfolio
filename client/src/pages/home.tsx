@@ -36,7 +36,7 @@ export default function Home() {
     {
       id: "fintech-app",
       title: "Detailed Customer Journey & Automation Map",
-      subtitle: "Mobile App Design • 2024",
+      subtitle: "Marketing Automation • 2024",
       description: "Mapped end-to-end customer journeys for key pharmacy personas, designing targeted automations that made our marketing more relevant and scalable.",
       challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
       solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
@@ -62,7 +62,7 @@ export default function Home() {
     {
       id: "ecommerce-redesign",
       title: "EcoShop Platform Redesign",
-      subtitle: "Marketing Automation • 2024",
+      subtitle: "E-commerce Web Design • 2024",
       description: "Complete redesign of an eco-friendly e-commerce platform, focusing on sustainability messaging and streamlined checkout experience.",
       challenge: "Manually personalising outreach was slow, inconsistent, and couldn’t scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
       solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
