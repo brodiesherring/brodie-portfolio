@@ -159,20 +159,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                   </div>
                 )}
                 
-                <div className={`bg-gradient-to-r ${project.accentColor} rounded-xl p-6`}>
-                  <h4 className="font-semibold mb-2 text-apple-dark">
-                    {project.id === "mobile-health" ? "Health Outcomes" : 
-                     project.id === "saas-dashboard" ? "Business Impact" : "Impact"}
-                  </h4>
-                  <div className="grid sm:grid-cols-3 gap-4 text-center">
-                    {project.impact.metrics.map((metric, index) => (
-                      <div key={index}>
-                        <div className={`text-2xl font-bold ${metric.color}`}>{metric.value}</div>
-                        <div className="text-xs text-apple-gray">{metric.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                
                 
                 {project.miroEmbedUrl && (
                   <div className="mt-6">
