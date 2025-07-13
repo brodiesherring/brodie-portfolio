@@ -78,6 +78,18 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
           >
             <div className="px-8 pb-8">
               <div className="border-t border-gray-100 pt-6">
+                <div className="mb-6">
+                  <div style={{position: 'relative', paddingBottom: '62.5%', height: 0}}>
+                    <iframe 
+                      src="https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75" 
+                      frameBorder="0" 
+                      webkitAllowFullScreen 
+                      mozAllowFullScreen 
+                      allowFullScreen 
+                      style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}
+                    />
+                  </div>
+                </div>
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <h4 className="font-semibold mb-2 text-apple-dark">Challenge</h4>
