@@ -96,7 +96,7 @@ export default function Home() {
       id: "saas-dashboard",
       title: "AI Voice Agent",
       subtitle: "AI Voice Agent Orchestration • 2024",
-      description: "An enterprise-grade analytics dashboard that transforms complex data into actionable insights for marketing teams and data analysts.",
+      description: "An AI voice agent that handles inbound calls, answers questions about the venue, menu, and events, takes bookings, and gives provides full visibility into call analytics and customer trends.",
       challenge: "Marketing teams spent hours manually creating reports from multiple data sources, leading to delayed decision-making and missed opportunities.",
       solution: "Created an intuitive dashboard with real-time data visualization, customizable reports, and automated alert systems for key performance indicators.",
 
