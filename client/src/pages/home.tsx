@@ -36,7 +36,7 @@ export default function Home() {
       subtitle: "Mobile App Design • 2024",
       description: "A comprehensive fintech mobile application that simplifies personal finance management and investment tracking for millennials and Gen Z users.",
       challenge: "Young professionals struggled with fragmented financial tools and lacked clear insights into their spending patterns and investment performance.",
-      solution: "Designed an intuitive mobile app with AI-powered insights, gamified savings goals, and simplified investment recommendations.",
+      solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
       features: ["Smart Analytics", "Goal Tracking", "AI Insights", "Secure Banking"],
       impact: {
         metrics: [
