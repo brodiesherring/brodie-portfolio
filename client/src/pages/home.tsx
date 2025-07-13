@@ -67,9 +67,9 @@ export default function Home() {
       challenge: "Manually personalising outreach was slow, inconsistent, and couldn’t scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
       solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
       improvements: [
-        "Simplified 3-step checkout process",
-        "Carbon footprint calculator for each product",
-        "Enhanced product discovery with sustainability filters"
+        "Instantly pinpoints each brand’s exact niche and top competitors to make emails feel one-to-one",
+        "Generates personalised PS lines that name-drop real competitors, boosting relevance and reply rates",
+        "Cuts hours of manual research down to seconds by running everything through a smart AI + Google Sheets setup"
       ],
       impact: {
         metrics: [
