@@ -79,11 +79,18 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
           >
             <div className="px-8 pb-8">
               <div className="border-t border-gray-100 pt-6">
-                <img 
-                  src={project.imageUrl}
-                  alt={project.imageAlt}
-                  className="rounded-xl w-full h-64 object-cover mb-6" 
-                />
+                <div className="mb-6">
+                  <div style={{ position: 'relative', paddingBottom: '62.5%', height: 0 }}>
+                    <iframe 
+                      src="https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=37892645-4966-4761-b9fc-26e7f4fadc16" 
+                      frameBorder="0" 
+                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' }}
+                      className="rounded-xl"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                </div>
                 
                 
                 
