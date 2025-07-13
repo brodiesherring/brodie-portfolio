@@ -1,0 +1,176 @@
+import HeroSection from "@/components/hero-section";
+import ProjectCard from "@/components/project-card";
+import ContactSection from "@/components/contact-section";
+import { useState } from "react";
+
+interface Project {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  challenge: string;
+  solution: string;
+  features?: string[];
+  improvements?: string[];
+  capabilities?: string[];
+  impact: {
+    metrics: Array<{
+      value: string;
+      label: string;
+      color: string;
+    }>;
+  };
+  imageUrl: string;
+  imageAlt: string;
+  iconGradient: string;
+  icon: React.ReactNode;
+  accentColor: string;
+}
+
+export default function Home() {
+  const [expandedProject, setExpandedProject] = useState<string | null>(null);
+
+  const projects: Project[] = [
+    {
+      id: "fintech-app",
+      title: "FinanceFlow Mobile App",
+      subtitle: "Mobile App Design • 2024",
+      description: "A comprehensive fintech mobile application that simplifies personal finance management and investment tracking for millennials and Gen Z users.",
+      challenge: "Young professionals struggled with fragmented financial tools and lacked clear insights into their spending patterns and investment performance.",
+      solution: "Designed an intuitive mobile app with AI-powered insights, gamified savings goals, and simplified investment recommendations.",
+      features: ["Smart Analytics", "Goal Tracking", "AI Insights", "Secure Banking"],
+      impact: {
+        metrics: [
+          { value: "40%", label: "Increase in user engagement", color: "text-blue-600" },
+          { value: "85%", label: "User satisfaction score", color: "text-purple-600" },
+          { value: "25%", label: "Improvement in financial habits", color: "text-green-600" }
+        ]
+      },
+      imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
+      imageAlt: "FinanceFlow app design mockups on desk",
+      iconGradient: "from-blue-500 to-purple-600",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+        </svg>
+      ),
+      accentColor: "from-blue-50 to-purple-50"
+    },
+    {
+      id: "ecommerce-redesign",
+      title: "EcoShop Platform Redesign",
+      subtitle: "E-commerce Web Design • 2024",
+      description: "Complete redesign of an eco-friendly e-commerce platform, focusing on sustainability messaging and streamlined checkout experience.",
+      challenge: "The existing platform had a 70% cart abandonment rate and failed to effectively communicate the brand's sustainability mission to environmentally conscious consumers.",
+      solution: "Redesigned the entire user journey with sustainability at the core, implementing trust signals and a frictionless checkout process.",
+      improvements: [
+        "Simplified 3-step checkout process",
+        "Carbon footprint calculator for each product",
+        "Enhanced product discovery with sustainability filters"
+      ],
+      impact: {
+        metrics: [
+          { value: "45%", label: "Reduction in cart abandonment", color: "text-green-600" },
+          { value: "60%", label: "Increase in conversion rate", color: "text-teal-600" },
+          { value: "35%", label: "Growth in repeat customers", color: "text-blue-600" }
+        ]
+      },
+      imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
+      imageAlt: "Sustainable products layout for e-commerce design",
+      iconGradient: "from-green-500 to-teal-600",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+      ),
+      accentColor: "from-green-50 to-teal-50"
+    },
+    {
+      id: "saas-dashboard",
+      title: "DataViz Analytics Dashboard",
+      subtitle: "SaaS Web Application • 2023",
+      description: "An enterprise-grade analytics dashboard that transforms complex data into actionable insights for marketing teams and data analysts.",
+      challenge: "Marketing teams spent hours manually creating reports from multiple data sources, leading to delayed decision-making and missed opportunities.",
+      solution: "Created an intuitive dashboard with real-time data visualization, customizable reports, and automated alert systems for key performance indicators.",
+      features: ["Real-time Analytics", "Custom Dashboards", "Automated Reporting", "Team Collaboration"],
+      impact: {
+        metrics: [
+          { value: "80%", label: "Reduction in report creation time", color: "text-purple-600" },
+          { value: "150%", label: "Increase in data-driven decisions", color: "text-pink-600" },
+          { value: "92%", label: "User adoption rate", color: "text-indigo-600" }
+        ]
+      },
+      imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
+      imageAlt: "Analytics dashboard design with charts and graphs",
+      iconGradient: "from-purple-500 to-pink-600",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+      ),
+      accentColor: "from-purple-50 to-pink-50"
+    },
+    {
+      id: "mobile-health",
+      title: "WellTrack Health App",
+      subtitle: "Healthcare Mobile App • 2023",
+      description: "A comprehensive health tracking application that helps users monitor vital signs, medications, and wellness goals with healthcare provider integration.",
+      challenge: "Patients struggled to consistently track their health data and communicate effectively with healthcare providers between appointments.",
+      solution: "Designed an intuitive health tracking app with smart reminders, data visualization, and secure provider communication features.",
+      capabilities: [
+        "Vital signs monitoring (blood pressure, heart rate, weight)",
+        "Medication reminders with photo recognition",
+        "Symptom logging with severity tracking",
+        "Secure messaging with healthcare team",
+        "Appointment scheduling and telehealth integration"
+      ],
+      impact: {
+        metrics: [
+          { value: "65%", label: "Improvement in medication adherence", color: "text-red-600" },
+          { value: "50%", label: "Reduction in missed appointments", color: "text-orange-600" },
+          { value: "4.8", label: "Average user rating", color: "text-green-600" }
+        ]
+      },
+      imageUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
+      imageAlt: "Healthcare mobile app design and medical devices",
+      iconGradient: "from-red-500 to-orange-600",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
+      ),
+      accentColor: "from-red-50 to-orange-50"
+    }
+  ];
+
+  const toggleProject = (projectId: string) => {
+    setExpandedProject(expandedProject === projectId ? null : projectId);
+  };
+
+  return (
+    <div className="bg-apple-light min-h-screen">
+      <HeroSection />
+      
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16 text-apple-dark">
+            Recent Work
+          </h2>
+          
+          <div className="space-y-8">
+            {projects.map((project) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                isExpanded={expandedProject === project.id}
+                onToggle={() => toggleProject(project.id)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+      
+      <ContactSection />
+    </div>
+  );
+}
