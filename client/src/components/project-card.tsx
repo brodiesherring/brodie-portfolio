@@ -108,6 +108,29 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                     </div>
                   </div>
                 )}
+                
+                {project.id === "saas-dashboard" && (
+                  <div className="mb-6">
+                    <h4 className="font-semibold mb-4 text-apple-dark">Call Analytics & Performance</h4>
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="bg-gray-50 rounded-xl p-4">
+                        <img 
+                          src="/attached_assets/call_log_details_1752420797957.png" 
+                          alt="Call log details showing conversation analysis and data extraction"
+                          className="w-full h-auto rounded-lg shadow-sm"
+                        />
+                      </div>
+                      <div className="bg-gray-50 rounded-xl p-4">
+                        <img 
+                          src="/attached_assets/cost_breakdown_1752420797967.png" 
+                          alt="Cost breakdown dashboard showing call cost distribution"
+                          className="w-full h-auto rounded-lg shadow-sm"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+                
                 <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div>
                     <h4 className="font-semibold mb-2 text-apple-dark">Challenge</h4>
