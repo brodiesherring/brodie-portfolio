@@ -116,7 +116,7 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-purple-50 to-pink-50",
-      youtubeEmbedUrl: "https://youtu.be/OUHiLn71wHA"
+      videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
     },
     {
       id: "mobile-health",
