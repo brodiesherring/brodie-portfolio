@@ -3,9 +3,9 @@ import { motion } from "framer-motion";
 export default function HeroSection() {
   return (
     <section className="py-8 sm:py-12 lg:py-16 flex items-center justify-center px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto text-center">
+      <div className="max-w-6xl mx-auto">
         <motion.h1 
-          className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6 leading-tight text-apple-dark"
+          className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-8 leading-tight text-apple-dark text-center"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
@@ -14,12 +14,27 @@ export default function HeroSection() {
           <span className="block text-blue-500">Business Impact</span>
         </motion.h1>
         
-        <motion.p 
-          className="text-lg sm:text-xl text-apple-gray max-w-2xl mx-auto leading-relaxed"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        >I'm Brodie Sherring, a systems thinker who loves solving messy, real-world problems. Over a decade in retail and e-comm, I’ve blended AI, automation and data to build tools that cut out the busywork and keep brands moving forward.</motion.p>
+        <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+          <motion.div
+            className="flex-shrink-0"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.3 }}
+          >
+            <img 
+              src="/attached_assets/brodie_headshot_1752422572148.jpeg"
+              alt="Brodie Sherring - Professional headshot"
+              className="w-48 h-48 lg:w-64 lg:h-64 rounded-full object-cover shadow-lg"
+            />
+          </motion.div>
+          
+          <motion.p 
+            className="text-lg sm:text-xl text-apple-gray leading-relaxed flex-1 text-center lg:text-left"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+          >I'm Brodie Sherring, a systems thinker who loves solving messy, real-world problems. Over a decade in retail and e-comm, I've blended AI, automation and data to build tools that cut out the busywork and keep brands moving forward.</motion.p>
+        </div>
       </div>
     </section>
   );
