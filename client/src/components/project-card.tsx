@@ -55,63 +55,77 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
     
     console.log('Button clicked - attempting to open Vapi chat');
     
-    // Remove existing widget if any
-    const existingWidget = document.querySelector('vapi-widget');
-    if (existingWidget) {
-      console.log('Removing existing widget');
-      existingWidget.remove();
-    }
+    // Check if Vapi is loaded
+    if (typeof window !== 'undefined' && (window as any).vapiSDK) {
+      try {
+        // Use Vapi SDK if available
+        const vapi = (window as any).vapiSDK;
+        vapi.start({
+          publicKey: 'c642ebce-d59c-4d12-8c75-3a970261bd13',
+          assistantId: 'e4003728-49d8-4140-9a1e-44668cf745e1'
+        });
+        console.log('Vapi SDK started');
+      } catch (error) {
+        console.error('Error with Vapi SDK:', error);
+      }
+    } else {
+      // Fallback to widget creation
+      console.log('Vapi SDK not found, trying widget approach');
+      
+      // Remove existing widget if any
+      const existingWidget = document.querySelector('vapi-widget');
+      if (existingWidget) {
+        existingWidget.remove();
+      }
 
-    try {
-      // Create the widget element
-      const vapiWidget = document.createElement('vapi-widget') as any;
-      
-      // Set all required attributes
-      vapiWidget.setAttribute('public-key', 'c642ebce-d59c-4d12-8c75-3a970261bd13');
-      vapiWidget.setAttribute('assistant-id', 'e4003728-49d8-4140-9a1e-44668cf745e1');
-      vapiWidget.setAttribute('mode', 'chat');
-      vapiWidget.setAttribute('theme', 'light');
-      vapiWidget.setAttribute('base-color', '#ffffff');
-      vapiWidget.setAttribute('accent-color', '#14B8A6');
-      vapiWidget.setAttribute('button-base-color', '#000000');
-      vapiWidget.setAttribute('button-accent-color', '#ffffff');
-      vapiWidget.setAttribute('radius', 'large');
-      vapiWidget.setAttribute('size', 'full');
-      vapiWidget.setAttribute('position', 'bottom-right');
-      vapiWidget.setAttribute('main-label', 'TALK WITH AI');
-      vapiWidget.setAttribute('start-button-text', 'Start');
-      vapiWidget.setAttribute('end-button-text', 'End Call');
-      vapiWidget.setAttribute('require-consent', 'true');
-      vapiWidget.setAttribute('local-storage-key', 'vapi_widget_consent');
-      vapiWidget.setAttribute('show-transcript', 'true');
-
-      console.log('Created widget element:', vapiWidget);
-      
-      // Append to body
-      document.body.appendChild(vapiWidget);
-      widgetRef.current = vapiWidget;
-      
-      // Try to trigger the widget to show
-      setTimeout(() => {
-        const addedWidget = document.querySelector('vapi-widget') as any;
-        console.log('Widget in DOM after timeout:', addedWidget);
+      try {
+        const vapiWidget = document.createElement('vapi-widget') as any;
         
-        // Try to call the show method if it exists
-        if (addedWidget && typeof addedWidget.show === 'function') {
-          addedWidget.show();
-        }
+        // Set required attributes
+        vapiWidget.setAttribute('public-key', 'c642ebce-d59c-4d12-8c75-3a970261bd13');
+        vapiWidget.setAttribute('assistant-id', 'e4003728-49d8-4140-9a1e-44668cf745e1');
+        vapiWidget.setAttribute('mode', 'chat');
+        vapiWidget.setAttribute('show', 'true');
         
-        // Also try to dispatch a click event on the widget
-        if (addedWidget) {
-          addedWidget.click();
+        console.log('Creating widget element:', vapiWidget);
+        document.body.appendChild(vapiWidget);
+        widgetRef.current = vapiWidget;
+        
+        // Force widget to show
+        setTimeout(() => {
+          const widget = document.querySelector('vapi-widget') as any;
+          if (widget) {
+            // Try multiple methods to activate the widget
+            if (widget.show) widget.show();
+            if (widget.open) widget.open();
+            if (widget.start) widget.start();
+            
+            // Dispatch events
+            widget.dispatchEvent(new Event('click'));
+            widget.dispatchEvent(new Event('show'));
+            
+            console.log('Widget activation attempted');
+          }
+        }, 200);
+        
+      } catch (error) {
+        console.error('Error creating widget:', error);
+        
+        // Final fallback - open a simple chat interface
+        const confirmed = confirm('AI Chat widget initialization failed. Would you like to try a direct approach?');
+        if (confirmed) {
+          // Try opening Vapi directly in a popup
+          const popup = window.open(
+            `https://api.vapi.ai/chat?publicKey=c642ebce-d59c-4d12-8c75-3a970261bd13&assistantId=e4003728-49d8-4140-9a1e-44668cf745e1`,
+            'vapiChat',
+            'width=400,height=600,scrollbars=yes,resizable=yes'
+          );
+          
+          if (!popup) {
+            alert('Please allow popups to use the AI chat feature.');
+          }
         }
-      }, 100);
-      
-    } catch (error) {
-      console.error('Error creating Vapi widget:', error);
-      
-      // Fallback: Try to use a simple chat interface
-      alert('AI Chat widget is not available. Please check if the Vapi scripts are properly loaded.');
+      }
     }
   };
 

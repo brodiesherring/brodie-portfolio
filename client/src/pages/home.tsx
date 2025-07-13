@@ -1,6 +1,7 @@
 import HeroSection from "@/components/hero-section";
 import ProjectCard from "@/components/project-card";
 import { useState } from "react";
+import ContactSection from "../components/contact-section";
 
 interface Project {
   id: string;
@@ -153,13 +154,13 @@ export default function Home() {
   return (
     <div className="bg-apple-light min-h-screen">
       <HeroSection />
-      
+
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16 text-apple-dark">
             Recent Work
           </h2>
-          
+
           <div className="space-y-8">
             {projects.map((project) => (
               <ProjectCard
@@ -172,7 +173,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-      
+
       <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-apple-gray">
