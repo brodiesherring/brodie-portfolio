@@ -146,11 +146,11 @@ export default function Home() {
                   
                   {/* Project Header with Challenge & Solution */}
                   <div className="flex flex-col md:flex-row items-start gap-8 mb-12">
-                    <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0`}>
+                    <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0 self-start`}>
                       {project.icon}
                     </div>
-                    <div className="flex-1 space-y-6">
-                      <div>
+                    <div className="flex-1">
+                      <div className="mb-8">
                         <h3 className="text-2xl md:text-3xl font-bold text-apple-dark mb-3">
                           {project.title}
                         </h3>
@@ -166,14 +166,14 @@ export default function Home() {
                       
                       {/* Challenge & Solution alongside icon */}
                       <div className="grid md:grid-cols-2 gap-6">
-                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50 h-fit">
                           <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
                             <span className="w-2 h-2 bg-red-500 rounded-full"></span>
                             Challenge
                           </h4>
                           <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
                         </div>
-                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50 h-fit">
                           <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
                             <span className="w-2 h-2 bg-green-500 rounded-full"></span>
                             Solution
