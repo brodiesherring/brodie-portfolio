@@ -195,21 +195,6 @@ export default function Home() {
                     </div>
                   )}
 
-                  {/* Impact Metrics */}
-                  <div className="mb-12">
-                    <h4 className="text-xl font-semibold text-apple-dark mb-6">Impact</h4>
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                      {project.impact.metrics.map((metric, idx) => (
-                        <div key={idx} className="bg-white/70 rounded-xl p-6 text-center border border-white/50">
-                          <div className={`text-3xl font-bold ${metric.color} mb-2`}>
-                            {metric.value}
-                          </div>
-                          <p className="text-sm text-apple-gray font-medium">{metric.label}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
                   {/* Embedded Content */}
                   {(project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) && (
                     <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
