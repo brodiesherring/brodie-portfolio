@@ -40,24 +40,23 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps) {
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
-      <div className="relative h-48 overflow-hidden">
+      <div className="p-6 pb-0">
+        <div className="flex items-center gap-3 mb-4">
+          <div className={`w-10 h-10 bg-gradient-to-r ${project.iconGradient} rounded-lg flex items-center justify-center`}>
+            {project.icon}
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-apple-dark">{project.title}</h3>
+            <p className="text-apple-gray text-sm font-medium">{project.subtitle}</p>
+          </div>
+        </div>
+      </div>
+      <div className="relative h-48 overflow-hidden mx-6 mb-6 rounded-lg">
         <img 
           src={project.imageUrl} 
           alt={project.imageAlt}
           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        <div className="absolute bottom-4 left-4 right-4">
-          <div className="flex items-center gap-3 mb-2">
-            <div className={`w-10 h-10 bg-gradient-to-r ${project.iconGradient} rounded-lg flex items-center justify-center`}>
-              {project.icon}
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white drop-shadow-md">{project.title}</h3>
-              <p className="text-gray-200 text-sm font-medium">{project.subtitle}</p>
-            </div>
-          </div>
-        </div>
       </div>
       <div 
         className="p-6 cursor-pointer"
