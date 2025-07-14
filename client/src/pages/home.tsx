@@ -72,12 +72,12 @@ export default function Home() {
       videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn",
       behindScenesImages: [
         {
-          url: costBreakdown,
-          alt: "Cost breakdown showing call cost distribution with $0.59 total cost"
-        },
-        {
           url: callLogDetails,
           alt: "Call log details showing voice waveform and booking analysis for restaurant reservation"
+        },
+        {
+          url: costBreakdown,
+          alt: "Cost breakdown showing call cost distribution with $0.59 total cost"
         }
       ]
     },
@@ -189,7 +189,7 @@ export default function Home() {
             Recent Work
           </motion.h2>
 
-          <div className="space-y-32">
+          <div className="space-y-40">
             {projects.map((project, index) => (
               <motion.div
                 key={project.id}
@@ -258,7 +258,7 @@ export default function Home() {
 
                   {/* Embedded Content */}
                   {(project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) && (
-                    <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md">
+                    <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md mt-8">
                       <h4 className="text-xl font-bold text-emerald-800 mb-6">Project Demo</h4>
                       {project.videoEmbedUrl && (
                         <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
@@ -296,7 +296,7 @@ export default function Home() {
 
                   {/* Behind the Scenes Section */}
                   {project.behindScenesImages && (
-                    <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md">
+                    <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md mt-8">
                       <h4 className="text-xl font-bold text-emerald-800 mb-6">Behind the Scenes</h4>
                       <div className="grid md:grid-cols-2 gap-6">
                         {project.behindScenesImages.map((image, index) => (
