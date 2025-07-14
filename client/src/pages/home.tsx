@@ -145,7 +145,7 @@ export default function Home() {
                 <div className={`rounded-3xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-gray-200 shadow-lg`}>
                   
                   {/* Project Header with Challenge & Solution */}
-                  <div className="flex flex-col lg:flex-row items-start gap-8 mb-12">
+                  <div className="flex flex-col md:flex-row items-start gap-8 mb-12">
                     <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0`}>
                       {project.icon}
                     </div>
