@@ -1,5 +1,8 @@
 import HeroSection from "@/components/hero-section";
 import { motion } from "framer-motion";
+import conversationalAI1 from "@/assets/conversational-ai-1.png";
+import conversationalAI2 from "@/assets/conversational-ai-2.png";
+import conversationalAI3 from "@/assets/conversational-ai-3.png";
 
 interface Project {
   id: string;
@@ -20,6 +23,10 @@ interface Project {
   };
   imageUrl: string;
   imageAlt: string;
+  additionalImages?: Array<{
+    url: string;
+    alt: string;
+  }>;
   iconGradient: string;
   icon: React.ReactNode;
   accentColor: string;
@@ -87,6 +94,40 @@ export default function Home() {
       ),
       accentColor: "from-green-50 to-teal-50",
       loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
+    },
+    {
+      id: "conversational-ai",
+      title: "Conversational AI",
+      subtitle: "Conversational AI • 2025",
+      description: "",
+      challenge: "This buyers agent client was relying on offshore VA's to follow up with new leads manually and qualify them for a call with a sales rep. This often took days to complete and leads would often forget they had even reached out resulting in a low booking conversion rate.",
+      solution: "I built an AI conversation agent directly in their CRM to instantly reach out to leads after they submitted a form. This ran through a structured qualification call script, handled questions, and locked in bookings, completely autonomously.",
+      impact: {
+        metrics: [
+          { value: "75%", label: "Faster lead qualification", color: "text-orange-600" },
+          { value: "3x", label: "Increase in booking rate", color: "text-red-600" },
+          { value: "24/7", label: "Instant response time", color: "text-yellow-600" }
+        ]
+      },
+      imageUrl: conversationalAI1,
+      imageAlt: "Conversational AI chat interface showing lead qualification",
+      additionalImages: [
+        {
+          url: conversationalAI2,
+          alt: "SMS conversation showing AI qualifying property investment leads"
+        },
+        {
+          url: conversationalAI3,
+          alt: "SMS conversation showing AI booking consultation appointments"
+        }
+      ],
+      iconGradient: "from-orange-500 to-red-600",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+        </svg>
+      ),
+      accentColor: "from-orange-50 to-red-50"
     },
     {
       id: "fintech-app",
@@ -234,6 +275,31 @@ export default function Home() {
                           />
                         </div>
                       )}
+                    </div>
+                  )}
+
+                  {/* Image Gallery */}
+                  {project.additionalImages && project.additionalImages.length > 0 && (
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Conversation Examples</h4>
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div className="rounded-xl overflow-hidden bg-gray-100">
+                          <img 
+                            src={project.imageUrl} 
+                            alt={project.imageAlt}
+                            className="w-full h-auto object-cover"
+                          />
+                        </div>
+                        {project.additionalImages.map((image, idx) => (
+                          <div key={idx} className="rounded-xl overflow-hidden bg-gray-100">
+                            <img 
+                              src={image.url} 
+                              alt={image.alt}
+                              className="w-full h-auto object-cover"
+                            />
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
                 </div>
