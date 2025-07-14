@@ -278,6 +278,27 @@ export default function Home() {
                     </div>
                   )}
 
+                  {/* Results Section for Conversational AI */}
+                  {project.id === "conversational-ai" && (
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50 mb-8">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Results</h4>
+                      <div className="grid gap-4">
+                        <div className="flex items-center gap-3">
+                          <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                          <p className="text-apple-gray"><strong>36% increase in new leads</strong></p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="w-2 h-2 bg-blue-500 rounded-full"></span>
+                          <p className="text-apple-gray"><strong>17% increase in Discovery Calls booked</strong></p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className="w-2 h-2 bg-orange-500 rounded-full"></span>
+                          <p className="text-apple-gray"><strong>17 recovered leads</strong></p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
                   {/* Image Gallery */}
                   {project.additionalImages && project.additionalImages.length > 0 && (
                     <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
