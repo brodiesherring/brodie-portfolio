@@ -41,7 +41,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
             >
-              <p className="text-lg sm:text-xl lg:text-2xl text-apple-dark leading-relaxed text-center md:text-left font-medium">I’m Brodie Sherring. I love building business systems and in recent years, using AI to deliver experiences and outcomes that feel like magic! I’ve led CRM rollouts, built conversational agents, and redesigned marketing processes, not just for my own business, but for dozens of other clients across e-commerce, B2B, B2C, and retail. I’m not your standard operator. I’ve got a unique mix of strategic thinking and technical ability that helps me cut through the noise and focus on solving high stakes problems. </p>
+              <p className="text-lg sm:text-xl lg:text-2xl text-apple-dark leading-relaxed text-center md:text-left font-medium">Hi, I’m Brodie Sherring. I love building business systems and in recent years, using AI to deliver experiences and outcomes that feel like magic! I’ve led CRM rollouts, built conversational agents, and redesigned marketing processes, not just for my own business, but for dozens of other clients across e-commerce, B2B, B2C, and retail. I’m not your standard operator. I’ve got a unique mix of strategic thinking and technical ability that helps me cut through the noise and focus on solving high stakes problems. </p>
             </motion.div>
           </div>
         </motion.div>
