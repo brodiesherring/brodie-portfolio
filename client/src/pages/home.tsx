@@ -144,13 +144,13 @@ export default function Home() {
                 {/* Project Section */}
                 <div className={`rounded-3xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-gray-200 shadow-lg`}>
                   
-                  {/* Project Header with Challenge & Solution */}
-                  <div className="flex flex-col md:flex-row items-start gap-8 mb-12">
-                    <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0 self-start`}>
-                      {project.icon}
-                    </div>
-                    <div className="flex-1">
-                      <div className="mb-8">
+                  {/* Project Header */}
+                  <div className="mb-12">
+                    <div className="flex flex-col md:flex-row items-start gap-8 mb-8">
+                      <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0`}>
+                        {project.icon}
+                      </div>
+                      <div className="flex-1">
                         <h3 className="text-2xl md:text-3xl font-bold text-apple-dark mb-3">
                           {project.title}
                         </h3>
@@ -163,23 +163,23 @@ export default function Home() {
                           </p>
                         )}
                       </div>
-                      
-                      {/* Challenge & Solution alongside icon */}
-                      <div className="grid md:grid-cols-2 gap-6">
-                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50 h-fit">
-                          <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
-                            <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-                            Challenge
-                          </h4>
-                          <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
-                        </div>
-                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50 h-fit">
-                          <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
-                            <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                            Solution
-                          </h4>
-                          <p className="text-apple-gray leading-relaxed">{project.solution}</p>
-                        </div>
+                    </div>
+                    
+                    {/* Challenge & Solution aligned with icon */}
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                        <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                          <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                          Challenge
+                        </h4>
+                        <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
+                      </div>
+                      <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                        <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                          <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                          Solution
+                        </h4>
+                        <p className="text-apple-gray leading-relaxed">{project.solution}</p>
                       </div>
                     </div>
                   </div>
