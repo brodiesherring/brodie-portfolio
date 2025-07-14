@@ -116,37 +116,6 @@ export default function Home() {
       ),
       accentColor: "from-purple-50 to-pink-50",
       videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
-    },
-    {
-      id: "mobile-health",
-      title: "WellTrack Health App",
-      subtitle: "Healthcare Mobile App • 2023",
-      description: "A comprehensive health tracking application that helps users monitor vital signs, medications, and wellness goals with healthcare provider integration.",
-      challenge: "Patients struggled to consistently track their health data and communicate effectively with healthcare providers between appointments.",
-      solution: "Designed an intuitive health tracking app with smart reminders, data visualization, and secure provider communication features.",
-      capabilities: [
-        "Vital signs monitoring (blood pressure, heart rate, weight)",
-        "Medication reminders with photo recognition",
-        "Symptom logging with severity tracking",
-        "Secure messaging with healthcare team",
-        "Appointment scheduling and telehealth integration"
-      ],
-      impact: {
-        metrics: [
-          { value: "65%", label: "Improvement in medication adherence", color: "text-red-600" },
-          { value: "50%", label: "Reduction in missed appointments", color: "text-orange-600" },
-          { value: "4.8", label: "Average user rating", color: "text-green-600" }
-        ]
-      },
-      imageUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
-      imageAlt: "Healthcare mobile app design and medical devices",
-      iconGradient: "from-red-500 to-orange-600",
-      icon: (
-        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
-        </svg>
-      ),
-      accentColor: "from-red-50 to-orange-50"
     }
   ];
 
