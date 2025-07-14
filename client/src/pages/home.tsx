@@ -36,7 +36,7 @@ export default function Home() {
       id: "saas-dashboard",
       title: "AI Voice Agent",
       subtitle: "AI Voice Agent Orchestration • 2024",
-      description: "An AI voice agent that handles inbound calls, answers questions about the venue, menu, and events, takes bookings, and gives provides full visibility into call analytics and customer trends.",
+      description: "",
       challenge: "Busy periods meant calls were missed, bookings were lost, and staff had less time for guests in the restaurant, with no clear way to track customer interactions.",
       solution: "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
 
@@ -62,7 +62,7 @@ export default function Home() {
       id: "ecommerce-redesign",
       title: "AI Personalisation in B2B Outreach",
       subtitle: "Agency Lead Generation • 2023",
-      description: "Turned hours of manual research into seconds by using AI and Google Sheets to crank out accurate, ultra-personalized B2B emails that actually get replies.",
+      description: "",
       challenge: "Manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
       solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
       improvements: [
@@ -92,7 +92,7 @@ export default function Home() {
       id: "fintech-app",
       title: "Detailed Customer Journey & Automation Map",
       subtitle: "Marketing Automation • 2024",
-      description: "Mapped end-to-end customer journeys for key pharmacy personas, designing targeted automations that made our marketing more relevant and scalable.",
+      description: "",
       challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
       solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
 
