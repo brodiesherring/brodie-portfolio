@@ -48,7 +48,7 @@ export default function HeroSection() {
             >
               <div className="bg-white/80 rounded-xl p-6 border border-stone-200 shadow-lg">
                 <p className="text-lg sm:text-xl lg:text-2xl text-stone-800 leading-relaxed text-center md:text-left font-medium">
-                  Hi, I'm <span className="text-emerald-800 font-bold">Brodie Sherring</span>. I love building business systems and in recent years, using AI to deliver experiences and outcomes that feel like magic! I've led CRM rollouts, built conversational agents, and redesigned marketing processes, not just for my own business, but for dozens of other clients across e-commerce, B2B, B2C, and retail. I'm not your standard operator. I've got a unique mix of strategic thinking and technical ability that helps me cut through the noise and focus on solving high stakes problems.
+                  Hi, I'm <span className="text-emerald-800 font-bold">Brodie Sherring</span>. I love building business systems and in recent years, using AI to deliver experiences and outcomes that feel like <i>magic</i>! I've led CRM rollouts, built conversational agents, and redesigned marketing processes, not just for my own business, but for dozens of other clients across e-commerce, B2B, B2C, and retail. </br></br>I'm not your standard operator. I've got a unique mix of strategic thinking and technical ability that helps me cut through the noise and focus on solving high stakes problems.
                 </p>
               </div>
             </motion.div>
