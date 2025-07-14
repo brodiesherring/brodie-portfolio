@@ -2,7 +2,7 @@ import HeroSection from "@/components/hero-section";
 import { motion } from "framer-motion";
 import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
 import conversationalAI2 from "@assets/IMG_5609_1752508830002.png";
-import conversationalAI3 from "@assets/IMG_5610_1752508829999.png";
+import conversationalAI3 from "@assets/IMG_5610_1752512626998.png";
 import costBreakdown from "@assets/cost_breakdown_1752510231109.png";
 import callLogDetails from "@assets/call_log_details_1752510231109.png";
 
