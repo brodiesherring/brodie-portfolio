@@ -40,21 +40,31 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCardProps) {
   return (
     <Card className="overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1">
+      <div className="relative h-48 overflow-hidden">
+        <img 
+          src={project.imageUrl} 
+          alt={project.imageAlt}
+          className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+        <div className="absolute bottom-4 left-4 right-4">
+          <div className="flex items-center gap-3 mb-2">
+            <div className={`w-10 h-10 bg-gradient-to-r ${project.iconGradient} rounded-lg flex items-center justify-center`}>
+              {project.icon}
+            </div>
+            <div>
+              <h3 className="text-lg font-semibold text-white">{project.title}</h3>
+              <p className="text-gray-200 text-xs">{project.subtitle}</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <div 
-        className="p-8 cursor-pointer"
+        className="p-6 cursor-pointer"
         onClick={onToggle}
       >
         <div className="flex justify-between items-start">
           <div className="flex-1">
-            <div className="flex items-center gap-3 mb-4">
-              <div className={`w-12 h-12 bg-gradient-to-r ${project.iconGradient} rounded-xl flex items-center justify-center`}>
-                {project.icon}
-              </div>
-              <div>
-                <h3 className="text-xl font-semibold text-apple-dark">{project.title}</h3>
-                <p className="text-apple-gray text-sm">{project.subtitle}</p>
-              </div>
-            </div>
             <p className="text-apple-gray mb-4">
               {project.description}
             </p>
@@ -78,7 +88,7 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
             transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
             className="overflow-hidden"
           >
-            <div className="px-8 pb-8">
+            <div className="px-6 pb-6">
               <div className="border-t border-gray-100 pt-6">
                 {project.videoEmbedUrl && (
                   <div className="mb-6">
