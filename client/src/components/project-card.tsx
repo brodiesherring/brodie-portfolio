@@ -53,8 +53,8 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
               {project.icon}
             </div>
             <div>
-              <h3 className="text-lg font-semibold text-white">{project.title}</h3>
-              <p className="text-gray-200 text-xs">{project.subtitle}</p>
+              <h3 className="text-xl font-bold text-white drop-shadow-md">{project.title}</h3>
+              <p className="text-gray-200 text-sm font-medium">{project.subtitle}</p>
             </div>
           </div>
         </div>
