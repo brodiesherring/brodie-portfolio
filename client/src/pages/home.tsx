@@ -62,7 +62,7 @@ export default function Home() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
         </svg>
       ),
-      accentColor: "from-stone-100 to-emerald-50",
+      accentColor: "from-emerald-50 to-teal-50",
       videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
     },
     {
@@ -92,7 +92,7 @@ export default function Home() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
         </svg>
       ),
-      accentColor: "from-stone-100 to-slate-50",
+      accentColor: "from-slate-50 to-stone-100",
       loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
     },
     {
@@ -127,7 +127,7 @@ export default function Home() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
         </svg>
       ),
-      accentColor: "from-stone-100 to-amber-50"
+      accentColor: "from-amber-50 to-yellow-50"
     },
     {
       id: "fintech-app",
@@ -152,13 +152,13 @@ export default function Home() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
         </svg>
       ),
-      accentColor: "from-stone-100 to-teal-50",
+      accentColor: "from-teal-50 to-emerald-50",
       miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?embedMode=view_only_without_ui&moveToViewport=-27119,-17939,70707,36511&embedId=417087345679"
     }
   ];
 
   return (
-    <div className="bg-stone-50 min-h-screen">
+    <div className="bg-gradient-to-br from-stone-50 to-emerald-50 min-h-screen">
       <HeroSection />
       
       {/* Projects Section */}
@@ -183,7 +183,7 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
                 {/* Project Section */}
-                <div className={`rounded-2xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-stone-200 shadow-lg`}>
+                <div className={`rounded-2xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-stone-200 shadow-xl`}>
                   
                   {/* Project Header */}
                   <div className="mb-12">
@@ -208,16 +208,16 @@ export default function Home() {
                     
                     {/* Challenge & Solution aligned with icon */}
                     <div className="grid md:grid-cols-2 gap-6">
-                      <div className="bg-white/70 rounded-xl p-6 border border-stone-200/50">
+                      <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md">
                         <h4 className="text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2">
                           <span className="w-2 h-2 bg-red-500 rounded-full"></span>
                           Challenge
                         </h4>
                         <p className="text-stone-600 leading-relaxed">{project.challenge}</p>
                       </div>
-                      <div className="bg-white/70 rounded-xl p-6 border border-stone-200/50">
+                      <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md">
                         <h4 className="text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2">
-                          <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                          <span className="w-2 h-2 bg-emerald-500 rounded-full"></span>
                           Solution
                         </h4>
                         <p className="text-stone-600 leading-relaxed">{project.solution}</p>

@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 
 export default function ContactSection() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-stone-100">
-      <div className="max-w-4xl mx-auto text-center">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-emerald-50 to-teal-50">
+      <div className="max-w-4xl mx-auto text-center bg-white/60 rounded-2xl p-8 shadow-lg border border-stone-200">
         <motion.h2 
           className="text-3xl sm:text-4xl font-black mb-6 text-emerald-800"
           initial={{ opacity: 0, y: 20 }}

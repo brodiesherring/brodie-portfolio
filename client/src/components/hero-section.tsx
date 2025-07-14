@@ -3,7 +3,7 @@ import headshotImage from "@assets/Brodie-Headshot-2019-SMALL_1752506192116.png"
 
 export default function HeroSection() {
   return (
-    <section className="py-8 sm:py-12 lg:py-20 flex items-center justify-center px-4 sm:px-6 lg:px-12">
+    <section className="py-8 sm:py-12 lg:py-20 flex items-center justify-center px-4 sm:px-6 lg:px-12 bg-gradient-to-br from-stone-50 to-emerald-50">
       <div className="max-w-7xl mx-auto w-full">
         <motion.h1 
           className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight mb-12 leading-tight text-center"
@@ -20,7 +20,7 @@ export default function HeroSection() {
         </motion.h1>
         
         <motion.div 
-          className="bg-stone-100 rounded-2xl p-8 md:p-12 lg:p-16 border border-stone-200 shadow-lg relative"
+          className="bg-gradient-to-br from-white to-stone-50 rounded-2xl p-8 md:p-12 lg:p-16 border border-stone-200 shadow-xl relative"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -36,7 +36,7 @@ export default function HeroSection() {
               <img 
                 src={headshotImage}
                 alt="Brodie Sherring - Professional headshot"
-                className="w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full object-cover shadow-xl border-4 border-white"
+                className="w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full object-cover shadow-2xl border-4 border-white"
               />
             </motion.div>
             
@@ -46,7 +46,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
             >
-              <div className="bg-white/70 rounded-xl p-6 border border-stone-200 shadow-sm">
+              <div className="bg-white/80 rounded-xl p-6 border border-stone-200 shadow-lg">
                 <p className="text-lg sm:text-xl lg:text-2xl text-stone-800 leading-relaxed text-center md:text-left font-medium">
                   Hi, I'm <span className="text-emerald-800 font-bold">Brodie Sherring</span>. I love building business systems and in recent years, using AI to deliver experiences and outcomes that feel like magic! I've led CRM rollouts, built conversational agents, and redesigned marketing processes, not just for my own business, but for dozens of other clients across e-commerce, B2B, B2C, and retail. I'm not your standard operator. I've got a unique mix of strategic thinking and technical ability that helps me cut through the noise and focus on solving high stakes problems.
                 </p>
