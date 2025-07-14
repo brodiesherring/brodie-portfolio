@@ -144,39 +144,43 @@ export default function Home() {
                 {/* Project Section */}
                 <div className={`rounded-3xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-gray-200 shadow-lg`}>
                   
-                  {/* Project Header */}
+                  {/* Project Header with Challenge & Solution */}
                   <div className="flex flex-col lg:flex-row items-start gap-8 mb-12">
                     <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0`}>
                       {project.icon}
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-2xl md:text-3xl font-bold text-apple-dark mb-3">
-                        {project.title}
-                      </h3>
-                      <p className="text-lg text-apple-gray mb-4 font-medium">
-                        {project.subtitle}
-                      </p>
-                      <p className="text-lg text-apple-dark leading-relaxed">
-                        {project.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Challenge & Solution */}
-                  <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
-                        <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-                        Challenge
-                      </h4>
-                      <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
-                    </div>
-                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
-                        <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                        Solution
-                      </h4>
-                      <p className="text-apple-gray leading-relaxed">{project.solution}</p>
+                    <div className="flex-1 space-y-6">
+                      <div>
+                        <h3 className="text-2xl md:text-3xl font-bold text-apple-dark mb-3">
+                          {project.title}
+                        </h3>
+                        <p className="text-lg text-apple-gray mb-4 font-medium">
+                          {project.subtitle}
+                        </p>
+                        {project.description && (
+                          <p className="text-lg text-apple-dark leading-relaxed">
+                            {project.description}
+                          </p>
+                        )}
+                      </div>
+                      
+                      {/* Challenge & Solution alongside icon */}
+                      <div className="grid gap-6">
+                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                          <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                            <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                            Challenge
+                          </h4>
+                          <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
+                        </div>
+                        <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                          <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                            <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                            Solution
+                          </h4>
+                          <p className="text-apple-gray leading-relaxed">{project.solution}</p>
+                        </div>
+                      </div>
                     </div>
                   </div>
 
