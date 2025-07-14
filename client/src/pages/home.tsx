@@ -3,6 +3,8 @@ import { motion } from "framer-motion";
 import conversationalAI1 from "@/assets/conversational-ai-1.png";
 import conversationalAI2 from "@/assets/conversational-ai-2.png";
 import conversationalAI3 from "@/assets/conversational-ai-3.png";
+import costBreakdown from "@assets/cost_breakdown_1752510231109.png";
+import callLogDetails from "@assets/call_log_details_1752510231109.png";
 
 interface Project {
   id: string;
@@ -34,6 +36,10 @@ interface Project {
   showVapiWidget?: boolean;
   loomEmbedUrl?: string; // Added loomEmbedUrl
   youtubeEmbedUrl?: string; // Added youtubeEmbedUrl
+  behindScenesImages?: Array<{
+    url: string;
+    alt: string;
+  }>;
 }
 
 export default function Home() {
@@ -63,7 +69,17 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-emerald-50 to-teal-50",
-      videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
+      videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn",
+      behindScenesImages: [
+        {
+          url: costBreakdown,
+          alt: "Cost breakdown showing call cost distribution with $0.59 total cost"
+        },
+        {
+          url: callLogDetails,
+          alt: "Call log details showing voice waveform and booking analysis for restaurant reservation"
+        }
+      ]
     },
     {
       id: "conversational-ai",
@@ -242,8 +258,8 @@ export default function Home() {
 
                   {/* Embedded Content */}
                   {(project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) && (
-                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Project Demo</h4>
+                    <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md">
+                      <h4 className="text-xl font-bold text-emerald-800 mb-6">Project Demo</h4>
                       {project.videoEmbedUrl && (
                         <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
                           <iframe
@@ -275,6 +291,24 @@ export default function Home() {
                           />
                         </div>
                       )}
+                    </div>
+                  )}
+
+                  {/* Behind the Scenes Section */}
+                  {project.behindScenesImages && (
+                    <div className="bg-white/80 rounded-xl p-6 border border-stone-200/50 shadow-md">
+                      <h4 className="text-xl font-bold text-emerald-800 mb-6">Behind the Scenes</h4>
+                      <div className="grid md:grid-cols-2 gap-6">
+                        {project.behindScenesImages.map((image, index) => (
+                          <div key={index} className="bg-stone-50 rounded-lg p-4 border border-stone-200">
+                            <img 
+                              src={image.url} 
+                              alt={image.alt}
+                              className="w-full h-auto rounded-lg shadow-sm"
+                            />
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   )}
 
