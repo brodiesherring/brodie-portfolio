@@ -181,7 +181,7 @@ export default function Home() {
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <motion.h2 
-            className="text-3xl sm:text-4xl font-black text-center mb-20 text-emerald-800"
+            className="text-4xl sm:text-5xl lg:text-6xl font-black text-center mb-20 text-emerald-800"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
