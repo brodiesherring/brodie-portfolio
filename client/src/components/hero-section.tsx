@@ -3,121 +3,47 @@ import headshotImage from "@assets/brodie_headshot_1752422572148.jpeg";
 
 export default function HeroSection() {
   return (
-    <section className="min-h-screen bg-[#F5F2EA] relative overflow-hidden">
-      {/* Navigation */}
-      <motion.nav 
-        className="absolute top-8 left-1/2 transform -translate-x-1/2 z-20"
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <div className="bg-white rounded-full px-8 py-4 shadow-lg">
-          <div className="flex space-x-8 text-sm font-medium text-gray-800">
-            <span className="cursor-pointer hover:text-[#5A8068] transition-colors">WORKS</span>
-            <span className="cursor-pointer hover:text-[#5A8068] transition-colors">ABOUT</span>
-            <span className="cursor-pointer hover:text-[#5A8068] transition-colors">TESTIMONIAL</span>
-            <span className="cursor-pointer hover:text-[#5A8068] transition-colors">CONTACT</span>
-          </div>
-        </div>
-      </motion.nav>
-
-      {/* Social Links */}
-      <motion.div 
-        className="absolute top-8 right-8 z-20 hidden md:block"
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-      >
-        <div className="text-right text-xs font-medium text-gray-600 space-y-1">
-          <div className="cursor-pointer hover:text-[#5A8068] transition-colors">LINKEDIN</div>
-          <div className="cursor-pointer hover:text-[#5A8068] transition-colors">TWITTER</div>
-          <div className="cursor-pointer hover:text-[#5A8068] transition-colors">GITHUB</div>
-        </div>
-      </motion.div>
-
-      {/* Main Content Container */}
-      <div className="relative h-screen flex items-center justify-center">
-        
-        {/* Background Typography */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <motion.div 
-            className="text-[#5A8068] font-black text-[12vw] md:text-[180px] lg:text-[220px] leading-none tracking-tighter opacity-80"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 0.8, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut", delay: 0.3 }}
-          >
-            <div className="text-center">
-              <div>AI &</div>
-              <div>AUTOMATION</div>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Portrait */}
-        <motion.div 
-          className="relative z-10"
-          initial={{ opacity: 0, y: 50 }}
+    <section className="py-8 sm:py-12 lg:py-20 flex items-center justify-center px-4 sm:px-6 lg:px-12">
+      <div className="max-w-7xl mx-auto w-full">
+        <motion.h1 
+          className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-12 leading-tight text-apple-dark text-center"
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.6 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <img 
-            src={headshotImage}
-            alt="Brodie Sherring - Professional headshot"
-            className="w-64 h-80 md:w-80 md:h-96 lg:w-96 lg:h-[480px] object-cover object-center"
-            style={{
-              clipPath: "polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%)"
-            }}
-          />
-        </motion.div>
-
-        {/* Intro Text - Top */}
+          AI & Automation for
+          <span className="block text-blue-500">Business Impact</span>
+        </motion.h1>
+        
         <motion.div 
-          className="absolute top-1/4 left-8 md:left-16 lg:left-24 z-15"
-          initial={{ opacity: 0, x: -30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
+          className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-2xl p-8 md:p-12 lg:p-16 border border-gray-200 shadow-sm"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 leading-tight">
-            HI THERE, I'M BRODIE
-          </h1>
-        </motion.div>
-
-        {/* Description - Right */}
-        <motion.div 
-          className="absolute bottom-1/4 right-8 md:right-16 lg:right-24 max-w-xs z-15"
-          initial={{ opacity: 0, x: 30 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 1 }}
-        >
-          <p className="text-xs md:text-sm text-gray-700 leading-relaxed font-medium uppercase tracking-wide">
-            I AM A SYSTEMS THINKER WHO LOVES SOLVING MESSY, REAL-WORLD PROBLEMS. 
-            OVER A DECADE IN RETAIL AND E-COMM, I'VE BLENDED AI, AUTOMATION AND DATA 
-            TO BUILD TOOLS THAT CUT OUT THE BUSYWORK.
-          </p>
-        </motion.div>
-
-        {/* Code Symbol */}
-        <motion.div 
-          className="absolute bottom-1/3 right-1/4 z-15 hidden lg:block"
-          initial={{ opacity: 0, rotate: -45 }}
-          animate={{ opacity: 1, rotate: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut", delay: 1.2 }}
-        >
-          <div className="text-6xl font-bold text-[#5A8068] opacity-70">
-            &lt;/&gt;
+          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-12 lg:gap-16">
+            <motion.div
+              className="flex-shrink-0"
+              initial={{ opacity: 0, x: -20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+            >
+              <img 
+                src={headshotImage}
+                alt="Brodie Sherring - Professional headshot"
+                className="w-48 h-48 md:w-56 md:h-56 lg:w-64 lg:h-64 rounded-full object-cover shadow-xl border-4 border-white"
+              />
+            </motion.div>
+            
+            <motion.div 
+              className="flex-1 flex items-center"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.5 }}
+            >
+              <p className="text-lg sm:text-xl lg:text-2xl text-apple-dark leading-relaxed text-center md:text-left font-medium">Hi, I’m Brodie Sherring. I love building business systems and in recent years, using AI to deliver experiences and outcomes that feel like magic! I’ve led CRM rollouts, built conversational agents, and redesigned marketing processes, not just for my own business, but for dozens of other clients across e-commerce, B2B, B2C, and retail. I’m not your standard operator. I’ve got a unique mix of strategic thinking and technical ability that helps me cut through the noise and focus on solving high stakes problems. </p>
+            </motion.div>
           </div>
-        </motion.div>
-
-        {/* Name/Brand - Top Left */}
-        <motion.div 
-          className="absolute top-8 left-8 z-20"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-        >
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-800 italic">
-            Brodie
-          </h2>
         </motion.div>
       </div>
     </section>

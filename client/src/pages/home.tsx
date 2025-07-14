@@ -117,14 +117,14 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-[#F5F2EA] min-h-screen">
+    <div className="bg-apple-light min-h-screen">
       <HeroSection />
       
       {/* Projects Section */}
-      <section className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+      <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <motion.h2 
-            className="text-3xl sm:text-4xl font-bold text-center mb-20 text-gray-800"
+            className="text-3xl sm:text-4xl font-bold text-center mb-20 text-apple-dark"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -142,21 +142,21 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
                 {/* Project Section */}
-                <div className="rounded-3xl p-8 md:p-12 lg:p-16 bg-[#F5F2EA] border border-gray-200 shadow-lg">
+                <div className={`rounded-3xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-gray-200 shadow-lg`}>
                   
                   {/* Project Header */}
                   <div className="flex flex-col lg:flex-row items-start gap-8 mb-12">
-                    <div className="rounded-2xl p-4 bg-[#5A8068] shadow-lg flex-shrink-0">
+                    <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0`}>
                       {project.icon}
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+                      <h3 className="text-2xl md:text-3xl font-bold text-apple-dark mb-3">
                         {project.title}
                       </h3>
-                      <p className="text-lg text-gray-600 mb-4 font-medium">
+                      <p className="text-lg text-apple-gray mb-4 font-medium">
                         {project.subtitle}
                       </p>
-                      <p className="text-lg text-gray-800 leading-relaxed">
+                      <p className="text-lg text-apple-dark leading-relaxed">
                         {project.description}
                       </p>
                     </div>
@@ -164,31 +164,31 @@ export default function Home() {
 
                   {/* Challenge & Solution */}
                   <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-                      <h4 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
                         <span className="w-2 h-2 bg-red-500 rounded-full"></span>
                         Challenge
                       </h4>
-                      <p className="text-gray-600 leading-relaxed">{project.challenge}</p>
+                      <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
                     </div>
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-                      <h4 className="text-xl font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                        <span className="w-2 h-2 bg-[#5A8068] rounded-full"></span>
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                        <span className="w-2 h-2 bg-green-500 rounded-full"></span>
                         Solution
                       </h4>
-                      <p className="text-gray-600 leading-relaxed">{project.solution}</p>
+                      <p className="text-apple-gray leading-relaxed">{project.solution}</p>
                     </div>
                   </div>
 
                   {/* Features/Improvements */}
                   {project.improvements && (
                     <div className="mb-12">
-                      <h4 className="text-xl font-semibold text-gray-800 mb-6">Key Improvements</h4>
+                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Key Improvements</h4>
                       <div className="grid gap-4">
                         {project.improvements.map((improvement, idx) => (
-                          <div key={idx} className="flex items-start gap-3 bg-white rounded-xl p-4 border border-gray-200 shadow-sm">
-                            <span className="w-2 h-2 bg-[#5A8068] rounded-full mt-3 flex-shrink-0"></span>
-                            <p className="text-gray-600 leading-relaxed">{improvement}</p>
+                          <div key={idx} className="flex items-start gap-3 bg-white/50 rounded-xl p-4">
+                            <span className="w-2 h-2 bg-blue-500 rounded-full mt-3 flex-shrink-0"></span>
+                            <p className="text-apple-gray leading-relaxed">{improvement}</p>
                           </div>
                         ))}
                       </div>
@@ -197,8 +197,8 @@ export default function Home() {
 
                   {/* Embedded Content */}
                   {(project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) && (
-                    <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm">
-                      <h4 className="text-xl font-semibold text-gray-800 mb-6">Project Demo</h4>
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Project Demo</h4>
                       {project.videoEmbedUrl && (
                         <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
                           <iframe
