@@ -1,7 +1,5 @@
 import HeroSection from "@/components/hero-section";
-import ProjectCard from "@/components/project-card";
-import { useState } from "react";
-import ContactSection from "../components/contact-section";
+import { motion } from "framer-motion";
 
 interface Project {
   id: string;
@@ -32,7 +30,6 @@ interface Project {
 }
 
 export default function Home() {
-  const [expandedProject, setExpandedProject] = useState<string | null>(null);
 
   const projects: Project[] = [
     {
@@ -119,37 +116,149 @@ export default function Home() {
     }
   ];
 
-  const toggleProject = (projectId: string) => {
-    setExpandedProject(expandedProject === projectId ? null : projectId);
-  };
-
   return (
     <div className="bg-apple-light min-h-screen">
       <HeroSection />
+      
+      {/* Projects Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center mb-16 text-apple-dark">
+        <div className="max-w-6xl mx-auto">
+          <motion.h2 
+            className="text-3xl sm:text-4xl font-bold text-center mb-20 text-apple-dark"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
             Recent Work
-          </h2>
+          </motion.h2>
 
-          <div className="space-y-8">
-            {projects.map((project) => (
-              <ProjectCard
+          <div className="space-y-32">
+            {projects.map((project, index) => (
+              <motion.div
                 key={project.id}
-                project={project}
-                isExpanded={expandedProject === project.id}
-                onToggle={() => toggleProject(project.id)}
-              />
+                className="relative"
+                initial={{ opacity: 0, y: 50 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: index * 0.2 }}
+              >
+                {/* Project Section */}
+                <div className={`rounded-3xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-gray-200 shadow-lg`}>
+                  
+                  {/* Project Header */}
+                  <div className="flex flex-col lg:flex-row items-start gap-8 mb-12">
+                    <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0`}>
+                      {project.icon}
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-2xl md:text-3xl font-bold text-apple-dark mb-3">
+                        {project.title}
+                      </h3>
+                      <p className="text-lg text-apple-gray mb-4 font-medium">
+                        {project.subtitle}
+                      </p>
+                      <p className="text-lg text-apple-dark leading-relaxed">
+                        {project.description}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Challenge & Solution */}
+                  <div className="grid md:grid-cols-2 gap-8 mb-12">
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                        <span className="w-2 h-2 bg-red-500 rounded-full"></span>
+                        Challenge
+                      </h4>
+                      <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
+                    </div>
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                        <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+                        Solution
+                      </h4>
+                      <p className="text-apple-gray leading-relaxed">{project.solution}</p>
+                    </div>
+                  </div>
+
+                  {/* Features/Improvements */}
+                  {project.improvements && (
+                    <div className="mb-12">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Key Improvements</h4>
+                      <div className="grid gap-4">
+                        {project.improvements.map((improvement, idx) => (
+                          <div key={idx} className="flex items-start gap-3 bg-white/50 rounded-xl p-4">
+                            <span className="w-2 h-2 bg-blue-500 rounded-full mt-3 flex-shrink-0"></span>
+                            <p className="text-apple-gray leading-relaxed">{improvement}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Impact Metrics */}
+                  <div className="mb-12">
+                    <h4 className="text-xl font-semibold text-apple-dark mb-6">Impact</h4>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {project.impact.metrics.map((metric, idx) => (
+                        <div key={idx} className="bg-white/70 rounded-xl p-6 text-center border border-white/50">
+                          <div className={`text-3xl font-bold ${metric.color} mb-2`}>
+                            {metric.value}
+                          </div>
+                          <p className="text-sm text-apple-gray font-medium">{metric.label}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Embedded Content */}
+                  {(project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) && (
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
+                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Project Demo</h4>
+                      {project.videoEmbedUrl && (
+                        <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
+                          <iframe
+                            src={project.videoEmbedUrl}
+                            title={`${project.title} Demo`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                            className="w-full h-full"
+                          />
+                        </div>
+                      )}
+                      {project.loomEmbedUrl && (
+                        <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
+                          <iframe
+                            src={project.loomEmbedUrl}
+                            title={`${project.title} Demo`}
+                            allowFullScreen
+                            className="w-full h-full"
+                          />
+                        </div>
+                      )}
+                      {project.miroEmbedUrl && (
+                        <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
+                          <iframe
+                            src={project.miroEmbedUrl}
+                            title={`${project.title} Demo`}
+                            allowFullScreen
+                            className="w-full h-full"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
+      
       <footer className="py-12 px-4 sm:px-6 lg:px-8 bg-white border-t border-gray-100">
         <div className="max-w-4xl mx-auto text-center">
           <p className="text-apple-gray">© 2025 Brodie Sherring. AI & Automation.</p>
         </div>
       </footer>
-
     </div>
   );
 }
