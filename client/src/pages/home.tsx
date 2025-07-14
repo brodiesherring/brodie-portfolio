@@ -36,30 +36,30 @@ export default function Home() {
 
   const projects: Project[] = [
     {
-      id: "fintech-app",
-      title: "Detailed Customer Journey & Automation Map",
-      subtitle: "Marketing Automation • 2024",
-      description: "Mapped end-to-end customer journeys for key pharmacy personas, designing targeted automations that made our marketing more relevant and scalable.",
-      challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
-      solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
+      id: "saas-dashboard",
+      title: "AI Voice Agent",
+      subtitle: "AI Voice Agent Orchestration • 2024",
+      description: "An AI voice agent that handles inbound calls, answers questions about the venue, menu, and events, takes bookings, and gives provides full visibility into call analytics and customer trends.",
+      challenge: "Busy periods meant calls were missed, bookings were lost, and staff had less time for guests in the restaurant, with no clear way to track customer interactions.",
+      solution: "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
 
       impact: {
         metrics: [
-          { value: "40%", label: "Increase in user engagement", color: "text-blue-600" },
-          { value: "85%", label: "User satisfaction score", color: "text-purple-600" },
-          { value: "25%", label: "Improvement in financial habits", color: "text-green-600" }
+          { value: "80%", label: "Reduction in report creation time", color: "text-purple-600" },
+          { value: "150%", label: "Increase in data-driven decisions", color: "text-pink-600" },
+          { value: "92%", label: "User adoption rate", color: "text-indigo-600" }
         ]
       },
-      imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
-      imageAlt: "FinanceFlow app design mockups on desk",
-      iconGradient: "from-blue-500 to-purple-600",
+      imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
+      imageAlt: "Analytics dashboard design with charts and graphs",
+      iconGradient: "from-purple-500 to-pink-600",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 012-2h2a2 2 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
         </svg>
       ),
-      accentColor: "from-blue-50 to-purple-50",
-      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970"
+      accentColor: "from-purple-50 to-pink-50",
+      videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
     },
     {
       id: "ecommerce-redesign",
@@ -92,30 +92,30 @@ export default function Home() {
       loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
     },
     {
-      id: "saas-dashboard",
-      title: "AI Voice Agent",
-      subtitle: "AI Voice Agent Orchestration • 2024",
-      description: "An AI voice agent that handles inbound calls, answers questions about the venue, menu, and events, takes bookings, and gives provides full visibility into call analytics and customer trends.",
-      challenge: "Busy periods meant calls were missed, bookings were lost, and staff had less time for guests in the restaurant, with no clear way to track customer interactions.",
-      solution: "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
+      id: "fintech-app",
+      title: "Detailed Customer Journey & Automation Map",
+      subtitle: "Marketing Automation • 2024",
+      description: "Mapped end-to-end customer journeys for key pharmacy personas, designing targeted automations that made our marketing more relevant and scalable.",
+      challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
+      solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
 
       impact: {
         metrics: [
-          { value: "80%", label: "Reduction in report creation time", color: "text-purple-600" },
-          { value: "150%", label: "Increase in data-driven decisions", color: "text-pink-600" },
-          { value: "92%", label: "User adoption rate", color: "text-indigo-600" }
+          { value: "40%", label: "Increase in user engagement", color: "text-blue-600" },
+          { value: "85%", label: "User satisfaction score", color: "text-purple-600" },
+          { value: "25%", label: "Improvement in financial habits", color: "text-green-600" }
         ]
       },
-      imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
-      imageAlt: "Analytics dashboard design with charts and graphs",
-      iconGradient: "from-purple-500 to-pink-600",
+      imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
+      imageAlt: "FinanceFlow app design mockups on desk",
+      iconGradient: "from-blue-500 to-purple-600",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"/>
         </svg>
       ),
-      accentColor: "from-purple-50 to-pink-50",
-      videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
+      accentColor: "from-blue-50 to-purple-50",
+      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970"
     }
   ];
 
