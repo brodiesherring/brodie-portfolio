@@ -280,7 +280,7 @@ export default function Home() {
 
                   {/* Results Section for Conversational AI */}
                   {project.id === "conversational-ai" && (
-                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50 mb-8">
+                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50 mb-6">
                       <h4 className="text-xl font-semibold text-apple-dark mb-6">Results</h4>
                       <div className="grid gap-4">
                         <div className="flex items-center gap-3">
