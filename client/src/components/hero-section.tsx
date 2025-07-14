@@ -11,7 +11,7 @@ export default function HeroSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          AI & Automation for Real
+          AI & Automation for
           <span className="block text-blue-500">Business Impact</span>
         </motion.h1>
         
