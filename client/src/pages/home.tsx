@@ -66,36 +66,6 @@ export default function Home() {
       videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
     },
     {
-      id: "ecommerce-redesign",
-      title: "AI Personalisation in B2B Outreach",
-      subtitle: "Agency Lead Generation • 2023",
-      description: "",
-      challenge: "Manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
-      solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
-      improvements: [
-        "Instantly pinpoints each brand's exact niche and top competitors to make emails feel one-to-one",
-        "Generates personalised PS lines that name-drop real competitors, boosting relevance and reply rates",
-        "Cuts hours of manual research down to seconds by running everything through a smart AI + Google Sheets setup"
-      ],
-      impact: {
-        metrics: [
-          { value: "45%", label: "Reduction in cart abandonment", color: "text-emerald-600" },
-          { value: "60%", label: "Increase in conversion rate", color: "text-teal-600" },
-          { value: "35%", label: "Growth in repeat customers", color: "text-slate-600" }
-        ]
-      },
-      imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
-      imageAlt: "Sustainable products layout for e-commerce design",
-      iconGradient: "from-slate-600 to-stone-700",
-      icon: (
-        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-        </svg>
-      ),
-      accentColor: "from-slate-50 to-stone-100",
-      loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
-    },
-    {
       id: "conversational-ai",
       title: "Conversational AI",
       subtitle: "Conversational AI • 2025",
@@ -128,6 +98,36 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-amber-50 to-yellow-50"
+    },
+    {
+      id: "ecommerce-redesign",
+      title: "AI Personalisation in B2B Outreach",
+      subtitle: "Agency Lead Generation • 2023",
+      description: "",
+      challenge: "Manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
+      solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
+      improvements: [
+        "Instantly pinpoints each brand's exact niche and top competitors to make emails feel one-to-one",
+        "Generates personalised PS lines that name-drop real competitors, boosting relevance and reply rates",
+        "Cuts hours of manual research down to seconds by running everything through a smart AI + Google Sheets setup"
+      ],
+      impact: {
+        metrics: [
+          { value: "45%", label: "Reduction in cart abandonment", color: "text-emerald-600" },
+          { value: "60%", label: "Increase in conversion rate", color: "text-teal-600" },
+          { value: "35%", label: "Growth in repeat customers", color: "text-slate-600" }
+        ]
+      },
+      imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
+      imageAlt: "Sustainable products layout for e-commerce design",
+      iconGradient: "from-slate-600 to-stone-700",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+      ),
+      accentColor: "from-slate-50 to-stone-100",
+      loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
     },
     {
       id: "fintech-app",
