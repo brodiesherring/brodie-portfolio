@@ -93,8 +93,8 @@ export default function Home() {
       title: "Detailed Customer Journey & Automation Map",
       subtitle: "Marketing Automation • 2024",
       description: "",
-      challenge: "No clear customer lifecycle map, causing uncertainty and missed marketing opportunities across key pharmacy personas.",
-      solution: "Developed detailed persona journey maps and automation flows to unify marketing, unlock opportunities, and scale growth.",
+      challenge: "At Wizard Pharmacy there was no clear lifecycle map, causing uncertainty and missed marketing opportunities across our 7 key customer personas.",
+      solution: "I created detailed persona journey maps for each of our 7 personas, bringing in insights from various departments. This enabled us to scale our marketing efforts with a clear roadmap at every stage of the journey.",
 
       impact: {
         metrics: [
