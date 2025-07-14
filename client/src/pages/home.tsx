@@ -37,7 +37,7 @@ export default function Home() {
       title: "AI Voice Agent",
       subtitle: "AI Voice Agent Orchestration • 2024",
       description: "",
-      challenge: "Busy periods meant calls were missed, bookings were lost, and staff had less time for guests in the restaurant, with no clear way to track customer interactions.",
+      challenge: "For this client demo, their restaurant was missing calls, bookings were getting lost, and staff when they did answer calls had less time for guests in the restaurant. Messages left for managers and following shifts were also getting lost resulting in an increase in customer complaints.",
       solution: "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
 
       impact: {
