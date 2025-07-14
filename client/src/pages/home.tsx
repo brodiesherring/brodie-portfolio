@@ -165,7 +165,7 @@ export default function Home() {
                       </div>
                       
                       {/* Challenge & Solution alongside icon */}
-                      <div className="grid gap-6">
+                      <div className="grid md:grid-cols-2 gap-6">
                         <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
                           <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
                             <span className="w-2 h-2 bg-red-500 rounded-full"></span>
