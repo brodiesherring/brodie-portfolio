@@ -24,11 +24,15 @@
   --ring: hsl(29, 15%, 7%);
   --radius: 0.5rem;
   
-  /* Apple-inspired colors */
-  --apple-dark: hsl(0, 0%, 11%);
-  --apple-gray: hsl(0, 0%, 53%);
-  --apple-light: hsl(240, 12%, 99%);
-  --apple-blue: hsl(211, 100%, 50%);
+  /* Professional portfolio colors */
+  --apple-dark: hsl(158, 36%, 20%);
+  --apple-gray: hsl(30, 6%, 45%);
+  --apple-light: hsl(30, 20%, 96%);
+  --apple-blue: hsl(158, 50%, 40%);
+  --accent-teal: hsl(174, 50%, 45%);
+  --accent-sage: hsl(140, 20%, 55%);
+  --accent-amber: hsl(45, 85%, 60%);
+  --accent-slate: hsl(210, 20%, 30%);
 }
 
 .dark {

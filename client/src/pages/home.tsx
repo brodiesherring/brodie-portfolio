@@ -49,20 +49,20 @@ export default function Home() {
 
       impact: {
         metrics: [
-          { value: "80%", label: "Reduction in report creation time", color: "text-purple-600" },
-          { value: "150%", label: "Increase in data-driven decisions", color: "text-pink-600" },
-          { value: "92%", label: "User adoption rate", color: "text-indigo-600" }
+          { value: "80%", label: "Reduction in report creation time", color: "text-emerald-600" },
+          { value: "150%", label: "Increase in data-driven decisions", color: "text-teal-600" },
+          { value: "92%", label: "User adoption rate", color: "text-slate-600" }
         ]
       },
       imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
       imageAlt: "Analytics dashboard design with charts and graphs",
-      iconGradient: "from-purple-500 to-pink-600",
+      iconGradient: "from-emerald-600 to-teal-700",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
         </svg>
       ),
-      accentColor: "from-purple-50 to-pink-50",
+      accentColor: "from-stone-100 to-emerald-50",
       videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn"
     },
     {
@@ -79,20 +79,20 @@ export default function Home() {
       ],
       impact: {
         metrics: [
-          { value: "45%", label: "Reduction in cart abandonment", color: "text-green-600" },
+          { value: "45%", label: "Reduction in cart abandonment", color: "text-emerald-600" },
           { value: "60%", label: "Increase in conversion rate", color: "text-teal-600" },
-          { value: "35%", label: "Growth in repeat customers", color: "text-blue-600" }
+          { value: "35%", label: "Growth in repeat customers", color: "text-slate-600" }
         ]
       },
       imageUrl: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
       imageAlt: "Sustainable products layout for e-commerce design",
-      iconGradient: "from-green-500 to-teal-600",
+      iconGradient: "from-slate-600 to-stone-700",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
         </svg>
       ),
-      accentColor: "from-green-50 to-teal-50",
+      accentColor: "from-stone-100 to-slate-50",
       loomEmbedUrl: "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75"
     },
     {
@@ -104,9 +104,9 @@ export default function Home() {
       solution: "I built an AI conversation agent directly in their CRM to instantly reach out to leads after they submitted a form. This ran through a structured qualification call script, handled questions, and locked in bookings, completely autonomously.",
       impact: {
         metrics: [
-          { value: "75%", label: "Faster lead qualification", color: "text-orange-600" },
-          { value: "3x", label: "Increase in booking rate", color: "text-red-600" },
-          { value: "24/7", label: "Instant response time", color: "text-yellow-600" }
+          { value: "75%", label: "Faster lead qualification", color: "text-amber-600" },
+          { value: "3x", label: "Increase in booking rate", color: "text-yellow-600" },
+          { value: "24/7", label: "Instant response time", color: "text-stone-600" }
         ]
       },
       imageUrl: conversationalAI1,
@@ -121,13 +121,13 @@ export default function Home() {
           alt: "SMS conversation showing AI booking consultation appointments"
         }
       ],
-      iconGradient: "from-orange-500 to-red-600",
+      iconGradient: "from-amber-600 to-yellow-700",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
         </svg>
       ),
-      accentColor: "from-orange-50 to-red-50"
+      accentColor: "from-stone-100 to-amber-50"
     },
     {
       id: "fintech-app",
@@ -139,33 +139,33 @@ export default function Home() {
 
       impact: {
         metrics: [
-          { value: "40%", label: "Increase in user engagement", color: "text-blue-600" },
-          { value: "85%", label: "User satisfaction score", color: "text-purple-600" },
-          { value: "25%", label: "Improvement in financial habits", color: "text-green-600" }
+          { value: "40%", label: "Increase in user engagement", color: "text-teal-600" },
+          { value: "85%", label: "User satisfaction score", color: "text-emerald-600" },
+          { value: "25%", label: "Improvement in financial habits", color: "text-stone-600" }
         ]
       },
       imageUrl: "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
       imageAlt: "FinanceFlow app design mockups on desk",
-      iconGradient: "from-blue-500 to-purple-600",
+      iconGradient: "from-teal-600 to-emerald-700",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
         </svg>
       ),
-      accentColor: "from-blue-50 to-purple-50",
+      accentColor: "from-stone-100 to-teal-50",
       miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?embedMode=view_only_without_ui&moveToViewport=-27119,-17939,70707,36511&embedId=417087345679"
     }
   ];
 
   return (
-    <div className="bg-apple-light min-h-screen">
+    <div className="bg-stone-50 min-h-screen">
       <HeroSection />
       
       {/* Projects Section */}
       <section className="py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-6xl mx-auto">
           <motion.h2 
-            className="text-3xl sm:text-4xl font-bold text-center mb-20 text-apple-dark"
+            className="text-3xl sm:text-4xl font-black text-center mb-20 text-emerald-800"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
@@ -183,7 +183,7 @@ export default function Home() {
                 transition={{ duration: 0.8, delay: index * 0.2 }}
               >
                 {/* Project Section */}
-                <div className={`rounded-3xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-gray-200 shadow-lg`}>
+                <div className={`rounded-2xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-stone-200 shadow-lg`}>
                   
                   {/* Project Header */}
                   <div className="mb-12">
@@ -192,14 +192,14 @@ export default function Home() {
                         {project.icon}
                       </div>
                       <div className="flex-1">
-                        <h3 className="text-2xl md:text-3xl font-bold text-apple-dark mb-3">
+                        <h3 className="text-2xl md:text-3xl font-black text-emerald-800 mb-3">
                           {project.title}
                         </h3>
-                        <p className="text-lg text-apple-gray mb-4 font-medium">
+                        <p className="text-lg text-stone-600 mb-4 font-medium">
                           {project.subtitle}
                         </p>
                         {project.description && (
-                          <p className="text-lg text-apple-dark leading-relaxed">
+                          <p className="text-lg text-stone-700 leading-relaxed">
                             {project.description}
                           </p>
                         )}
@@ -208,19 +208,19 @@ export default function Home() {
                     
                     {/* Challenge & Solution aligned with icon */}
                     <div className="grid md:grid-cols-2 gap-6">
-                      <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                        <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                      <div className="bg-white/70 rounded-xl p-6 border border-stone-200/50">
+                        <h4 className="text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2">
                           <span className="w-2 h-2 bg-red-500 rounded-full"></span>
                           Challenge
                         </h4>
-                        <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
+                        <p className="text-stone-600 leading-relaxed">{project.challenge}</p>
                       </div>
-                      <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                        <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
+                      <div className="bg-white/70 rounded-xl p-6 border border-stone-200/50">
+                        <h4 className="text-xl font-bold text-emerald-800 mb-4 flex items-center gap-2">
                           <span className="w-2 h-2 bg-green-500 rounded-full"></span>
                           Solution
                         </h4>
-                        <p className="text-apple-gray leading-relaxed">{project.solution}</p>
+                        <p className="text-stone-600 leading-relaxed">{project.solution}</p>
                       </div>
                     </div>
                   </div>
