@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import headshotImage from "@assets/brodie_headshot_1752422572148.jpeg";
+import headshotImage from "@assets/Brodie-Headshot-2019-SMALL_1752506192116.png";
 
 export default function HeroSection() {
   return (
