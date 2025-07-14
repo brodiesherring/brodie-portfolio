@@ -145,7 +145,7 @@ export default function Home() {
                 <div className={`rounded-3xl p-8 md:p-12 lg:p-16 bg-gradient-to-br ${project.accentColor} border border-gray-200 shadow-lg`}>
                   
                   {/* Project Header */}
-                  <div className="flex flex-col lg:flex-row items-start gap-8 mb-12">
+                  <div className="flex flex-col lg:flex-row items-start gap-8">
                     <div className={`rounded-2xl p-4 bg-gradient-to-r ${project.iconGradient} shadow-lg flex-shrink-0`}>
                       {project.icon}
                     </div>
@@ -161,77 +161,6 @@ export default function Home() {
                       </p>
                     </div>
                   </div>
-
-                  {/* Challenge & Solution */}
-                  <div className="grid md:grid-cols-2 gap-8 mb-12">
-                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
-                        <span className="w-2 h-2 bg-red-500 rounded-full"></span>
-                        Challenge
-                      </h4>
-                      <p className="text-apple-gray leading-relaxed">{project.challenge}</p>
-                    </div>
-                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                      <h4 className="text-xl font-semibold text-apple-dark mb-4 flex items-center gap-2">
-                        <span className="w-2 h-2 bg-green-500 rounded-full"></span>
-                        Solution
-                      </h4>
-                      <p className="text-apple-gray leading-relaxed">{project.solution}</p>
-                    </div>
-                  </div>
-
-                  {/* Features/Improvements */}
-                  {project.improvements && (
-                    <div className="mb-12">
-                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Key Improvements</h4>
-                      <div className="grid gap-4">
-                        {project.improvements.map((improvement, idx) => (
-                          <div key={idx} className="flex items-start gap-3 bg-white/50 rounded-xl p-4">
-                            <span className="w-2 h-2 bg-blue-500 rounded-full mt-3 flex-shrink-0"></span>
-                            <p className="text-apple-gray leading-relaxed">{improvement}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Embedded Content */}
-                  {(project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) && (
-                    <div className="bg-white/70 rounded-2xl p-6 border border-white/50">
-                      <h4 className="text-xl font-semibold text-apple-dark mb-6">Project Demo</h4>
-                      {project.videoEmbedUrl && (
-                        <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
-                          <iframe
-                            src={project.videoEmbedUrl}
-                            title={`${project.title} Demo`}
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                            className="w-full h-full"
-                          />
-                        </div>
-                      )}
-                      {project.loomEmbedUrl && (
-                        <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
-                          <iframe
-                            src={project.loomEmbedUrl}
-                            title={`${project.title} Demo`}
-                            allowFullScreen
-                            className="w-full h-full"
-                          />
-                        </div>
-                      )}
-                      {project.miroEmbedUrl && (
-                        <div className="aspect-video rounded-xl overflow-hidden bg-gray-100">
-                          <iframe
-                            src={project.miroEmbedUrl}
-                            title={`${project.title} Demo`}
-                            allowFullScreen
-                            className="w-full h-full"
-                          />
-                        </div>
-                      )}
-                    </div>
-                  )}
                 </div>
               </motion.div>
             ))}
