@@ -120,7 +120,7 @@ export default function Home() {
       title: "AI Personalisation in B2B Outreach",
       subtitle: "Agency Lead Generation • 2023",
       description: "",
-      challenge: "Manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of leads.",
+      challenge: "For my own agency, Hybrid Revenues, manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of prospects.",
       solution: "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
       improvements: [
         "Instantly pinpoints each brand's exact niche and top competitors to make emails feel one-to-one",
