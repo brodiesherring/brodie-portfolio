@@ -112,7 +112,7 @@ export default function Home() {
         </svg>
       ),
       accentColor: "from-blue-50 to-purple-50",
-      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?focusWidget=3458764634425915159&embedMode=view_only_without_ui&embedId=548558611970"
+      miroEmbedUrl: "https://miro.com/app/live-embed/uXjVJex_-_Y=/?embedMode=view_only_without_ui&moveToViewport=-27119,-17939,70707,36511&embedId=417087345679"
     }
   ];
 
