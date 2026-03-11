@@ -124,14 +124,14 @@ export default function ProjectCard({ project, isExpanded, onToggle }: ProjectCa
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="bg-gray-50 rounded-xl p-4">
                         <img 
-                          src="/images/call_log_details_1752420797957.png" 
+                          src="/images/call_log_details_1752510231109.png" 
                           alt="Call log details showing conversation analysis and data extraction"
                           className="w-full h-auto rounded-lg shadow-sm"
                         />
                       </div>
                       <div className="bg-gray-50 rounded-xl p-4">
                         <img 
-                          src="/images/cost_breakdown_1752420797967.png" 
+                          src="/images/cost_breakdown_1752510231109.png" 
                           alt="Cost breakdown dashboard showing call cost distribution"
                           className="w-full h-auto rounded-lg shadow-sm"
                         />
