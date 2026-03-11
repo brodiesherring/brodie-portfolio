@@ -1,8 +1,5 @@
 import HeroSection from "@/components/hero-section";
 import { motion } from "framer-motion";
-import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
-import conversationalAI2 from "@assets/IMG_5609_1752508830002.png";
-import conversationalAI3 from "@assets/IMG_5610_1752512626998.png";
 import costBreakdown from "@assets/cost_breakdown_1752510231109.png";
 import callLogDetails from "@assets/call_log_details_1752510231109.png";
 
@@ -95,18 +92,8 @@ export default function Home() {
           { value: "24/7", label: "Instant response time", color: "text-stone-600" }
         ]
       },
-      imageUrl: conversationalAI1,
+      imageUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&h=600",
       imageAlt: "Conversational AI chat interface showing lead qualification",
-      additionalImages: [
-        {
-          url: conversationalAI2,
-          alt: "SMS conversation showing AI qualifying property investment leads"
-        },
-        {
-          url: conversationalAI3,
-          alt: "SMS conversation showing booking confirmation and appointment details"
-        }
-      ],
       iconGradient: "from-amber-600 to-yellow-700",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
