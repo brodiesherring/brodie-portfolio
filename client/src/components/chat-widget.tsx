@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { Send, Mic, MicOff, Volume2, VolumeX } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { Send, Mic, MicOff, Volume2, VolumeX, Bot } from 'lucide-react';
 
 interface ChatMessage {
   id: string;
@@ -46,7 +45,6 @@ export default function ChatWidget() {
     setInputValue('');
     setIsLoading(true);
 
-    // Simulate AI response (replace with actual Vapi integration)
     setTimeout(() => {
       const assistantMessage: ChatMessage = {
         id: (Date.now() + 1).toString(),
@@ -66,35 +64,49 @@ export default function ChatWidget() {
     }
   };
 
-  const toggleListening = () => {
-    setIsListening(!isListening);
-    // Add voice recognition logic here
-  };
-
-  const toggleSpeaking = () => {
-    setIsSpeaking(!isSpeaking);
-    // Add text-to-speech logic here
-  };
+  const toggleListening = () => setIsListening(!isListening);
+  const toggleSpeaking = () => setIsSpeaking(!isSpeaking);
 
   return (
-    <div className="bg-white border border-gray-200 rounded-xl shadow-sm">
-      {/* Chat Header */}
-      <div className="px-4 py-3 border-b border-gray-100 bg-gray-50 rounded-t-xl">
+    <div
+      className="rounded-2xl overflow-hidden"
+      style={{
+        background: "rgba(255,255,255,0.03)",
+        border: "1px solid rgba(255,255,255,0.08)",
+        backdropFilter: "blur(20px)",
+      }}
+    >
+      {/* Header */}
+      <div
+        className="px-5 py-4"
+        style={{
+          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          background: "rgba(0,245,255,0.04)",
+        }}
+      >
         <div className="flex items-center justify-between">
-          <div>
-            <h4 className="font-semibold text-gray-900">AI Assistant</h4>
-            <p className="text-sm text-gray-500">Ask about the automation workflow</p>
-          </div>
-          <div className="flex items-center space-x-2">
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={toggleSpeaking}
-              className={`h-8 w-8 p-0 ${isSpeaking ? 'text-teal-600' : 'text-gray-400'}`}
+          <div className="flex items-center gap-3">
+            <div
+              className="w-8 h-8 rounded-lg flex items-center justify-center"
+              style={{ background: "rgba(0,245,255,0.15)" }}
             >
-              {isSpeaking ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-            </Button>
+              <Bot className="w-4 h-4 text-cyan-400" />
+            </div>
+            <div>
+              <h4 className="font-semibold text-white text-sm">AI Assistant</h4>
+              <p className="text-xs text-white/40">Ask about the automation workflow</p>
+            </div>
           </div>
+          <button
+            onClick={toggleSpeaking}
+            className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all ${
+              isSpeaking
+                ? 'text-cyan-400 bg-cyan-400/15'
+                : 'text-white/30 hover:text-white/60 hover:bg-white/05'
+            }`}
+          >
+            {isSpeaking ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+          </button>
         </div>
       </div>
 
@@ -106,68 +118,99 @@ export default function ChatWidget() {
             className={`flex ${message.sender === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             <div
-              className={`max-w-[80%] rounded-lg px-3 py-2 ${
+              className="max-w-[82%] rounded-xl px-4 py-2.5 text-sm"
+              style={
                 message.sender === 'user'
-                  ? 'bg-teal-600 text-white'
-                  : 'bg-gray-100 text-gray-900'
-              }`}
+                  ? {
+                      background: "linear-gradient(135deg, rgba(0,245,255,0.2), rgba(59,130,246,0.2))",
+                      border: "1px solid rgba(0,245,255,0.2)",
+                      color: "rgba(255,255,255,0.9)",
+                    }
+                  : {
+                      background: "rgba(255,255,255,0.05)",
+                      border: "1px solid rgba(255,255,255,0.07)",
+                      color: "rgba(255,255,255,0.7)",
+                    }
+              }
             >
-              <p className="text-sm">{message.content}</p>
-              <p className={`text-xs mt-1 ${
-                message.sender === 'user' ? 'text-teal-100' : 'text-gray-500'
-              }`}>
+              <p>{message.content}</p>
+              <p
+                className="text-xs mt-1 opacity-50"
+              >
                 {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </p>
             </div>
           </div>
         ))}
-        
+
         {isLoading && (
           <div className="flex justify-start">
-            <div className="bg-gray-100 rounded-lg px-3 py-2">
-              <div className="flex space-x-1">
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+            <div
+              className="rounded-xl px-4 py-2.5"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(255,255,255,0.07)",
+              }}
+            >
+              <div className="flex space-x-1.5">
+                {[0, 0.15, 0.3].map((delay, i) => (
+                  <div
+                    key={i}
+                    className="w-1.5 h-1.5 rounded-full bg-cyan-400/60 animate-bounce"
+                    style={{ animationDelay: `${delay}s` }}
+                  />
+                ))}
               </div>
             </div>
           </div>
         )}
-        
+
         <div ref={messagesEndRef} />
       </div>
 
       {/* Input */}
-      <div className="p-4 border-t border-gray-100">
-        <div className="flex items-center space-x-2">
-          <div className="flex-1 relative">
+      <div
+        className="p-4"
+        style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+      >
+        <div className="flex items-center gap-2">
+          <div className="flex-1">
             <textarea
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyPress={handleKeyPress}
               placeholder="Ask about the automation workflow..."
-              className="w-full resize-none border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent"
+              className="w-full resize-none text-sm rounded-xl px-4 py-2.5 focus:outline-none placeholder-white/25 text-white/80"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(255,255,255,0.08)",
+              }}
               rows={1}
               disabled={isLoading}
             />
           </div>
-          <Button
-            variant="ghost"
-            size="sm"
+          <button
             onClick={toggleListening}
-            className={`h-8 w-8 p-0 ${isListening ? 'text-red-600' : 'text-gray-400'}`}
             disabled={isLoading}
+            className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all ${
+              isListening
+                ? 'text-red-400 bg-red-400/15'
+                : 'text-white/30 hover:text-white/60 hover:bg-white/05'
+            }`}
           >
             {isListening ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
-          </Button>
-          <Button
+          </button>
+          <button
             onClick={handleSendMessage}
             disabled={!inputValue.trim() || isLoading}
-            size="sm"
-            className="h-8 w-8 p-0 bg-teal-600 hover:bg-teal-700"
+            className="w-9 h-9 rounded-xl flex items-center justify-center transition-all disabled:opacity-30"
+            style={{
+              background: "linear-gradient(135deg, #00f5ff, #3b82f6)",
+              color: "#000",
+            }}
           >
             <Send className="h-4 w-4" />
-          </Button>
+          </button>
         </div>
       </div>
     </div>
