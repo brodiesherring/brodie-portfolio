@@ -95,34 +95,23 @@ export default function HeroSection() {
                 initial={{ opacity: 0, scale: 0.85 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.7 }}
+                style={{ width: "168px", height: "168px" }}
               >
-                {/* Glow ring */}
+                {/* Conic gradient ring */}
                 <div
                   className="absolute inset-0 rounded-full"
                   style={{
-                    background: "conic-gradient(from 0deg, #00f5ff, #9333ea, #fbbf24, #00f5ff)",
-                    padding: "2px",
-                    borderRadius: "50%",
-                  }}
-                />
-                <div
-                  className="relative rounded-full overflow-hidden"
-                  style={{
-                    width: "160px",
-                    height: "160px",
-                    border: "3px solid transparent",
-                    backgroundImage:
-                      "linear-gradient(#0a0c12, #0a0c12), conic-gradient(from 0deg, #00f5ff, #9333ea, #fbbf24, #00f5ff)",
-                    backgroundOrigin: "border-box",
-                    backgroundClip: "padding-box, border-box",
+                    background: "conic-gradient(from 180deg, #00f5ff, #9333ea, #fbbf24, #00f5ff)",
+                    padding: "3px",
                   }}
                 >
-                  <img
-                    src={headshotImage}
-                    alt="Brodie Sherring"
-                    className="w-full h-full object-cover rounded-full"
-                    style={{ margin: "-3px" }}
-                  />
+                  <div className="w-full h-full rounded-full overflow-hidden bg-[#0a0c12]">
+                    <img
+                      src={headshotImage}
+                      alt="Brodie Sherring"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                 </div>
               </motion.div>
 

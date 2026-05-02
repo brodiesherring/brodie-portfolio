@@ -1,12 +1,20 @@
-# Portfolio Website - Alex Morgan Product Designer
+# Brodie Sherring — AI & Automation Portfolio
 
 ## Overview
 
-This is a modern portfolio website built for a product designer showcasing their work and expertise. The application is built as a full-stack web application using React for the frontend and Express.js for the backend, with a focus on clean design and user experience.
+A personal portfolio website for Brodie Sherring, an AI & automation specialist. The site showcases 4 key projects across AI voice agents, conversational AI, B2B outreach personalisation, and customer journey mapping. Features a cinematic dark design with animated particle/canvas background, glassmorphism cards, and smooth Framer Motion animations.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+
+## Design System
+
+- **Theme**: Dark (deep navy `hsl(220,20%,6%)`) with electric accent colors
+- **Accent palette**: Cyan (`#00f5ff`), Violet (`#9333ea`), Amber (`#fbbf24`)
+- **Typography**: Syne 800 (headings via Google Fonts), Inter (body)
+- **Cards**: Glassmorphism with colored glow borders per project
+- **Animation**: Canvas 2D particle network (mouse-interactive), Framer Motion scroll entrance animations
 
 ## System Architecture
 
@@ -17,75 +25,42 @@ Preferred communication style: Simple, everyday language.
 - **Styling**: Tailwind CSS with custom CSS variables for theming
 - **UI Components**: Radix UI components with shadcn/ui component library
 - **State Management**: TanStack Query (React Query) for server state management
-- **Animations**: Framer Motion for smooth animations and transitions
+- **Animations**: Framer Motion for smooth animations and transitions; custom Canvas 2D for particle background
 
 ### Backend Architecture
 - **Runtime**: Node.js with Express.js framework
 - **Language**: TypeScript with ESM modules
-- **Database**: PostgreSQL with Drizzle ORM
-- **Database Provider**: Neon Database (serverless PostgreSQL)
-- **Session Management**: PostgreSQL session store with connect-pg-simple
+- **Database**: PostgreSQL with Drizzle ORM (currently unused, storage is in-memory)
 
-### Key Components
+### Key Files
 
 #### Frontend Components
-- **Hero Section**: Landing page with animated introduction
-- **Project Cards**: Expandable portfolio project showcases
-- **Contact Section**: Contact form and information
-- **UI Library**: Comprehensive set of reusable components including buttons, cards, dialogs, forms, and navigation elements
+- `client/src/pages/home.tsx` — main page, all 4 project cards and layout
+- `client/src/components/hero-section.tsx` — cinematic hero with headshot + bio card
+- `client/src/components/three-background.tsx` — Canvas 2D animated particle field (mouse-interactive)
+- `client/src/components/nav-bar.tsx` — sticky frosted-glass navigation
+- `client/src/components/contact-section.tsx` — contact CTA with email + LinkedIn
+- `client/src/components/chat-widget.tsx` — simulated AI assistant chat widget
+- `client/src/index.css` — global dark theme CSS variables and utility classes
+- `client/index.html` — Google Fonts (Syne + Inter) loaded here
 
 #### Backend Components
-- **Storage Interface**: Abstracted data layer with in-memory storage implementation
-- **Route Registration**: Centralized API route management
-- **Error Handling**: Global error handling middleware
-- **Development Tools**: Hot reload and development banner integration
-
-### Data Flow
-
-1. **Client Requests**: React frontend makes API calls through TanStack Query
-2. **API Processing**: Express.js backend processes requests through registered routes
-3. **Data Storage**: Storage interface handles CRUD operations (currently in-memory, designed for PostgreSQL)
-4. **Response Handling**: Structured JSON responses with error handling
-5. **State Management**: Client-side state managed through React Query with caching
+- `server/index.ts` — Express server entry point
+- `server/routes.ts` — API route registration
+- `server/storage.ts` — in-memory storage interface
 
 ### External Dependencies
 
 #### Core Dependencies
-- **Database**: Neon Database for PostgreSQL hosting
 - **Styling**: Tailwind CSS for utility-first styling
 - **Component Library**: Radix UI for accessible component primitives
-- **Form Handling**: React Hook Form with Zod validation
-- **Animation**: Framer Motion for animations
+- **Animation**: Framer Motion for animations; HTML5 Canvas for 3D-style background
 - **Icons**: Lucide React for consistent iconography
-
-#### Development Dependencies
-- **Build System**: Vite with React plugin
-- **Type Checking**: TypeScript for type safety
-- **Linting**: ESLint configuration
-- **Database Migrations**: Drizzle Kit for schema management
+- **3D Library**: three / @types/three (installed but replaced with Canvas 2D due to WebGL sandbox limitations)
+- **Embeds**: YouTube, Loom, Miro iframes for project demos
 
 ### Deployment Strategy
 
-#### Build Process
 - **Frontend**: Vite builds optimized React application to `dist/public`
 - **Backend**: ESBuild bundles Express server for production deployment
-- **Database**: Drizzle migrations manage schema changes
-
-#### Environment Configuration
-- **Development**: Uses Vite dev server with HMR and Express middleware integration
-- **Production**: Serves static files from Express with API routes
-- **Database**: Requires `DATABASE_URL` environment variable for PostgreSQL connection
-
-#### Hosting Considerations
-- **Static Assets**: Frontend built for CDN deployment
-- **API Server**: Express server can be deployed to any Node.js hosting platform
-- **Database**: Uses serverless PostgreSQL through Neon Database
-- **Session Storage**: PostgreSQL-backed sessions for user state persistence
-
-#### Security Features
-- **CORS Configuration**: Configured for secure cross-origin requests
-- **Session Management**: Secure session handling with PostgreSQL storage
-- **Input Validation**: Zod schemas for API request validation
-- **Error Handling**: Sanitized error responses to prevent information disclosure
-
-The architecture is designed to be scalable and maintainable, with clear separation of concerns between frontend presentation, backend API logic, and data persistence layers.
+- **Development**: `npm run dev` — starts both Express and Vite dev server on port 5000
