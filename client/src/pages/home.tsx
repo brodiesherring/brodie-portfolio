@@ -1,13 +1,12 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import {
   motion,
   useScroll,
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink, Download, FileText } from "lucide-react";
 import HeroSection from "@/components/hero-section";
-import AIWorkflowsSection from "@/components/ai-workflows-section";
 import TestimonialsSection from "@/components/testimonials-section";
 import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
@@ -17,6 +16,7 @@ import conversationalAI2 from "@assets/IMG_5609_1752508830002.png";
 import conversationalAI3 from "@assets/IMG_5610_1752512626998.png";
 import costBreakdown from "@assets/cost_breakdown_1752510231109.png";
 import callLogDetails from "@assets/call_log_details_1752510231109.png";
+import weavyImage from "@assets/weavy-Magnific_Upscale-2025-10-24_at_13.39.28_1777735935590.png";
 
 interface Project {
   id: string;
@@ -34,12 +34,40 @@ interface Project {
   miroEmbedUrl?: string;
   loomEmbedUrl?: string;
   videoEmbedUrl?: string;
+  pdfEmbedUrl?: string;
+  pdfTitle?: string;
 }
 
 const projects: Project[] = [
   {
-    id: "ai-voice-agent",
+    id: "ai-workflows-creatives",
     number: "01",
+    year: "2025",
+    title: "AI Workflows for Creatives",
+    subtitle: "Productised offering for creative agencies",
+    challenge:
+      "Creative agencies face two compounding pressures. Platforms like Meta and TikTok are building direct-to-brand AI tools that bypass agencies entirely, while AI design and copy tools are rapidly replacing routine creative work. The result is shrinking margins and a real risk of being cut out of the value chain.",
+    solution:
+      "Built a productised offering for creative agencies — pulling the best AI tooling (Midjourney, Runway, Higgsfield, Gemini, Weavy, Flora) into repeatable workflows that let creative teams move faster without sacrificing taste. The full deck below walks through the pitch, the workflows, and the rollout playbook.",
+    improvements: [
+      "Repeatable AI-assisted creative workflows",
+      "Tool selection across image, video, and copy",
+      "Pitch and positioning for agency leadership",
+      "Hands-on rollout playbook for creative teams",
+    ],
+    metrics: [
+      { value: "6+", label: "Tools integrated" },
+      { value: "10+", label: "Workflows built" },
+      { value: "10yr", label: "Marketing experience" },
+    ],
+    imageUrl: weavyImage,
+    imageAlt: "AI Workflows for Creatives — sample output",
+    pdfEmbedUrl: "/ai-workflows.pdf",
+    pdfTitle: "AI Workflows for Creative Agencies",
+  },
+  {
+    id: "ai-voice-agent",
+    number: "02",
     year: "2024",
     title: "AI Voice Agent",
     subtitle: "AI Voice Agent Orchestration",
@@ -63,7 +91,7 @@ const projects: Project[] = [
   },
   {
     id: "buyers-agency-automation",
-    number: "02",
+    number: "03",
     year: "2024",
     title: "Buyer's Agency Automation",
     subtitle: "End-to-end lead workflow",
@@ -87,7 +115,7 @@ const projects: Project[] = [
   },
   {
     id: "pharmacy-customer-journey",
-    number: "03",
+    number: "04",
     year: "2023",
     title: "Pharmacy Customer Journey",
     subtitle: "Persona-driven workflow design",
@@ -111,7 +139,7 @@ const projects: Project[] = [
   },
   {
     id: "marketing-automation-suite",
-    number: "04",
+    number: "05",
     year: "2023",
     title: "Marketing Automation Suite",
     subtitle: "CRM, lifecycle, and reporting",
@@ -135,6 +163,77 @@ const projects: Project[] = [
   },
 ];
 
+function PdfEmbed({ url, title }: { url: string; title: string }) {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  return (
+    <div
+      className="rounded-2xl overflow-hidden flex flex-col"
+      style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
+    >
+      <div className="px-4 sm:px-5 py-3 flex items-center justify-between gap-3 border-b border-line">
+        <div className="flex items-center gap-2 min-w-0">
+          <FileText className="w-4 h-4 text-gold flex-shrink-0" />
+          <span className="text-xs sm:text-sm font-medium text-ink truncate">
+            {title}
+          </span>
+        </div>
+        <div className="flex gap-2 flex-shrink-0">
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-all"
+            style={{
+              border: "1px solid var(--line)",
+              color: "var(--text-primary)",
+              background: "var(--surface-raised)",
+            }}
+            aria-label="Open PDF"
+          >
+            <ExternalLink className="w-3 h-3" /> Open
+          </a>
+          <a
+            href={url}
+            download
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium"
+            style={{ background: "var(--gold)", color: "var(--cream-soft)" }}
+            aria-label="Download PDF"
+          >
+            <Download className="w-3 h-3" /> Download
+          </a>
+        </div>
+      </div>
+
+      {isMobile ? (
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block p-10 text-center hover:bg-cream-deep transition-colors"
+        >
+          <FileText className="w-9 h-9 text-gold mx-auto mb-3" />
+          <p className="font-display text-lg text-ink mb-1">View the full deck</p>
+          <p className="text-xs text-ink-muted">Tap to open the PDF in a new tab</p>
+        </a>
+      ) : (
+        <iframe
+          src={`${url}#view=FitH`}
+          title={title}
+          className="w-full"
+          style={{ border: 0, height: "min(70vh, 720px)", background: "var(--cream-deep)" }}
+        />
+      )}
+    </div>
+  );
+}
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -145,28 +244,32 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     offset: ["start end", "end start"],
   });
 
-  // Sticky media: sticks 1/3 of the way through, releases 2/3 of the way
   const mediaY = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    reduce ? [0, 0, 0] : [60, 0, -60],
+    reduce ? [0, 0, 0] : [40, 0, -40],
   );
-  const mediaScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.96, 1.02]);
-  const numberOpacity = useTransform(scrollYProgress, [0, 0.4], [0.3, 1]);
-  const numberX = useTransform(scrollYProgress, [0, 0.5], reduce ? [0, 0] : [-30, 0]);
+  const mediaScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.97, 1.02]);
+  const numberOpacity = useTransform(scrollYProgress, [0, 0.4], [0.4, 1]);
 
   const isReversed = index % 2 === 1;
+  const hasExtras =
+    !!project.additionalImages?.length ||
+    !!project.miroEmbedUrl ||
+    !!project.loomEmbedUrl ||
+    !!project.videoEmbedUrl;
 
   return (
     <article
       ref={ref}
-      className="relative py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-16"
+      id={project.id}
+      className="relative py-20 sm:py-28 lg:py-36 px-6 sm:px-10 lg:px-16 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto">
         {/* Big project number */}
         <motion.div
-          className="mb-12 lg:mb-16 flex items-baseline gap-6"
-          style={{ opacity: numberOpacity, x: numberX }}
+          className="mb-10 lg:mb-14 flex items-baseline gap-6"
+          style={{ opacity: numberOpacity }}
         >
           <span
             className="font-display text-7xl sm:text-8xl lg:text-9xl leading-none font-light"
@@ -198,10 +301,10 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {/* Text column */}
           <motion.div
             className={`flex flex-col ${isReversed ? "lg:[direction:ltr]" : ""}`}
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.7 }}
           >
             <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight text-ink mb-8">
               {project.title}
@@ -257,9 +360,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             )}
 
             {/* Metrics */}
-            <div
-              className="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-line-soft"
-            >
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-line-soft">
               {project.metrics.map((m) => (
                 <div key={m.label}>
                   <div className="font-display text-3xl sm:text-4xl font-semibold text-gold leading-none mb-2">
@@ -272,11 +373,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               ))}
             </div>
 
-            {/* Expand toggle if extra media */}
-            {(project.additionalImages?.length ||
-              project.miroEmbedUrl ||
-              project.loomEmbedUrl ||
-              project.videoEmbedUrl) && (
+            {hasExtras && (
               <button
                 onClick={() => setExpanded((v) => !v)}
                 className="mt-8 self-start inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-gold hover:text-ink transition-colors"
@@ -295,22 +392,30 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               className="relative"
               style={{ y: mediaY, scale: mediaScale }}
             >
-              <div
-                className="overflow-hidden rounded-2xl"
-                style={{ border: "1px solid var(--line)" }}
-              >
-                <img
-                  src={project.imageUrl}
-                  alt={project.imageAlt}
-                  className="w-full h-auto"
-                  loading="lazy"
+              {project.pdfEmbedUrl ? (
+                <PdfEmbed
+                  url={project.pdfEmbedUrl}
+                  title={project.pdfTitle ?? project.title}
                 />
-              </div>
-              {/* Decorative offset frame */}
-              <div
-                className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"
-                style={{ border: "1px solid var(--gold)" }}
-              />
+              ) : (
+                <>
+                  <div
+                    className="overflow-hidden rounded-2xl"
+                    style={{ border: "1px solid var(--line)" }}
+                  >
+                    <img
+                      src={project.imageUrl}
+                      alt={project.imageAlt}
+                      className="w-full h-auto"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div
+                    className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"
+                    style={{ border: "1px solid var(--gold)" }}
+                  />
+                </>
+              )}
             </motion.div>
           </div>
         </div>
@@ -381,18 +486,14 @@ export default function Home() {
 
         <div className="section-divider max-w-3xl mx-auto" />
 
-        <AIWorkflowsSection />
-
-        <div className="section-divider max-w-3xl mx-auto" />
-
         {/* Work / Projects */}
         <section id="work" className="relative">
           <div className="px-6 sm:px-10 lg:px-16 pt-24 sm:pt-32 max-w-7xl mx-auto">
             <motion.div
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7 }}
               className="mb-8"
             >
               <div className="flex items-center gap-3 mb-6">

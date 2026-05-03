@@ -15,10 +15,9 @@ export default function HeroSection() {
 
   // Scroll-driven transforms (window scroll within the hero)
   const { scrollY } = useScroll();
-  const imageY = useTransform(scrollY, [0, 800], reduce ? [0, 0] : [0, -160]);
-  const imageScale = useTransform(scrollY, [0, 800], reduce ? [1, 1] : [1, 1.08]);
-  const contentY = useTransform(scrollY, [0, 600], reduce ? [0, 0] : [0, -70]);
-  const contentOpacity = useTransform(scrollY, [0, 500], reduce ? [1, 1] : [1, 0]);
+  const imageY = useTransform(scrollY, [0, 800], reduce ? [0, 0] : [0, -120]);
+  const imageScale = useTransform(scrollY, [0, 800], reduce ? [1, 1] : [1, 1.06]);
+  const contentY = useTransform(scrollY, [0, 600], reduce ? [0, 0] : [0, -40]);
   const cueOpacity = useTransform(scrollY, [0, 200], [1, 0]);
 
   // Mouse-driven 3D tilt on the portrait
@@ -86,7 +85,7 @@ export default function HeroSection() {
         {/* Left: Text */}
         <motion.div
           className="flex flex-col justify-center px-6 sm:px-10 lg:px-16 py-12 lg:py-20 order-2 lg:order-1"
-          style={{ y: contentY, opacity: contentOpacity }}
+          style={{ y: contentY }}
         >
           <motion.span
             className="text-[10px] sm:text-[11px] tracking-[0.32em] uppercase mb-8 sm:mb-10 inline-flex items-center gap-3 self-start"
