@@ -21,11 +21,10 @@ export default function PhoneThread({ images, caption }: PhoneThreadProps) {
   }, []);
 
   return (
-    <div className="flex flex-col items-center gap-5">
+    <div className="flex flex-col lg:flex-row lg:items-center lg:justify-center gap-8 lg:gap-10">
       <div
-        className="relative mx-auto"
+        className="phone-thread-frame relative mx-auto lg:mx-0 flex-shrink-0"
         style={{
-          width: "min(320px, 88vw)",
           aspectRatio: "9 / 18.5",
         }}
       >
@@ -143,12 +142,18 @@ export default function PhoneThread({ images, caption }: PhoneThreadProps) {
         </AnimatePresence>
       </div>
 
-      {/* Stage caption */}
+      {/* Stage caption — below on mobile, beside on lg+ */}
       {caption && (
-        <div className="mt-6 text-center max-w-xs">
-          <span className="text-[11px] tracking-[0.22em] uppercase text-ink-muted leading-relaxed">
-            {caption}
+        <div className="lg:max-w-[180px] text-center lg:text-left mt-2 lg:mt-0">
+          <span
+            className="text-[10px] tracking-[0.28em] uppercase block mb-3"
+            style={{ color: "var(--gold)" }}
+          >
+            The flow
           </span>
+          <p className="text-[13px] sm:text-sm leading-relaxed text-ink-soft">
+            {caption}
+          </p>
         </div>
       )}
     </div>

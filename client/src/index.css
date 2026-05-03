@@ -247,6 +247,21 @@
   display: none;
 }
 
+/* Phone-thread responsive frame width: 320 → 360 across breakpoints */
+.phone-thread-frame {
+  width: min(320px, 88vw);
+}
+@media (min-width: 1024px) {
+  .phone-thread-frame {
+    width: 340px;
+  }
+}
+@media (min-width: 1280px) {
+  .phone-thread-frame {
+    width: 360px;
+  }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
