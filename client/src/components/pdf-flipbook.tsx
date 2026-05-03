@@ -183,10 +183,11 @@ export default function PdfFlipBook({ url, title }: PdfFlipBookProps) {
   const stage = (
     <div
       ref={wrapRef}
-      className="relative flex items-center justify-center w-full overflow-hidden"
+      className="relative flex items-center justify-center w-full overflow-auto"
       style={{
         background: "var(--cream-deep)",
-        minHeight: fullscreen ? "calc(100vh - 130px)" : "min(70vh, 720px)",
+        minHeight: fullscreen ? "calc(100vh - 130px)" : 320,
+        padding: fullscreen ? "1.5rem" : "0.75rem",
       }}
     >
       {loading && (
