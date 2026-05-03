@@ -1,7 +1,17 @@
+import { useRef, useState } from "react";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useReducedMotion,
+} from "framer-motion";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import HeroSection from "@/components/hero-section";
+import AIWorkflowsSection from "@/components/ai-workflows-section";
+import TestimonialsSection from "@/components/testimonials-section";
 import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
-import { motion } from "framer-motion";
+
 import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
 import conversationalAI2 from "@assets/IMG_5609_1752508830002.png";
 import conversationalAI3 from "@assets/IMG_5610_1752512626998.png";
@@ -10,482 +20,441 @@ import callLogDetails from "@assets/call_log_details_1752510231109.png";
 
 interface Project {
   id: string;
+  number: string;
+  year: string;
   title: string;
   subtitle: string;
-  tag: string;
-  tagColor: string;
   challenge: string;
   solution: string;
   improvements?: string[];
-  impact: {
-    metrics: Array<{ value: string; label: string }>;
-  };
+  metrics: Array<{ value: string; label: string }>;
   imageUrl: string;
   imageAlt: string;
   additionalImages?: Array<{ url: string; alt: string }>;
-  accentColor: string;
-  glowColor: string;
-  borderColor: string;
   miroEmbedUrl?: string;
   loomEmbedUrl?: string;
   videoEmbedUrl?: string;
-  behindScenesImages?: Array<{ url: string; alt: string }>;
+}
+
+const projects: Project[] = [
+  {
+    id: "ai-voice-agent",
+    number: "01",
+    year: "2024",
+    title: "AI Voice Agent",
+    subtitle: "AI Voice Agent Orchestration",
+    challenge:
+      "For this client demo, their restaurant was missing calls, bookings were getting lost, and staff when they did answer calls had less time for guests in the restaurant. Messages left for managers and following shifts were also getting lost resulting in an increase in customer complaints.",
+    solution:
+      "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
+    metrics: [
+      { value: "80%", label: "Reduction in report time" },
+      { value: "150%", label: "More data-driven decisions" },
+      { value: "24/7", label: "Booking availability" },
+    ],
+    imageUrl: conversationalAI1,
+    imageAlt: "AI Voice Agent — conversation interface",
+    additionalImages: [
+      { url: conversationalAI2, alt: "AI Voice Agent — call flow" },
+      { url: conversationalAI3, alt: "AI Voice Agent — dashboard" },
+      { url: costBreakdown, alt: "Cost breakdown analysis" },
+      { url: callLogDetails, alt: "Call log details" },
+    ],
+  },
+  {
+    id: "buyers-agency-automation",
+    number: "02",
+    year: "2024",
+    title: "Buyer's Agency Automation",
+    subtitle: "End-to-end lead workflow",
+    challenge:
+      "A buyer's agency was juggling spreadsheets, email threads and ad hoc messages. Leads were slipping through the cracks and there was no clear view of what stage each client was in.",
+    solution:
+      "Designed and built an end-to-end automation across CRM, email, and SMS — from initial enquiry through qualification, appointment booking, and contract signing — with a single dashboard giving the team a live view of every deal.",
+    improvements: [
+      "Centralised CRM with automatic lead scoring",
+      "Two-way SMS and email sequences for nurture",
+      "Calendar booking with auto-reminders",
+      "Live pipeline dashboard for the team",
+    ],
+    metrics: [
+      { value: "3×", label: "Booking rate increase" },
+      { value: "12h", label: "Saved per week" },
+      { value: "100%", label: "Lead visibility" },
+    ],
+    imageUrl: costBreakdown,
+    imageAlt: "Buyer's agency automation dashboard",
+  },
+  {
+    id: "pharmacy-customer-journey",
+    number: "03",
+    year: "2023",
+    title: "Pharmacy Customer Journey",
+    subtitle: "Persona-driven workflow design",
+    challenge:
+      "A national pharmacy chain wanted to automate parts of the customer journey, but the team didn't have a shared, end-to-end view of how customers actually moved through it. Different teams owned different stages.",
+    solution:
+      "Sat with marketing, retail, and pharmacist teams to map the full customer journey across personas — then turned that map into a phased automation roadmap, identifying where AI and CRM workflows would deliver the highest impact.",
+    improvements: [
+      "Personas mapped across acquisition, conversion, retention",
+      "Touchpoint inventory across SMS, email, app, in-store",
+      "Prioritised automation roadmap by ROI",
+      "Shared single source of truth for all teams",
+    ],
+    metrics: [
+      { value: "5", label: "Personas mapped" },
+      { value: "40+", label: "Touchpoints" },
+      { value: "1", label: "Source of truth" },
+    ],
+    imageUrl: callLogDetails,
+    imageAlt: "Customer journey workflow",
+  },
+  {
+    id: "marketing-automation-suite",
+    number: "04",
+    year: "2023",
+    title: "Marketing Automation Suite",
+    subtitle: "CRM, lifecycle, and reporting",
+    challenge:
+      "An e-commerce client was running disconnected campaigns across email, SMS and ads with no view of true lifetime value and no automated retention flows.",
+    solution:
+      "Implemented a full marketing automation stack — CRM consolidation, lifecycle email and SMS journeys, and a reporting layer that tied campaign spend to revenue per customer cohort.",
+    improvements: [
+      "Unified CRM across channels",
+      "Automated lifecycle journeys (welcome, win-back, VIP)",
+      "Cohort-based revenue reporting",
+      "Reduced manual campaign setup by 70%",
+    ],
+    metrics: [
+      { value: "70%", label: "Less manual work" },
+      { value: "2.4×", label: "Repeat purchase lift" },
+      { value: "1", label: "Source of truth" },
+    ],
+    imageUrl: conversationalAI3,
+    imageAlt: "Marketing automation dashboard",
+  },
+];
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const [expanded, setExpanded] = useState(false);
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+
+  // Sticky media: sticks 1/3 of the way through, releases 2/3 of the way
+  const mediaY = useTransform(
+    scrollYProgress,
+    [0, 0.5, 1],
+    reduce ? [0, 0, 0] : [60, 0, -60],
+  );
+  const mediaScale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : [0.96, 1.02]);
+  const numberOpacity = useTransform(scrollYProgress, [0, 0.4], [0.3, 1]);
+  const numberX = useTransform(scrollYProgress, [0, 0.5], reduce ? [0, 0] : [-30, 0]);
+
+  const isReversed = index % 2 === 1;
+
+  return (
+    <article
+      ref={ref}
+      className="relative py-24 sm:py-32 lg:py-40 px-6 sm:px-10 lg:px-16"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Big project number */}
+        <motion.div
+          className="mb-12 lg:mb-16 flex items-baseline gap-6"
+          style={{ opacity: numberOpacity, x: numberX }}
+        >
+          <span
+            className="font-display text-7xl sm:text-8xl lg:text-9xl leading-none font-light"
+            style={{
+              color: "transparent",
+              WebkitTextStroke: "1px var(--gold)",
+            }}
+          >
+            {project.number}
+          </span>
+          <div className="flex flex-col gap-1">
+            <span
+              className="text-[10px] tracking-[0.3em] uppercase"
+              style={{ color: "var(--gold)" }}
+            >
+              Case · {project.year}
+            </span>
+            <span className="font-display italic text-lg text-ink-muted">
+              {project.subtitle}
+            </span>
+          </div>
+        </motion.div>
+
+        <div
+          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-start ${
+            isReversed ? "lg:[direction:rtl]" : ""
+          }`}
+        >
+          {/* Text column */}
+          <motion.div
+            className={`flex flex-col ${isReversed ? "lg:[direction:ltr]" : ""}`}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.8 }}
+          >
+            <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight text-ink mb-8">
+              {project.title}
+            </h3>
+
+            <div className="mb-8">
+              <span
+                className="text-[10px] tracking-[0.3em] uppercase block mb-3"
+                style={{ color: "var(--gold)" }}
+              >
+                The challenge
+              </span>
+              <p className="text-base leading-relaxed text-ink-soft">
+                {project.challenge}
+              </p>
+            </div>
+
+            <div className="mb-8">
+              <span
+                className="text-[10px] tracking-[0.3em] uppercase block mb-3"
+                style={{ color: "var(--gold)" }}
+              >
+                The solution
+              </span>
+              <p className="text-base leading-relaxed text-ink-soft">
+                {project.solution}
+              </p>
+            </div>
+
+            {project.improvements && (
+              <div className="mb-8">
+                <span
+                  className="text-[10px] tracking-[0.3em] uppercase block mb-3"
+                  style={{ color: "var(--gold)" }}
+                >
+                  What we shipped
+                </span>
+                <ul className="space-y-2">
+                  {project.improvements.map((imp) => (
+                    <li
+                      key={imp}
+                      className="text-sm text-ink-soft flex items-start gap-3"
+                    >
+                      <span
+                        className="w-1 h-1 rounded-full mt-2 flex-shrink-0"
+                        style={{ background: "var(--gold)" }}
+                      />
+                      <span>{imp}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Metrics */}
+            <div
+              className="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-line-soft"
+            >
+              {project.metrics.map((m) => (
+                <div key={m.label}>
+                  <div className="font-display text-3xl sm:text-4xl font-semibold text-gold leading-none mb-2">
+                    {m.value}
+                  </div>
+                  <div className="text-[10px] tracking-[0.2em] uppercase text-ink-muted leading-snug">
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Expand toggle if extra media */}
+            {(project.additionalImages?.length ||
+              project.miroEmbedUrl ||
+              project.loomEmbedUrl ||
+              project.videoEmbedUrl) && (
+              <button
+                onClick={() => setExpanded((v) => !v)}
+                className="mt-8 self-start inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-gold hover:text-ink transition-colors"
+              >
+                {expanded ? "Hide details" : "View more"}
+                <motion.span animate={{ rotate: expanded ? 180 : 0 }}>
+                  <ChevronDown className="w-4 h-4" />
+                </motion.span>
+              </button>
+            )}
+          </motion.div>
+
+          {/* Media column with sticky parallax */}
+          <div className={isReversed ? "lg:[direction:ltr]" : ""}>
+            <motion.div
+              className="relative"
+              style={{ y: mediaY, scale: mediaScale }}
+            >
+              <div
+                className="overflow-hidden rounded-2xl"
+                style={{ border: "1px solid var(--line)" }}
+              >
+                <img
+                  src={project.imageUrl}
+                  alt={project.imageAlt}
+                  className="w-full h-auto"
+                  loading="lazy"
+                />
+              </div>
+              {/* Decorative offset frame */}
+              <div
+                className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"
+                style={{ border: "1px solid var(--gold)" }}
+              />
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Expanded extras */}
+        <motion.div
+          initial={false}
+          animate={{
+            height: expanded ? "auto" : 0,
+            opacity: expanded ? 1 : 0,
+          }}
+          transition={{ duration: 0.5, ease: "easeInOut" }}
+          className="overflow-hidden"
+        >
+          <div className="pt-12 mt-12 border-t border-line-soft grid sm:grid-cols-2 gap-6">
+            {project.additionalImages?.map((img) => (
+              <div
+                key={img.url}
+                className="overflow-hidden rounded-xl"
+                style={{ border: "1px solid var(--line)" }}
+              >
+                <img src={img.url} alt={img.alt} className="w-full h-auto" loading="lazy" />
+              </div>
+            ))}
+            {project.miroEmbedUrl && (
+              <div
+                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
+                style={{ border: "1px solid var(--line)" }}
+              >
+                <iframe
+                  src={project.miroEmbedUrl}
+                  className="w-full h-full"
+                  style={{ border: 0 }}
+                  allow="fullscreen; clipboard-read; clipboard-write"
+                  allowFullScreen
+                  title={`${project.title} — Miro board`}
+                />
+              </div>
+            )}
+            {project.loomEmbedUrl && (
+              <div
+                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
+                style={{ border: "1px solid var(--line)" }}
+              >
+                <iframe
+                  src={project.loomEmbedUrl}
+                  className="w-full h-full"
+                  style={{ border: 0 }}
+                  allowFullScreen
+                  title={`${project.title} — Loom`}
+                />
+              </div>
+            )}
+          </div>
+        </motion.div>
+      </div>
+    </article>
+  );
 }
 
 export default function Home() {
-  const projects: Project[] = [
-    {
-      id: "saas-dashboard",
-      title: "AI Voice Agent",
-      subtitle: "AI Voice Agent Orchestration",
-      tag: "2024",
-      tagColor: "cyan",
-      challenge:
-        "For this client demo, their restaurant was missing calls, bookings were getting lost, and staff when they did answer calls had less time for guests in the restaurant. Messages left for managers and following shifts were also getting lost resulting in an increase in customer complaints.",
-      solution:
-        "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
-      impact: {
-        metrics: [
-          { value: "80%", label: "Reduction in report creation time" },
-          { value: "150%", label: "Increase in data-driven decisions" },
-          { value: "92%", label: "User adoption rate" },
-        ],
-      },
-      imageUrl:
-        "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
-      imageAlt: "AI voice agent dashboard",
-      accentColor: "rgba(0,245,255,0.06)",
-      glowColor: "rgba(0,245,255,0.12)",
-      borderColor: "rgba(0,245,255,0.15)",
-      videoEmbedUrl: "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn",
-      behindScenesImages: [
-        { url: callLogDetails, alt: "Call log details showing voice waveform and booking analysis" },
-        { url: costBreakdown, alt: "Cost breakdown showing call cost distribution" },
-      ],
-    },
-    {
-      id: "conversational-ai",
-      title: "Conversational AI",
-      subtitle: "Conversational AI Lead Qualification",
-      tag: "2025",
-      tagColor: "violet",
-      challenge:
-        "This buyers agent client was relying on offshore VA's to follow up with new leads manually and qualify them for a call with a sales rep. This often took days to complete and leads would often forget they had even reached out resulting in a low booking conversion rate.",
-      solution:
-        "I built an AI conversation agent directly in their CRM to instantly reach out to leads after they submitted a form. This ran through a structured qualification call script, handled questions, and locked in bookings, completely autonomously.",
-      impact: {
-        metrics: [
-          { value: "75%", label: "Faster lead qualification" },
-          { value: "3x", label: "Increase in booking rate" },
-          { value: "24/7", label: "Instant response time" },
-        ],
-      },
-      imageUrl: conversationalAI1,
-      imageAlt: "Conversational AI chat interface showing lead qualification",
-      additionalImages: [
-        { url: conversationalAI2, alt: "SMS conversation showing AI qualifying property investment leads" },
-        { url: conversationalAI3, alt: "SMS conversation showing booking confirmation and appointment details" },
-      ],
-      accentColor: "rgba(147,51,234,0.06)",
-      glowColor: "rgba(147,51,234,0.12)",
-      borderColor: "rgba(147,51,234,0.2)",
-    },
-    {
-      id: "ecommerce-redesign",
-      title: "AI Personalisation in B2B Outreach",
-      subtitle: "Agency Lead Generation",
-      tag: "2023",
-      tagColor: "amber",
-      challenge:
-        "For my own agency, Hybrid Revenues, manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of prospects.",
-      solution:
-        "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
-      improvements: [
-        "Instantly pinpoints each brand's exact niche and top competitors to make emails feel one-to-one",
-        "Generates personalised PS lines that name-drop real competitors, boosting relevance and reply rates",
-        "Cuts hours of manual research down to seconds by running everything through a smart AI + Google Sheets setup",
-      ],
-      impact: {
-        metrics: [
-          { value: "45%", label: "Reduction in research time" },
-          { value: "60%", label: "Increase in reply rate" },
-          { value: "35%", label: "Growth in booked meetings" },
-        ],
-      },
-      imageUrl:
-        "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
-      imageAlt: "AI B2B outreach system in Google Sheets",
-      accentColor: "rgba(251,191,36,0.05)",
-      glowColor: "rgba(251,191,36,0.1)",
-      borderColor: "rgba(251,191,36,0.2)",
-      loomEmbedUrl:
-        "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75",
-    },
-    {
-      id: "fintech-app",
-      title: "Customer Journey & Automation Map",
-      subtitle: "Marketing Automation",
-      tag: "2024",
-      tagColor: "cyan",
-      challenge:
-        "At Wizard Pharmacy there was no clear lifecycle map, causing uncertainty and missed marketing opportunities across our 7 key customer personas.",
-      solution:
-        "I created detailed persona journey maps for each of our 7 personas, bringing in insights from various departments. This enabled us to scale our marketing efforts with a clear roadmap at every stage of the journey.",
-      impact: {
-        metrics: [
-          { value: "40%", label: "Increase in user engagement" },
-          { value: "85%", label: "User satisfaction score" },
-          { value: "25%", label: "Marketing efficiency gain" },
-        ],
-      },
-      imageUrl:
-        "https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=600",
-      imageAlt: "Customer journey and automation mapping",
-      accentColor: "rgba(0,245,255,0.06)",
-      glowColor: "rgba(0,245,255,0.12)",
-      borderColor: "rgba(0,245,255,0.15)",
-      miroEmbedUrl:
-        "https://miro.com/app/live-embed/uXjVJex_-_Y=/?embedMode=view_only_without_ui&moveToViewport=-27119,-17939,70707,36511&embedId=417087345679",
-    },
-  ];
-
-  const tagStyles: Record<string, { text: string; bg: string; border: string }> = {
-    cyan: {
-      text: "text-cyan-400",
-      bg: "rgba(0,245,255,0.08)",
-      border: "rgba(0,245,255,0.2)",
-    },
-    violet: {
-      text: "text-violet-400",
-      bg: "rgba(147,51,234,0.1)",
-      border: "rgba(147,51,234,0.25)",
-    },
-    amber: {
-      text: "text-amber-400",
-      bg: "rgba(251,191,36,0.08)",
-      border: "rgba(251,191,36,0.2)",
-    },
-  };
-
-  const metricAccent: Record<string, string> = {
-    cyan: "text-cyan-400",
-    violet: "text-violet-400",
-    amber: "text-amber-400",
-  };
-
   return (
-    <div style={{ background: "hsl(220, 20%, 6%)", minHeight: "100vh" }}>
+    <div className="bg-cream text-ink min-h-screen">
       <NavBar />
-      <HeroSection />
 
-      {/* Section divider */}
-      <div className="section-divider mx-8 my-0" />
+      <main>
+        <HeroSection />
 
-      {/* Projects */}
-      <section id="work" className="relative py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background glow */}
-        <div
-          className="absolute pointer-events-none"
-          style={{
-            top: "10%",
-            right: "-10%",
-            width: "500px",
-            height: "500px",
-            background: "radial-gradient(circle, rgba(0,245,255,0.04) 0%, transparent 70%)",
-            filter: "blur(60px)",
-          }}
-        />
+        <div className="section-divider max-w-3xl mx-auto" />
 
-        <div className="max-w-6xl mx-auto relative z-10">
-          <motion.div
-            className="mb-16 text-center"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-          >
-            <span
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-widest uppercase mb-5"
-              style={{
-                border: "1px solid rgba(0,245,255,0.2)",
-                color: "rgba(0,245,255,0.8)",
-                background: "rgba(0,245,255,0.05)",
-              }}
+        <AIWorkflowsSection />
+
+        <div className="section-divider max-w-3xl mx-auto" />
+
+        {/* Work / Projects */}
+        <section id="work" className="relative">
+          <div className="px-6 sm:px-10 lg:px-16 pt-24 sm:pt-32 max-w-7xl mx-auto">
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="mb-8"
             >
-              Selected work
-            </span>
-            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white">
-              Recent Projects
-            </h2>
-          </motion.div>
-
-          <div className="space-y-10">
-            {projects.map((project, index) => {
-              const tag = tagStyles[project.tagColor];
-              const accent = metricAccent[project.tagColor];
-
-              return (
-                <motion.div
-                  key={project.id}
-                  initial={{ opacity: 0, y: 50 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.05 * index }}
-                  viewport={{ once: true, margin: "-80px" }}
+              <div className="flex items-center gap-3 mb-6">
+                <span className="w-12 h-px" style={{ background: "var(--gold)" }} />
+                <span
+                  className="text-[11px] tracking-[0.32em] uppercase"
+                  style={{ color: "var(--gold)" }}
                 >
-                  <div
-                    className="rounded-3xl overflow-hidden transition-all duration-500 hover:scale-[1.008]"
-                    style={{
-                      background: project.accentColor,
-                      border: `1px solid ${project.borderColor}`,
-                      boxShadow: `0 0 60px ${project.glowColor}`,
-                    }}
-                  >
-                    <div className="p-8 md:p-10 lg:p-12">
-                      {/* Header */}
-                      <div className="flex flex-col sm:flex-row sm:items-start gap-4 mb-8">
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-3 flex-wrap">
-                            <span
-                              className={`text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full ${tag.text}`}
-                              style={{ background: tag.bg, border: `1px solid ${tag.border}` }}
-                            >
-                              {project.tag}
-                            </span>
-                            <span className="text-white/35 text-sm">{project.subtitle}</span>
-                          </div>
-                          <h3 className="font-display text-2xl md:text-3xl text-white">
-                            {project.title}
-                          </h3>
-                        </div>
-
-                        {/* Metric pills */}
-                        <div className="flex gap-3 flex-shrink-0 flex-wrap sm:flex-nowrap">
-                          {project.impact.metrics.slice(0, 2).map((m) => (
-                            <div
-                              key={m.label}
-                              className="text-center px-4 py-2 rounded-xl"
-                              style={{
-                                background: "rgba(255,255,255,0.04)",
-                                border: "1px solid rgba(255,255,255,0.07)",
-                              }}
-                            >
-                              <div className={`font-display text-xl ${accent}`}>{m.value}</div>
-                              <div className="text-white/35 text-xs mt-0.5 max-w-[90px] leading-tight">
-                                {m.label}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Challenge & Solution */}
-                      <div className="grid md:grid-cols-2 gap-5 mb-8">
-                        <div
-                          className="rounded-2xl p-5"
-                          style={{
-                            background: "rgba(255,255,255,0.02)",
-                            border: "1px solid rgba(255,255,255,0.06)",
-                          }}
-                        >
-                          <div className="flex items-center gap-2 mb-3">
-                            <span className="w-1.5 h-1.5 rounded-full bg-red-400" />
-                            <h4 className="font-semibold text-white/80 text-sm tracking-wide uppercase text-xs">
-                              Challenge
-                            </h4>
-                          </div>
-                          <p className="text-white/55 leading-relaxed text-sm">{project.challenge}</p>
-                        </div>
-                        <div
-                          className="rounded-2xl p-5"
-                          style={{
-                            background: "rgba(255,255,255,0.02)",
-                            border: "1px solid rgba(255,255,255,0.06)",
-                          }}
-                        >
-                          <div className="flex items-center gap-2 mb-3">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                            <h4 className="font-semibold text-white/80 text-sm tracking-wide uppercase text-xs">
-                              Solution
-                            </h4>
-                          </div>
-                          <p className="text-white/55 leading-relaxed text-sm">{project.solution}</p>
-                        </div>
-                      </div>
-
-                      {/* Improvements */}
-                      {project.improvements && (
-                        <div className="mb-8">
-                          <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
-                            Key Outcomes
-                          </h4>
-                          <div className="space-y-2.5">
-                            {project.improvements.map((item, i) => (
-                              <div key={i} className="flex items-start gap-3">
-                                <span
-                                  className={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold ${accent}`}
-                                  style={{ background: "rgba(255,255,255,0.06)" }}
-                                >
-                                  {i + 1}
-                                </span>
-                                <p className="text-white/60 text-sm leading-relaxed">{item}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Conversational AI results */}
-                      {project.id === "conversational-ai" && (
-                        <div
-                          className="rounded-2xl p-5 mb-8"
-                          style={{
-                            background: "rgba(255,255,255,0.02)",
-                            border: "1px solid rgba(255,255,255,0.06)",
-                          }}
-                        >
-                          <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
-                            Verified Results
-                          </h4>
-                          <div className="space-y-2">
-                            {[
-                              { dot: "bg-emerald-400", text: "36% increase in new leads" },
-                              { dot: "bg-cyan-400", text: "17% increase in Discovery Calls booked" },
-                              { dot: "bg-amber-400", text: "17 recovered leads" },
-                            ].map(({ dot, text }) => (
-                              <div key={text} className="flex items-center gap-3">
-                                <span className={`w-1.5 h-1.5 rounded-full ${dot}`} />
-                                <p className="text-white/65 text-sm font-medium">{text}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Embedded media */}
-                      {(project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) && (
-                        <div className="mb-8">
-                          <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
-                            Project Demo
-                          </h4>
-                          <div
-                            className="rounded-2xl overflow-hidden"
-                            style={{ border: "1px solid rgba(255,255,255,0.08)" }}
-                          >
-                            {project.videoEmbedUrl && (
-                              <div className="aspect-video bg-black">
-                                <iframe
-                                  src={project.videoEmbedUrl}
-                                  title={`${project.title} Demo`}
-                                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                  allowFullScreen
-                                  className="w-full h-full"
-                                />
-                              </div>
-                            )}
-                            {project.loomEmbedUrl && (
-                              <div className="aspect-video bg-black">
-                                <iframe
-                                  src={project.loomEmbedUrl}
-                                  title={`${project.title} Demo`}
-                                  allowFullScreen
-                                  className="w-full h-full"
-                                />
-                              </div>
-                            )}
-                            {project.miroEmbedUrl && (
-                              <div className="aspect-video bg-black">
-                                <iframe
-                                  src={project.miroEmbedUrl}
-                                  title={`${project.title} Demo`}
-                                  allowFullScreen
-                                  className="w-full h-full"
-                                />
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Behind-the-scenes images */}
-                      {project.behindScenesImages && (
-                        <div className="mb-8">
-                          <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
-                            Behind the Scenes
-                          </h4>
-                          <div className="grid md:grid-cols-2 gap-4">
-                            {project.behindScenesImages.map((img, i) => (
-                              <div
-                                key={i}
-                                className="rounded-xl overflow-hidden"
-                                style={{ border: "1px solid rgba(255,255,255,0.08)" }}
-                              >
-                                <img
-                                  src={img.url}
-                                  alt={img.alt}
-                                  className="w-full h-auto"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Additional images (conversation examples) */}
-                      {project.additionalImages && project.additionalImages.length > 0 && (
-                        <div>
-                          <h4 className="text-xs font-semibold uppercase tracking-widest text-white/40 mb-4">
-                            Conversation Examples
-                          </h4>
-                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div
-                              className="rounded-xl overflow-hidden"
-                              style={{ border: "1px solid rgba(255,255,255,0.08)" }}
-                            >
-                              <img
-                                src={project.imageUrl}
-                                alt={project.imageAlt}
-                                className="w-full h-auto object-cover"
-                              />
-                            </div>
-                            {project.additionalImages.map((img, i) => (
-                              <div
-                                key={i}
-                                className="rounded-xl overflow-hidden"
-                                style={{ border: "1px solid rgba(255,255,255,0.08)" }}
-                              >
-                                <img
-                                  src={img.url}
-                                  alt={img.alt}
-                                  className="w-full h-auto object-cover"
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+                  Selected Work
+                </span>
+              </div>
+              <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-tight text-ink">
+                <span className="font-medium">Case studies that</span>
+                <br />
+                <span className="font-light italic text-gradient-gold">
+                  ship and scale.
+                </span>
+              </h2>
+            </motion.div>
           </div>
-        </div>
-      </section>
 
-      {/* Section divider */}
-      <div className="section-divider mx-8" />
+          {projects.map((p, i) => (
+            <ProjectCard key={p.id} project={p} index={i} />
+          ))}
+        </section>
 
-      <ContactSection />
+        <div className="section-divider max-w-3xl mx-auto" />
 
-      {/* Footer */}
-      <footer
-        className="py-10 px-6 text-center"
-        style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
-      >
-        <p className="text-white/25 text-sm">
-          © 2025 Brodie Sherring. AI & Automation.
-        </p>
-      </footer>
+        <TestimonialsSection />
+
+        <div className="section-divider max-w-3xl mx-auto" />
+
+        <ContactSection />
+
+        {/* Footer */}
+        <footer
+          className="px-6 sm:px-10 lg:px-16 py-10 border-t"
+          style={{ borderColor: "var(--line-soft)" }}
+        >
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="flex items-baseline gap-2">
+              <span className="font-display text-base text-ink-soft">
+                Brodie
+              </span>
+              <span className="font-display text-base italic text-gold">
+                Sherring
+              </span>
+            </div>
+            <p className="text-xs tracking-wider uppercase text-ink-muted">
+              © {new Date().getFullYear()} · Built with care
+            </p>
+            <a
+              href="https://www.linkedin.com/in/brodiesherring"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-gold transition-colors"
+            >
+              LinkedIn <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        </footer>
+      </main>
     </div>
   );
 }

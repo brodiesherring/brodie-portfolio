@@ -9,23 +9,33 @@
     <title>Brodie Sherring — AI & Automation</title>
     <meta
       name="description"
-      content="Portfolio of Brodie Sherring, specializing in AI & Automation for business impact. Expert in marketing automation and AI solutions."
+      content="Brodie Sherring — AI & Automation specialist. Building business systems, conversational agents, and AI workflows for creative agencies and brands."
     />
 
-    <!-- Open Graph tags -->
     <meta property="og:title" content="Brodie Sherring — AI & Automation" />
     <meta
       property="og:description"
-      content="AI & Automation for Business Impact. Expert in building AI solutions, conversational agents, and marketing automation systems."
+      content="AI & Automation for business impact. CRM, conversational AI, and creative workflow systems."
     />
     <meta property="og:type" content="website" />
 
-    <!-- Google Fonts -->
+    <!-- Initialize theme before paint to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cal+Sans&family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Vapi AI Widget Script -->
     <script
       src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js"
       async
@@ -35,12 +45,11 @@
   <body>
     <div id="root"></div>
 
-    <!-- Vapi AI Chat Widget (hidden by default) -->
     <vapi-widget
       mode="chat"
       theme="dark"
       base-color="#000000"
-      accent-color="#14B8A6"
+      accent-color="#c9a96e"
       button-base-color="#000000"
       button-accent-color="#ffffff"
       radius="large"

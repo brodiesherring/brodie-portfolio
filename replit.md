@@ -2,7 +2,7 @@
 
 ## Overview
 
-A personal portfolio website for Brodie Sherring, an AI & automation specialist. The site showcases 4 key projects across AI voice agents, conversational AI, B2B outreach personalisation, and customer journey mapping. Features a cinematic dark design with animated particle/canvas background, glassmorphism cards, and smooth Framer Motion animations.
+A personal portfolio for Brodie Sherring (AI & automation specialist). Single-page, scroll-driven, editorial design with a warm light theme by default and a refined dark mode. Sections: Hero, AI Workflows for Creatives (with inline PDF embed), Selected Work case studies, Testimonials, Contact.
 
 ## User Preferences
 
@@ -10,57 +10,58 @@ Preferred communication style: Simple, everyday language.
 
 ## Design System
 
-- **Theme**: Dark (deep navy `hsl(220,20%,6%)`) with electric accent colors
-- **Accent palette**: Cyan (`#00f5ff`), Violet (`#9333ea`), Amber (`#fbbf24`)
-- **Typography**: Syne 800 (headings via Google Fonts), Inter (body)
-- **Cards**: Glassmorphism with colored glow borders per project
-- **Animation**: Canvas 2D particle network (mouse-interactive), Framer Motion scroll entrance animations
+- **Themes**: Light (warm cream `hsl(38,28%,95%)`) is the default; dark (`hsl(30,8%,10%)`) is opt-in via the nav toggle. Choice persists in `localStorage`. Pre-paint script in `client/index.html` prevents theme flash.
+- **Accent**: Single warm gold (`hsl(36,55%,42%)` light / `hsl(38,55%,65%)` dark). No multi-color accents.
+- **Typography**: Cormorant Garamond (display, italic accents) + DM Sans (body), via Google Fonts in `client/index.html`.
+- **Motion**: Framer Motion `useScroll` + `useTransform` driving hero parallax, image scale, sticky media on each project card, mouse-tilt 3D portrait. All effects respect `prefers-reduced-motion` via `useReducedMotion`.
+- **Layout**: Editorial, generous whitespace, single-column case studies that alternate text/media sides.
 
-## System Architecture
+## Architecture
 
-### Frontend Architecture
-- **Framework**: React with TypeScript
-- **Build Tool**: Vite for fast development and building
-- **Routing**: Wouter for lightweight client-side routing
-- **Styling**: Tailwind CSS with custom CSS variables for theming
-- **UI Components**: Radix UI components with shadcn/ui component library
-- **State Management**: TanStack Query (React Query) for server state management
-- **Animations**: Framer Motion for smooth animations and transitions; custom Canvas 2D for particle background
+### Frontend
+- React + TypeScript + Vite
+- Routing: Wouter (single page)
+- Styling: Tailwind CSS + CSS variables for light/dark; `darkMode: 'class'`
+- Animation: Framer Motion
+- Icons: lucide-react
 
-### Backend Architecture
-- **Runtime**: Node.js with Express.js framework
-- **Language**: TypeScript with ESM modules
-- **Database**: PostgreSQL with Drizzle ORM (currently unused, storage is in-memory)
+### Backend
+- Express + TypeScript (serves only the frontend; no API routes used by the page)
 
 ### Key Files
+- `client/src/App.tsx` — wraps app in `ThemeProvider`
+- `client/src/hooks/use-theme.tsx` — theme context, `localStorage` persistence
+- `client/src/pages/home.tsx` — page composition, sticky-pinned project case studies
+- `client/src/components/nav-bar.tsx` — sticky nav, theme toggle, mobile drawer
+- `client/src/components/hero-section.tsx` — full-bleed B&W headshot, scroll parallax + mouse tilt
+- `client/src/components/ai-workflows-section.tsx` — Market trends, pull quote, tool stack, **inline PDF viewer** (iframe on desktop, styled card+link on mobile)
+- `client/src/components/testimonials-section.tsx` — quote cards
+- `client/src/components/contact-section.tsx` — email + LinkedIn CTAs
+- `client/src/index.css` — light + dark CSS variable themes, utility classes
+- `client/index.html` — Google Fonts, pre-paint theme init, Vapi widget
+- `client/public/ai-workflows.pdf` — embedded inline in the AI Workflows section
+- `tailwind.config.ts` — font families, brand color tokens
 
-#### Frontend Components
-- `client/src/pages/home.tsx` — main page, all 4 project cards and layout
-- `client/src/components/hero-section.tsx` — cinematic hero with headshot + bio card
-- `client/src/components/three-background.tsx` — Canvas 2D animated particle field (mouse-interactive)
-- `client/src/components/nav-bar.tsx` — sticky frosted-glass navigation
-- `client/src/components/contact-section.tsx` — contact CTA with email + LinkedIn
-- `client/src/components/chat-widget.tsx` — simulated AI assistant chat widget
-- `client/src/index.css` — global dark theme CSS variables and utility classes
-- `client/index.html` — Google Fonts (Syne + Inter) loaded here
+### Assets
+- `attached_assets/headshot_brodie_1777736431387.png` — primary B&W hero portrait
+- `attached_assets/AI_Workflows_for_Creative_Agencies_(4)_1777736546861.pdf` — copied to `client/public/ai-workflows.pdf` for inline embed
 
-#### Backend Components
-- `server/index.ts` — Express server entry point
-- `server/routes.ts` — API route registration
-- `server/storage.ts` — in-memory storage interface
+### Removed
+- `client/src/components/three-background.tsx` (legacy particle bg)
+- `client/src/components/project-card.tsx` (replaced by inline `ProjectCard` in `home.tsx`)
 
-### External Dependencies
+## Recent Changes (May 2026)
 
-#### Core Dependencies
-- **Styling**: Tailwind CSS for utility-first styling
-- **Component Library**: Radix UI for accessible component primitives
-- **Animation**: Framer Motion for animations; HTML5 Canvas for 3D-style background
-- **Icons**: Lucide React for consistent iconography
-- **3D Library**: three / @types/three (installed but replaced with Canvas 2D due to WebGL sandbox limitations)
-- **Embeds**: YouTube, Loom, Miro iframes for project demos
+Consolidated the immersive scroll redesign + revisions into one pass:
+- New B&W hero portrait, full-bleed, with scroll parallax and 3D mouse tilt
+- AI Workflows for Creatives section with inline PDF viewer (`/ai-workflows.pdf`)
+- Testimonials section between Work and Contact
+- Switched from dark cyan/violet/amber to warm cream + gold; added theme toggle
+- Sticky-pinned media on each project case study; alternating layout
+- Mobile nav drawer; fully responsive padding/typography
+- Removed unused legacy components
 
-### Deployment Strategy
+## Deployment
 
-- **Frontend**: Vite builds optimized React application to `dist/public`
-- **Backend**: ESBuild bundles Express server for production deployment
-- **Development**: `npm run dev` — starts both Express and Vite dev server on port 5000
+- Dev: `npm run dev` (Express + Vite on port 5000)
+- Build: Vite → `dist/public`; ESBuild → server bundle
