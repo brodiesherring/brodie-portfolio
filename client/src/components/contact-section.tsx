@@ -54,7 +54,7 @@ export default function ContactSection() {
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <motion.a
-              href="mailto:brodie@sherring.com"
+              href="mailto:brodiesherring@gmail.com"
               className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-medium text-sm transition-all duration-200"
               style={{
                 background: "var(--gold)",

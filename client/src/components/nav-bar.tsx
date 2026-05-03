@@ -4,9 +4,11 @@ import { Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
 const navLinks = [
-  { label: "About", href: "#about" },
+  { label: "About", href: "#about-story" },
+  { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "Testimonials", href: "#testimonials" },
+  { label: "FAQ", href: "#faq" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -105,7 +107,7 @@ export default function NavBar() {
 
           {/* CTA */}
           <a
-            href="mailto:brodie@sherring.com"
+            href="mailto:brodiesherring@gmail.com"
             className="hidden sm:inline-flex items-center gap-2 text-[13px] font-medium px-4 py-2 rounded-full transition-all duration-200"
             style={{
               border: "1px solid var(--gold)",
@@ -168,7 +170,7 @@ export default function NavBar() {
               ))}
               <li>
                 <a
-                  href="mailto:brodie@sherring.com"
+                  href="mailto:brodiesherring@gmail.com"
                   onClick={() => setMobileOpen(false)}
                   className="block mt-3 text-center py-3 rounded-full text-sm font-medium"
                   style={{ background: "var(--gold)", color: "var(--cream-soft)" }}

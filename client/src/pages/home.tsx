@@ -11,6 +11,12 @@ import TestimonialsSection from "@/components/testimonials-section";
 import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
 import PdfFlipBook from "@/components/pdf-flipbook";
+import ResultsBand from "@/components/results-band";
+import LogoMarquee from "@/components/logo-marquee";
+import AboutSection from "@/components/about-section";
+import ServicesSection from "@/components/services-section";
+import StackStrip from "@/components/stack-strip";
+import FaqSection from "@/components/faq-section";
 
 import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
 import conversationalAI2 from "@assets/IMG_5609_1752508830002.png";
@@ -26,6 +32,7 @@ interface Project {
   year: string;
   title: string;
   subtitle: string;
+  role: string;
   challenge: string;
   solution: string;
   improvements?: string[];
@@ -47,6 +54,7 @@ const projects: Project[] = [
     year: "2025",
     title: "AI Workflows for Creatives",
     subtitle: "Productised offering for creative agencies",
+    role: "Lead build · Strategy + delivery",
     challenge:
       "Creative agencies face two compounding pressures. Platforms like Meta and TikTok are building direct-to-brand AI tools that bypass agencies entirely, while AI design and copy tools are rapidly replacing routine creative work. The result is shrinking margins and a real risk of being cut out of the value chain.",
     solution:
@@ -73,6 +81,7 @@ const projects: Project[] = [
     year: "2024",
     title: "AI Voice Agent",
     subtitle: "AI Voice Agent Orchestration",
+    role: "Solo build · Voice infra + CRM",
     challenge:
       "For this client demo, their restaurant was missing calls, bookings were getting lost, and staff when they did answer calls had less time for guests in the restaurant. Messages left for managers and following shifts were also getting lost resulting in an increase in customer complaints.",
     solution:
@@ -96,6 +105,7 @@ const projects: Project[] = [
     year: "2025",
     title: "Conversational AI",
     subtitle: "Conversational AI Lead Qualification",
+    role: "Solo build · Inside the client's CRM",
     challenge:
       "This buyers agent client was relying on offshore VA's to follow up with new leads manually and qualify them for a call with a sales rep. This often took days to complete and leads would often forget they had even reached out resulting in a low booking conversion rate.",
     solution:
@@ -124,6 +134,7 @@ const projects: Project[] = [
     year: "2023",
     title: "AI Personalisation in B2B Outreach",
     subtitle: "Agency Lead Generation",
+    role: "Founder + builder · Hybrid Revenues",
     challenge:
       "For my own agency, Hybrid Revenues, manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of prospects.",
     solution:
@@ -149,6 +160,7 @@ const projects: Project[] = [
     year: "2024",
     title: "Customer Journey & Automation Map",
     subtitle: "Marketing Automation",
+    role: "Marketing lead · Strategy + delivery",
     challenge:
       "At Wizard Pharmacy there was no clear lifecycle map, causing uncertainty and missed marketing opportunities across our 7 key customer personas.",
     solution:
@@ -165,7 +177,15 @@ const projects: Project[] = [
   },
 ];
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({
+  project,
+  index,
+  nextProject,
+}: {
+  project: Project;
+  index: number;
+  nextProject?: Project;
+}) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
 
@@ -237,6 +257,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </span>
             <span className="font-display italic text-base sm:text-lg text-ink-muted">
               {project.subtitle}
+            </span>
+            <span className="text-[11px] tracking-[0.18em] uppercase text-ink-muted/80 mt-1">
+              {project.role}
             </span>
           </div>
         </motion.div>
@@ -434,6 +457,37 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             )}
           </div>
         )}
+
+        {nextProject && (
+          <a
+            href={`#${nextProject.id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .querySelector(`#${nextProject.id}`)
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="mt-12 sm:mt-16 group flex items-center justify-between gap-4 pt-6 border-t border-line-soft hover:border-gold transition-colors"
+          >
+            <div className="flex flex-col">
+              <span
+                className="text-[10px] sm:text-[11px] tracking-[0.28em] uppercase"
+                style={{ color: "var(--gold)" }}
+              >
+                Next case · {nextProject.number}
+              </span>
+              <span className="font-display italic text-xl sm:text-2xl text-ink mt-1 group-hover:text-gold transition-colors">
+                {nextProject.title}
+              </span>
+            </div>
+            <span
+              className="font-display text-2xl sm:text-3xl text-gold transform transition-transform group-hover:translate-x-1"
+              aria-hidden
+            >
+              →
+            </span>
+          </a>
+        )}
       </motion.div>
     </article>
   );
@@ -446,6 +500,18 @@ export default function Home() {
 
       <main>
         <HeroSection />
+
+        <ResultsBand />
+
+        <LogoMarquee />
+
+        <AboutSection />
+
+        <div className="section-divider max-w-3xl mx-auto" />
+
+        <ServicesSection />
+
+        <StackStrip />
 
         <div className="section-divider max-w-3xl mx-auto" />
 
@@ -479,7 +545,12 @@ export default function Home() {
           </div>
 
           {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
+            <ProjectCard
+              key={p.id}
+              project={p}
+              index={i}
+              nextProject={projects[i + 1]}
+            />
           ))}
         </section>
 
@@ -487,35 +558,103 @@ export default function Home() {
 
         <TestimonialsSection />
 
+        <FaqSection />
+
         <div className="section-divider max-w-3xl mx-auto" />
 
         <ContactSection />
 
         {/* Footer */}
         <footer
-          className="px-6 sm:px-10 lg:px-16 py-10 border-t"
+          className="px-6 sm:px-10 lg:px-16 pt-16 pb-10 border-t"
           style={{ borderColor: "var(--line-soft)" }}
         >
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-baseline gap-2">
-              <span className="font-display text-base text-ink-soft">
-                Brodie
-              </span>
-              <span className="font-display text-base italic text-gold">
-                Sherring
-              </span>
+          <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div>
+              <div className="flex items-baseline gap-2 mb-3">
+                <span className="font-display text-lg text-ink font-semibold">
+                  Brodie
+                </span>
+                <span className="font-display text-lg italic text-gold">
+                  Sherring
+                </span>
+              </div>
+              <p className="text-sm text-ink-muted leading-relaxed max-w-xs">
+                AI &amp; automation specialist. Building systems that make small
+                teams move like big ones.
+              </p>
             </div>
+
+            <div>
+              <div
+                className="text-[10px] tracking-[0.28em] uppercase mb-3"
+                style={{ color: "var(--gold)" }}
+              >
+                Explore
+              </div>
+              <ul className="space-y-2 text-sm text-ink-muted">
+                <li><a href="#about-story" className="hover:text-gold transition-colors">About</a></li>
+                <li><a href="#services" className="hover:text-gold transition-colors">Services</a></li>
+                <li><a href="#work" className="hover:text-gold transition-colors">Work</a></li>
+                <li><a href="#testimonials" className="hover:text-gold transition-colors">Testimonials</a></li>
+                <li><a href="#faq" className="hover:text-gold transition-colors">FAQ</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <div
+                className="text-[10px] tracking-[0.28em] uppercase mb-3"
+                style={{ color: "var(--gold)" }}
+              >
+                Contact
+              </div>
+              <ul className="space-y-2 text-sm text-ink-muted">
+                <li>
+                  <a href="mailto:brodiesherring@gmail.com" className="hover:text-gold transition-colors">
+                    brodiesherring@gmail.com
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+61400152193" className="hover:text-gold transition-colors">
+                    +61 400 152 193
+                  </a>
+                </li>
+                <li className="text-ink-muted/80">Perth, Australia · GMT+8</li>
+              </ul>
+            </div>
+
+            <div>
+              <div
+                className="text-[10px] tracking-[0.28em] uppercase mb-3"
+                style={{ color: "var(--gold)" }}
+              >
+                Elsewhere
+              </div>
+              <ul className="space-y-2 text-sm text-ink-muted">
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/brodiesherring"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-gold transition-colors"
+                  >
+                    LinkedIn <ExternalLink className="w-3 h-3" />
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div
+            className="max-w-7xl mx-auto pt-6 border-t flex flex-col sm:flex-row items-center justify-between gap-3"
+            style={{ borderColor: "var(--line-soft)" }}
+          >
             <p className="text-xs tracking-wider uppercase text-ink-muted">
-              © {new Date().getFullYear()} · Built with care
+              © {new Date().getFullYear()} Brodie Sherring · Built with care
             </p>
-            <a
-              href="https://www.linkedin.com/in/brodiesherring"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-ink-muted hover:text-gold transition-colors"
-            >
-              LinkedIn <ExternalLink className="w-3 h-3" />
-            </a>
+            <p className="text-xs text-ink-muted">
+              Open to new projects — May 2026
+            </p>
           </div>
         </footer>
       </main>
