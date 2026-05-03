@@ -1,11 +1,11 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import {
   motion,
   useScroll,
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import HeroSection from "@/components/hero-section";
 import TestimonialsSection from "@/components/testimonials-section";
 import ContactSection from "@/components/contact-section";
@@ -168,7 +168,6 @@ const projects: Project[] = [
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const [expanded, setExpanded] = useState(false);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -221,7 +220,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           style={{ opacity: numberOpacity }}
         >
           <span
-            className="font-display text-7xl sm:text-8xl lg:text-9xl leading-none font-light"
+            className="font-display text-6xl sm:text-8xl lg:text-9xl leading-none font-light"
             style={{
               color: "transparent",
               WebkitTextStroke: "1px var(--gold)",
@@ -231,12 +230,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </span>
           <div className="flex flex-col gap-1">
             <span
-              className="text-[10px] tracking-[0.3em] uppercase"
+              className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase"
               style={{ color: "var(--gold)" }}
             >
               Case · {project.year}
             </span>
-            <span className="font-display italic text-lg text-ink-muted">
+            <span className="font-display italic text-base sm:text-lg text-ink-muted">
               {project.subtitle}
             </span>
           </div>
@@ -255,19 +254,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.7 }}
           >
-            <h3 className="font-display text-4xl sm:text-5xl lg:text-6xl leading-[0.95] tracking-tight text-ink mb-8">
+            <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1] sm:leading-[0.95] tracking-tight text-ink mb-6 sm:mb-8">
               {project.title}
             </h3>
 
             <div className="mb-6">
               <span
-                className="text-[10px] tracking-[0.3em] uppercase block mb-3"
+                className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
                 style={{ color: "var(--gold)" }}
               >
                 The challenge
               </span>
               <div className="prose-card">
-                <p className="relative text-base leading-relaxed text-ink-soft">
+                <p className="relative text-[15px] sm:text-base leading-relaxed text-ink-soft">
                   {project.challenge}
                 </p>
               </div>
@@ -275,13 +274,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
             <div className="mb-6">
               <span
-                className="text-[10px] tracking-[0.3em] uppercase block mb-3"
+                className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
                 style={{ color: "var(--gold)" }}
               >
                 The solution
               </span>
               <div className="prose-card">
-                <p className="relative text-base leading-relaxed text-ink-soft">
+                <p className="relative text-[15px] sm:text-base leading-relaxed text-ink-soft">
                   {project.solution}
                 </p>
               </div>
@@ -290,13 +289,13 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {project.improvements && (
               <div className="mb-8">
                 <span
-                  className="text-[10px] tracking-[0.3em] uppercase block mb-3"
+                  className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
                   style={{ color: "var(--gold)" }}
                 >
                   What we shipped
                 </span>
                 <ul
-                  className="rounded-xl p-5 space-y-2.5"
+                  className="rounded-xl p-5 space-y-3"
                   style={{
                     background: "var(--surface-raised)",
                     border: "1px solid var(--line-soft)",
@@ -305,7 +304,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   {project.improvements.map((imp) => (
                     <li
                       key={imp}
-                      className="text-sm text-ink-soft flex items-start gap-3"
+                      className="text-[15px] sm:text-sm leading-relaxed text-ink-soft flex items-start gap-3"
                     >
                       <span
                         className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
@@ -319,30 +318,19 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             )}
 
             {/* Metrics */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-8 border-t border-line-soft">
+            <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-8 border-t border-line-soft">
               {project.metrics.map((m) => (
                 <div key={m.label}>
-                  <div className="font-display text-3xl sm:text-4xl font-semibold text-gold leading-none mb-2">
+                  <div className="font-display text-2xl sm:text-4xl font-semibold text-gold leading-none mb-2">
                     {m.value}
                   </div>
-                  <div className="text-[10px] tracking-[0.2em] uppercase text-ink-muted leading-snug">
+                  <div className="text-[11px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] uppercase text-ink-muted leading-snug">
                     {m.label}
                   </div>
                 </div>
               ))}
             </div>
 
-            {hasExtras && (
-              <button
-                onClick={() => setExpanded((v) => !v)}
-                className="mt-8 self-start inline-flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-gold hover:text-ink transition-colors"
-              >
-                {expanded ? "Hide details" : "View more"}
-                <motion.span animate={{ rotate: expanded ? 180 : 0 }}>
-                  <ChevronDown className="w-4 h-4" />
-                </motion.span>
-              </button>
-            )}
           </motion.div>
 
           {/* Media column with sticky parallax */}
@@ -398,40 +386,22 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
 
-        {/* Expanded extras */}
-        <motion.div
-          initial={false}
-          animate={{
-            height: expanded ? "auto" : 0,
-            opacity: expanded ? 1 : 0,
-          }}
-          transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="overflow-hidden"
-        >
-          <div className="pt-12 mt-12 border-t border-line-soft grid sm:grid-cols-2 gap-6">
+        {hasExtras && (
+          <div className="pt-10 mt-10 sm:pt-12 sm:mt-12 border-t border-line-soft grid sm:grid-cols-2 gap-5 sm:gap-6">
             {project.additionalImages?.map((img) => (
               <div
                 key={img.url}
                 className="overflow-hidden rounded-xl"
                 style={{ border: "1px solid var(--line)" }}
               >
-                <img src={img.url} alt={img.alt} className="w-full h-auto" loading="lazy" />
-              </div>
-            ))}
-            {project.loomEmbedUrl && (
-              <div
-                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
-                style={{ border: "1px solid var(--line)" }}
-              >
-                <iframe
-                  src={project.loomEmbedUrl}
-                  className="w-full h-full"
-                  style={{ border: 0 }}
-                  allowFullScreen
-                  title={`${project.title} — Loom`}
+                <img
+                  src={img.url}
+                  alt={img.alt}
+                  className="w-full h-auto"
+                  loading="lazy"
                 />
               </div>
-            )}
+            ))}
             {project.videoEmbedUrl && (
               <div
                 className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
@@ -447,8 +417,23 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 />
               </div>
             )}
+            {project.loomEmbedUrl && (
+              <div
+                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
+                style={{ border: "1px solid var(--line)" }}
+              >
+                <iframe
+                  src={project.loomEmbedUrl}
+                  className="w-full h-full"
+                  style={{ border: 0 }}
+                  allow="fullscreen; autoplay; clipboard-write"
+                  allowFullScreen
+                  title={`${project.title} — Loom walkthrough`}
+                />
+              </div>
+            )}
           </div>
-        </motion.div>
+        )}
       </motion.div>
     </article>
   );
