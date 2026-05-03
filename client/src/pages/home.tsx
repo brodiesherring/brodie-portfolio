@@ -11,6 +11,7 @@ import TestimonialsSection from "@/components/testimonials-section";
 import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
 import PdfFlipBook from "@/components/pdf-flipbook";
+import PhoneThread from "@/components/phone-thread";
 import ResultsBand from "@/components/results-band";
 import LogoMarquee from "@/components/logo-marquee";
 import AboutSection from "@/components/about-section";
@@ -40,6 +41,8 @@ interface Project {
   imageUrl: string;
   imageAlt: string;
   additionalImages?: Array<{ url: string; alt: string }>;
+  phoneThread?: Array<{ url: string; alt: string }>;
+  phoneCaption?: string;
   miroEmbedUrl?: string;
   loomEmbedUrl?: string;
   videoEmbedUrl?: string;
@@ -117,7 +120,11 @@ const projects: Project[] = [
     ],
     imageUrl: conversationalAI1,
     imageAlt: "Conversational AI chat interface — lead qualification",
-    additionalImages: [
+    phoneThread: [
+      {
+        url: conversationalAI1,
+        alt: "SMS conversation — AI introduces itself and starts qualifying the lead",
+      },
       {
         url: conversationalAI2,
         alt: "SMS conversation — AI qualifying property investment leads",
@@ -127,6 +134,7 @@ const projects: Project[] = [
         alt: "SMS conversation — booking confirmation and appointment details",
       },
     ],
+    phoneCaption: "Form submission · AI qualification · Booking confirmed",
   },
   {
     id: "ai-b2b-outreach",
@@ -204,7 +212,7 @@ function ProjectCard({
 
   const isReversed = index % 2 === 1;
   const hasExtras =
-    !!project.additionalImages?.length ||
+    (!project.phoneThread?.length && !!project.additionalImages?.length) ||
     !!project.loomEmbedUrl ||
     !!project.videoEmbedUrl;
 
@@ -367,6 +375,13 @@ function ProjectCard({
                   url={project.pdfEmbedUrl}
                   title={project.pdfTitle ?? project.title}
                 />
+              ) : project.phoneThread?.length ? (
+                <div className="py-4 sm:py-6">
+                  <PhoneThread
+                    images={project.phoneThread}
+                    caption={project.phoneCaption}
+                  />
+                </div>
               ) : project.miroEmbedUrl ? (
                 <>
                   <div
@@ -411,7 +426,8 @@ function ProjectCard({
 
         {hasExtras && (
           <div className="pt-10 mt-10 sm:pt-12 sm:mt-12 border-t border-line-soft grid sm:grid-cols-2 gap-5 sm:gap-6">
-            {project.additionalImages?.map((img) => (
+            {!project.phoneThread?.length &&
+              project.additionalImages?.map((img) => (
               <div
                 key={img.url}
                 className="overflow-hidden rounded-xl"
