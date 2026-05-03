@@ -20,8 +20,7 @@ import StackStrip from "@/components/stack-strip";
 import FaqSection from "@/components/faq-section";
 
 import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
-import conversationalAI2 from "@assets/IMG_5609_1752508830002.png";
-import conversationalAI3 from "@assets/IMG_5610_1752512626998.png";
+const conversationalAIThread = "/conversational-ai-thread.png";
 import costBreakdown from "@assets/cost_breakdown_1752510231109.png";
 import callLogDetails from "@assets/call_log_details_1752510231109.png";
 import weavyImage from "@assets/weavy-Magnific_Upscale-2025-10-24_at_13.39.28_1777735935590.png";
@@ -122,16 +121,8 @@ const projects: Project[] = [
     imageAlt: "Conversational AI chat interface — lead qualification",
     phoneThread: [
       {
-        url: conversationalAI1,
-        alt: "SMS conversation — AI introduces itself and starts qualifying the lead",
-      },
-      {
-        url: conversationalAI2,
-        alt: "SMS conversation — AI qualifying property investment leads",
-      },
-      {
-        url: conversationalAI3,
-        alt: "SMS conversation — booking confirmation and appointment details",
+        url: conversationalAIThread,
+        alt: "SMS conversation — AI qualifies a property investment lead and books the appointment end-to-end",
       },
     ],
     phoneCaption: "Form submission · AI qualification · Booking confirmed",
