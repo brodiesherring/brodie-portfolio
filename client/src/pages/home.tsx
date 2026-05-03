@@ -1,15 +1,16 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useScroll,
   useTransform,
   useReducedMotion,
 } from "framer-motion";
-import { ChevronDown, ExternalLink, Download, FileText } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 import HeroSection from "@/components/hero-section";
 import TestimonialsSection from "@/components/testimonials-section";
 import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
+import PdfFlipBook from "@/components/pdf-flipbook";
 
 import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
 import conversationalAI2 from "@assets/IMG_5609_1752508830002.png";
@@ -163,77 +164,6 @@ const projects: Project[] = [
   },
 ];
 
-function PdfEmbed({ url, title }: { url: string; title: string }) {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
-
-  return (
-    <div
-      className="rounded-2xl overflow-hidden flex flex-col"
-      style={{ background: "var(--surface)", border: "1px solid var(--line)" }}
-    >
-      <div className="px-4 sm:px-5 py-3 flex items-center justify-between gap-3 border-b border-line">
-        <div className="flex items-center gap-2 min-w-0">
-          <FileText className="w-4 h-4 text-gold flex-shrink-0" />
-          <span className="text-xs sm:text-sm font-medium text-ink truncate">
-            {title}
-          </span>
-        </div>
-        <div className="flex gap-2 flex-shrink-0">
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-all"
-            style={{
-              border: "1px solid var(--line)",
-              color: "var(--text-primary)",
-              background: "var(--surface-raised)",
-            }}
-            aria-label="Open PDF"
-          >
-            <ExternalLink className="w-3 h-3" /> Open
-          </a>
-          <a
-            href={url}
-            download
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium"
-            style={{ background: "var(--gold)", color: "var(--cream-soft)" }}
-            aria-label="Download PDF"
-          >
-            <Download className="w-3 h-3" /> Download
-          </a>
-        </div>
-      </div>
-
-      {isMobile ? (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block p-10 text-center hover:bg-cream-deep transition-colors"
-        >
-          <FileText className="w-9 h-9 text-gold mx-auto mb-3" />
-          <p className="font-display text-lg text-ink mb-1">View the full deck</p>
-          <p className="text-xs text-ink-muted">Tap to open the PDF in a new tab</p>
-        </a>
-      ) : (
-        <iframe
-          src={`${url}#view=FitH`}
-          title={title}
-          className="w-full"
-          style={{ border: 0, height: "min(70vh, 720px)", background: "var(--cream-deep)" }}
-        />
-      )}
-    </div>
-  );
-}
-
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -259,13 +189,32 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     !!project.loomEmbedUrl ||
     !!project.videoEmbedUrl;
 
+  const surfaceClass = index % 2 === 0 ? "case-surface-a" : "case-surface-b";
+
   return (
     <article
       ref={ref}
       id={project.id}
-      className="relative py-20 sm:py-28 lg:py-36 px-6 sm:px-10 lg:px-16 scroll-mt-20"
+      className="relative px-4 sm:px-6 lg:px-10 py-10 sm:py-14 scroll-mt-20"
     >
-      <div className="max-w-7xl mx-auto">
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.7 }}
+        className={`relative max-w-7xl mx-auto rounded-3xl overflow-hidden ${surfaceClass} px-6 sm:px-10 lg:px-16 py-16 sm:py-20 lg:py-24`}
+        style={{ border: "1px solid var(--line-soft)" }}
+      >
+        {/* Top accent line */}
+        <div
+          className="absolute top-0 left-10 right-10 h-px"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent, var(--gold), transparent)",
+            opacity: 0.5,
+          }}
+        />
+
         {/* Big project number */}
         <motion.div
           className="mb-10 lg:mb-14 flex items-baseline gap-6"
@@ -310,28 +259,32 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               {project.title}
             </h3>
 
-            <div className="mb-8">
+            <div className="mb-6">
               <span
                 className="text-[10px] tracking-[0.3em] uppercase block mb-3"
                 style={{ color: "var(--gold)" }}
               >
                 The challenge
               </span>
-              <p className="text-base leading-relaxed text-ink-soft">
-                {project.challenge}
-              </p>
+              <div className="prose-card">
+                <p className="relative text-base leading-relaxed text-ink-soft">
+                  {project.challenge}
+                </p>
+              </div>
             </div>
 
-            <div className="mb-8">
+            <div className="mb-6">
               <span
                 className="text-[10px] tracking-[0.3em] uppercase block mb-3"
                 style={{ color: "var(--gold)" }}
               >
                 The solution
               </span>
-              <p className="text-base leading-relaxed text-ink-soft">
-                {project.solution}
-              </p>
+              <div className="prose-card">
+                <p className="relative text-base leading-relaxed text-ink-soft">
+                  {project.solution}
+                </p>
+              </div>
             </div>
 
             {project.improvements && (
@@ -342,14 +295,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 >
                   What we shipped
                 </span>
-                <ul className="space-y-2">
+                <ul
+                  className="rounded-xl p-5 space-y-2.5"
+                  style={{
+                    background: "var(--surface-raised)",
+                    border: "1px solid var(--line-soft)",
+                  }}
+                >
                   {project.improvements.map((imp) => (
                     <li
                       key={imp}
                       className="text-sm text-ink-soft flex items-start gap-3"
                     >
                       <span
-                        className="w-1 h-1 rounded-full mt-2 flex-shrink-0"
+                        className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
                         style={{ background: "var(--gold)" }}
                       />
                       <span>{imp}</span>
@@ -393,7 +352,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               style={{ y: mediaY, scale: mediaScale }}
             >
               {project.pdfEmbedUrl ? (
-                <PdfEmbed
+                <PdfFlipBook
                   url={project.pdfEmbedUrl}
                   title={project.pdfTitle ?? project.title}
                 />
@@ -471,7 +430,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             )}
           </div>
         </motion.div>
-      </div>
+      </motion.div>
     </article>
   );
 }
