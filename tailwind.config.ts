@@ -17,6 +17,8 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        gold: "var(--gold)",
+        cream: "var(--cream)",
         card: {
           DEFAULT: "var(--card)",
           foreground: "var(--card-foreground)",
