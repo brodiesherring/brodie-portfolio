@@ -18,6 +18,7 @@ import conversationalAI3 from "@assets/IMG_5610_1752512626998.png";
 import costBreakdown from "@assets/cost_breakdown_1752510231109.png";
 import callLogDetails from "@assets/call_log_details_1752510231109.png";
 import weavyImage from "@assets/weavy-Magnific_Upscale-2025-10-24_at_13.39.28_1777735935590.png";
+import targetedElement from "@assets/targeted_element_1752501500846.png";
 
 interface Project {
   id: string;
@@ -77,90 +78,90 @@ const projects: Project[] = [
     solution:
       "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
     metrics: [
-      { value: "80%", label: "Reduction in report time" },
-      { value: "150%", label: "More data-driven decisions" },
-      { value: "24/7", label: "Booking availability" },
+      { value: "80%", label: "Reduction in report creation time" },
+      { value: "150%", label: "Increase in data-driven decisions" },
+      { value: "92%", label: "User adoption rate" },
     ],
-    imageUrl: conversationalAI1,
-    imageAlt: "AI Voice Agent — conversation interface",
+    imageUrl: callLogDetails,
+    imageAlt: "Call log details — voice waveform and booking analysis",
+    videoEmbedUrl:
+      "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn",
     additionalImages: [
-      { url: conversationalAI2, alt: "AI Voice Agent — call flow" },
-      { url: conversationalAI3, alt: "AI Voice Agent — dashboard" },
-      { url: costBreakdown, alt: "Cost breakdown analysis" },
-      { url: callLogDetails, alt: "Call log details" },
+      { url: costBreakdown, alt: "Cost breakdown — call cost distribution" },
     ],
   },
   {
-    id: "buyers-agency-automation",
+    id: "conversational-ai",
     number: "03",
-    year: "2024",
-    title: "Buyer's Agency Automation",
-    subtitle: "End-to-end lead workflow",
+    year: "2025",
+    title: "Conversational AI",
+    subtitle: "Conversational AI Lead Qualification",
     challenge:
-      "A buyer's agency was juggling spreadsheets, email threads and ad hoc messages. Leads were slipping through the cracks and there was no clear view of what stage each client was in.",
+      "This buyers agent client was relying on offshore VA's to follow up with new leads manually and qualify them for a call with a sales rep. This often took days to complete and leads would often forget they had even reached out resulting in a low booking conversion rate.",
     solution:
-      "Designed and built an end-to-end automation across CRM, email, and SMS — from initial enquiry through qualification, appointment booking, and contract signing — with a single dashboard giving the team a live view of every deal.",
+      "I built an AI conversation agent directly in their CRM to instantly reach out to leads after they submitted a form. This ran through a structured qualification call script, handled questions, and locked in bookings, completely autonomously.",
+    metrics: [
+      { value: "75%", label: "Faster lead qualification" },
+      { value: "3×", label: "Increase in booking rate" },
+      { value: "24/7", label: "Instant response time" },
+    ],
+    imageUrl: conversationalAI1,
+    imageAlt: "Conversational AI chat interface — lead qualification",
+    additionalImages: [
+      {
+        url: conversationalAI2,
+        alt: "SMS conversation — AI qualifying property investment leads",
+      },
+      {
+        url: conversationalAI3,
+        alt: "SMS conversation — booking confirmation and appointment details",
+      },
+    ],
+  },
+  {
+    id: "ai-b2b-outreach",
+    number: "04",
+    year: "2023",
+    title: "AI Personalisation in B2B Outreach",
+    subtitle: "Agency Lead Generation",
+    challenge:
+      "For my own agency, Hybrid Revenues, manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of prospects.",
+    solution:
+      "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
     improvements: [
-      "Centralised CRM with automatic lead scoring",
-      "Two-way SMS and email sequences for nurture",
-      "Calendar booking with auto-reminders",
-      "Live pipeline dashboard for the team",
+      "Instantly pinpoints each brand's exact niche and top competitors to make emails feel one-to-one",
+      "Generates personalised PS lines that name-drop real competitors, boosting relevance and reply rates",
+      "Cuts hours of manual research down to seconds by running everything through a smart AI + Google Sheets setup",
     ],
     metrics: [
-      { value: "3×", label: "Booking rate increase" },
-      { value: "12h", label: "Saved per week" },
-      { value: "100%", label: "Lead visibility" },
+      { value: "45%", label: "Reduction in research time" },
+      { value: "60%", label: "Increase in reply rate" },
+      { value: "35%", label: "Growth in booked meetings" },
     ],
-    imageUrl: costBreakdown,
-    imageAlt: "Buyer's agency automation dashboard",
+    imageUrl: targetedElement,
+    imageAlt: "AI B2B outreach system in Google Sheets",
+    loomEmbedUrl:
+      "https://www.loom.com/embed/24ef3fb1986143819099106fc28884f6?sid=1e2b7a89-2ead-426f-a394-5550d124fe75",
   },
   {
     id: "pharmacy-customer-journey",
-    number: "04",
-    year: "2023",
-    title: "Pharmacy Customer Journey",
-    subtitle: "Persona-driven workflow design",
-    challenge:
-      "A national pharmacy chain wanted to automate parts of the customer journey, but the team didn't have a shared, end-to-end view of how customers actually moved through it. Different teams owned different stages.",
-    solution:
-      "Sat with marketing, retail, and pharmacist teams to map the full customer journey across personas — then turned that map into a phased automation roadmap, identifying where AI and CRM workflows would deliver the highest impact.",
-    improvements: [
-      "Personas mapped across acquisition, conversion, retention",
-      "Touchpoint inventory across SMS, email, app, in-store",
-      "Prioritised automation roadmap by ROI",
-      "Shared single source of truth for all teams",
-    ],
-    metrics: [
-      { value: "5", label: "Personas mapped" },
-      { value: "40+", label: "Touchpoints" },
-      { value: "1", label: "Source of truth" },
-    ],
-    imageUrl: callLogDetails,
-    imageAlt: "Customer journey workflow",
-  },
-  {
-    id: "marketing-automation-suite",
     number: "05",
-    year: "2023",
-    title: "Marketing Automation Suite",
-    subtitle: "CRM, lifecycle, and reporting",
+    year: "2024",
+    title: "Customer Journey & Automation Map",
+    subtitle: "Marketing Automation",
     challenge:
-      "An e-commerce client was running disconnected campaigns across email, SMS and ads with no view of true lifetime value and no automated retention flows.",
+      "At Wizard Pharmacy there was no clear lifecycle map, causing uncertainty and missed marketing opportunities across our 7 key customer personas.",
     solution:
-      "Implemented a full marketing automation stack — CRM consolidation, lifecycle email and SMS journeys, and a reporting layer that tied campaign spend to revenue per customer cohort.",
-    improvements: [
-      "Unified CRM across channels",
-      "Automated lifecycle journeys (welcome, win-back, VIP)",
-      "Cohort-based revenue reporting",
-      "Reduced manual campaign setup by 70%",
-    ],
+      "I created detailed persona journey maps for each of our 7 personas, bringing in insights from various departments. This enabled us to scale our marketing efforts with a clear roadmap at every stage of the journey.",
     metrics: [
-      { value: "70%", label: "Less manual work" },
-      { value: "2.4×", label: "Repeat purchase lift" },
-      { value: "1", label: "Source of truth" },
+      { value: "40%", label: "Increase in user engagement" },
+      { value: "85%", label: "User satisfaction score" },
+      { value: "25%", label: "Marketing efficiency gain" },
     ],
-    imageUrl: conversationalAI3,
-    imageAlt: "Marketing automation dashboard",
+    imageUrl: weavyImage,
+    imageAlt: "Customer journey and automation map (Miro board)",
+    miroEmbedUrl:
+      "https://miro.com/app/live-embed/uXjVJex_-_Y=/?embedMode=view_only_without_ui&moveToViewport=-27119,-17939,70707,36511&embedId=417087345679",
   },
 ];
 
@@ -185,7 +186,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const isReversed = index % 2 === 1;
   const hasExtras =
     !!project.additionalImages?.length ||
-    !!project.miroEmbedUrl ||
     !!project.loomEmbedUrl ||
     !!project.videoEmbedUrl;
 
@@ -356,6 +356,25 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   url={project.pdfEmbedUrl}
                   title={project.pdfTitle ?? project.title}
                 />
+              ) : project.miroEmbedUrl ? (
+                <>
+                  <div
+                    className="overflow-hidden rounded-2xl aspect-[16/10]"
+                    style={{ border: "1px solid var(--line)" }}
+                  >
+                    <iframe
+                      src={project.miroEmbedUrl}
+                      className="w-full h-full"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      title={`${project.title} — Miro board`}
+                    />
+                  </div>
+                  <div
+                    className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"
+                    style={{ border: "1px solid var(--gold)" }}
+                  />
+                </>
               ) : (
                 <>
                   <div
@@ -399,21 +418,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 <img src={img.url} alt={img.alt} className="w-full h-auto" loading="lazy" />
               </div>
             ))}
-            {project.miroEmbedUrl && (
-              <div
-                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
-                style={{ border: "1px solid var(--line)" }}
-              >
-                <iframe
-                  src={project.miroEmbedUrl}
-                  className="w-full h-full"
-                  style={{ border: 0 }}
-                  allow="fullscreen; clipboard-read; clipboard-write"
-                  allowFullScreen
-                  title={`${project.title} — Miro board`}
-                />
-              </div>
-            )}
             {project.loomEmbedUrl && (
               <div
                 className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
@@ -425,6 +429,21 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                   style={{ border: 0 }}
                   allowFullScreen
                   title={`${project.title} — Loom`}
+                />
+              </div>
+            )}
+            {project.videoEmbedUrl && (
+              <div
+                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
+                style={{ border: "1px solid var(--line)" }}
+              >
+                <iframe
+                  src={project.videoEmbedUrl}
+                  className="w-full h-full"
+                  style={{ border: 0 }}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  title={`${project.title} — Video`}
                 />
               </div>
             )}
