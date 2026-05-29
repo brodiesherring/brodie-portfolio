@@ -171,45 +171,6 @@ export default function HeroSection() {
             ))}
           </motion.div>
 
-          <motion.div
-            className="flex flex-col sm:flex-row gap-3 sm:gap-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.95 }}
-          >
-            <a
-              href="#work"
-              onClick={(e) => {
-                e.preventDefault();
-                document.querySelector("#work")?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium transition-all duration-200"
-              style={{
-                background: "var(--gold)",
-                color: "var(--cream-soft)",
-                boxShadow: "0 0 30px rgba(201,169,110,0.22)",
-              }}
-            >
-              See my work
-              <span aria-hidden>↓</span>
-            </a>
-            <a
-              href="mailto:brodiesherring@gmail.com"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium text-ink transition-all duration-200"
-              style={{
-                background: "var(--surface)",
-                border: "1px solid var(--line)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = "var(--gold)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = "var(--line)";
-              }}
-            >
-              Book an intro call
-            </a>
-          </motion.div>
         </motion.div>
 
         {/* Right: Portrait */}
