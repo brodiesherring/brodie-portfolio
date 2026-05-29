@@ -98,7 +98,7 @@ export default function HeroSection() {
               className="w-8 h-px"
               style={{ background: "var(--gold)" }}
             />
-            AI &amp; Automation Specialist
+            AI &amp; Automation
           </motion.span>
 
           <motion.h1
@@ -140,14 +140,6 @@ export default function HeroSection() {
             solving high-stakes problems.
           </motion.p>
 
-          <motion.p
-            className="text-xs sm:text-sm leading-relaxed max-w-md mb-10 text-ink-muted tracking-wide"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.75 }}
-          >
-            CRM Systems · Conversational AI · Marketing Automation
-          </motion.p>
 
 
         </motion.div>
