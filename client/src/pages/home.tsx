@@ -620,7 +620,7 @@ export default function Home() {
           className="px-6 sm:px-10 lg:px-16 pt-16 pb-10 border-t"
           style={{ borderColor: "var(--line-soft)" }}
         >
-          <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start justify-between gap-10 mb-12">
             <div>
               <div className="flex items-baseline gap-2 mb-3">
                 <span className="font-display text-lg text-ink font-semibold">
@@ -634,44 +634,6 @@ export default function Home() {
                 AI &amp; automation specialist. Building systems that make small
                 teams move like big ones.
               </p>
-            </div>
-
-            <div>
-              <div
-                className="text-[10px] tracking-[0.28em] uppercase mb-3"
-                style={{ color: "var(--gold)" }}
-              >
-                Explore
-              </div>
-              <ul className="space-y-2 text-sm text-ink-muted">
-                <li><a href="#about-story" className="hover:text-gold transition-colors">About</a></li>
-                <li><a href="#services" className="hover:text-gold transition-colors">Services</a></li>
-                <li><a href="#work" className="hover:text-gold transition-colors">Work</a></li>
-                <li><a href="#testimonials" className="hover:text-gold transition-colors">Testimonials</a></li>
-                <li><a href="#faq" className="hover:text-gold transition-colors">FAQ</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <div
-                className="text-[10px] tracking-[0.28em] uppercase mb-3"
-                style={{ color: "var(--gold)" }}
-              >
-                Contact
-              </div>
-              <ul className="space-y-2 text-sm text-ink-muted">
-                <li>
-                  <a href="mailto:brodiesherring@gmail.com" className="hover:text-gold transition-colors">
-                    brodiesherring@gmail.com
-                  </a>
-                </li>
-                <li>
-                  <a href="tel:+61400152193" className="hover:text-gold transition-colors">
-                    +61 400 152 193
-                  </a>
-                </li>
-                <li className="text-ink-muted/80">Perth, Australia · GMT+8</li>
-              </ul>
             </div>
 
             <div>

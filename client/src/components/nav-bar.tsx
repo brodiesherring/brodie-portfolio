@@ -3,14 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import { useTheme } from "@/hooks/use-theme";
 
-const navLinks = [
-  { label: "About", href: "#about-story" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
-];
+const navLinks: { label: string; href: string }[] = [];
 
 export default function NavBar() {
   const [scrolled, setScrolled] = useState(false);
