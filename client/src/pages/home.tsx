@@ -505,10 +505,6 @@ export default function Home() {
       <main>
         <HeroSection />
 
-        <AboutSection />
-
-        <div className="section-divider max-w-3xl mx-auto" />
-
         <ServicesSection />
 
         <StackStrip />
