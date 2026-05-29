@@ -7,7 +7,6 @@ import {
 } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import HeroSection from "@/components/hero-section";
-import TestimonialsSection from "@/components/testimonials-section";
 import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
 import PdfFlipBook from "@/components/pdf-flipbook";
@@ -523,10 +522,6 @@ export default function Home() {
             />
           ))}
         </section>
-
-        <div className="section-divider max-w-3xl mx-auto" />
-
-        <TestimonialsSection />
 
         <div className="section-divider max-w-3xl mx-auto" />
 
