@@ -12,7 +12,6 @@ import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
 import PdfFlipBook from "@/components/pdf-flipbook";
 import PhoneThread from "@/components/phone-thread";
-import LogoMarquee from "@/components/logo-marquee";
 import AboutSection from "@/components/about-section";
 import ServicesSection from "@/components/services-section";
 import StackStrip from "@/components/stack-strip";
@@ -506,8 +505,6 @@ export default function Home() {
 
       <main>
         <HeroSection />
-
-        <LogoMarquee />
 
         <AboutSection />
 
