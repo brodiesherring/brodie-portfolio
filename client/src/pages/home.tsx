@@ -206,14 +206,14 @@ function ProjectCard({
     <article
       ref={ref}
       id={project.id}
-      className="relative px-4 sm:px-6 lg:px-10 py-10 sm:py-14 scroll-mt-20"
+      className="relative px-4 sm:px-6 lg:px-10 py-4 sm:py-6 scroll-mt-20"
     >
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.7 }}
-        className={`relative max-w-7xl mx-auto rounded-3xl overflow-hidden ${surfaceClass} px-6 sm:px-10 lg:px-16 py-16 sm:py-20 lg:py-24`}
+        className={`relative max-w-7xl mx-auto rounded-3xl overflow-hidden ${surfaceClass} px-6 sm:px-10 lg:px-16 py-10 sm:py-12 lg:py-14`}
         style={{ border: "1px solid var(--line-soft)" }}
       >
         {/* Top accent line */}
@@ -228,7 +228,7 @@ function ProjectCard({
 
         {/* Big project number */}
         <motion.div
-          className="mb-10 lg:mb-14 flex items-baseline gap-6"
+          className="mb-6 lg:mb-8 flex items-baseline gap-6"
           style={{ opacity: numberOpacity }}
         >
           <span
@@ -390,7 +390,7 @@ function ProjectCard({
         </div>
 
         {hasExtras && (
-          <div className="pt-10 mt-10 sm:pt-12 sm:mt-12 border-t border-line-soft grid sm:grid-cols-2 gap-5 sm:gap-6">
+          <div className="pt-6 mt-6 sm:pt-8 sm:mt-8 border-t border-line-soft grid sm:grid-cols-2 gap-5 sm:gap-6">
             {!project.phoneThread?.length &&
               project.additionalImages?.map((img) => (
               <div
@@ -448,7 +448,7 @@ function ProjectCard({
                 .querySelector(`#${nextProject.id}`)
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="mt-12 sm:mt-16 group flex items-center justify-between gap-4 pt-6 border-t border-line-soft hover:border-gold transition-colors"
+            className="mt-8 sm:mt-10 group flex items-center justify-between gap-4 pt-5 border-t border-line-soft hover:border-gold transition-colors"
           >
             <div className="flex flex-col">
               <span
@@ -486,7 +486,7 @@ export default function Home() {
 
         {/* Work / Projects */}
         <section id="work" className="relative">
-          <div className="px-6 sm:px-10 lg:px-16 pt-24 sm:pt-32 max-w-7xl mx-auto">
+          <div className="px-6 sm:px-10 lg:px-16 pt-12 sm:pt-16 max-w-7xl mx-auto">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
