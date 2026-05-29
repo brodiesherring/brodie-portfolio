@@ -102,16 +102,19 @@ export default function HeroSection() {
           </motion.span>
 
           <motion.h1
-            className="font-display leading-[0.88] tracking-tight mb-8 text-ink"
+            className="font-display leading-[1.05] tracking-tight mb-8 text-ink"
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.35 }}
           >
-            <span className="block text-[clamp(3.5rem,8vw,6.5rem)] font-medium">
-              Building things
+            <span className="block text-[clamp(2.6rem,5.5vw,4.8rem)] font-medium">
+              Building the things
             </span>
-            <span className="block text-[clamp(3.5rem,8vw,6.5rem)] font-light italic text-gradient-gold mt-1">
-              that feel like magic.
+            <span className="block text-[clamp(2.6rem,5.5vw,4.8rem)] font-light italic text-gradient-gold">
+              you've been meaning
+            </span>
+            <span className="block text-[clamp(2.6rem,5.5vw,4.8rem)] font-medium">
+              to build.
             </span>
           </motion.h1>
 
