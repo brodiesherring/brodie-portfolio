@@ -119,28 +119,30 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.p
-            className="text-base sm:text-lg leading-relaxed max-w-xl mb-6 text-ink-soft"
+            className="text-sm sm:text-base leading-relaxed max-w-xl mb-5 text-gold font-medium"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
           >
-            Hi, I'm <span className="text-ink font-medium">Brodie Sherring</span>. I love
-            building business systems and in recent years, using AI to deliver experiences
-            and outcomes that feel like <em className="not-italic text-gold">magic</em>!
-            I've led CRM rollouts, built conversational agents, and redesigned marketing
-            processes — not just for my own business, but for dozens of clients across
-            e-commerce, B2B, B2C, and retail.
+            Email platform rollouts, conversational agents, marketing systems rebuilt from scratch. For my business and dozens of others.
+          </motion.p>
+
+          <motion.p
+            className="text-base sm:text-lg leading-relaxed max-w-xl mb-5 text-ink-soft"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.65 }}
+          >
+            Hi, I'm <span className="text-ink font-medium">Brodie Sherring</span>. I design and build business systems, and these last few years I've been using AI to make them do things that have typically required full teams and expensive setups, and have delivered outputs that feel a bit like magic. I've done it across e-commerce, B2B, B2C and retail.
           </motion.p>
 
           <motion.p
             className="text-sm sm:text-base leading-relaxed max-w-xl mb-8 text-ink-muted"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.65 }}
+            transition={{ duration: 0.8, delay: 0.75 }}
           >
-            I'm not your standard operator. I've got a unique mix of strategic thinking
-            and technical ability that helps me cut through the noise and focus on
-            solving high-stakes problems.
+            Most operators either think about strategy or build the systems. I do both. So when there's a hard, high-stakes problem, I can work out what needs to happen and then build the fix myself.
           </motion.p>
 
 
