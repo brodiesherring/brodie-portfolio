@@ -91,6 +91,7 @@ const projects: Project[] = [
     videoEmbedUrl:
       "https://www.youtube.com/embed/OUHiLn71wHA?si=W6WBWXs6EHzHzfzn",
     additionalImages: [
+      { url: callLogDetails, alt: "Call log details — voice waveform and booking analysis" },
       { url: costBreakdown, alt: "Cost breakdown — call cost distribution" },
     ],
   },
