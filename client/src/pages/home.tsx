@@ -336,19 +336,6 @@ function ProjectCard({
               </div>
             )}
 
-            {/* Metrics */}
-            <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-8 border-t border-line-soft">
-              {project.metrics.map((m) => (
-                <div key={m.label}>
-                  <div className="font-display text-2xl sm:text-4xl font-semibold text-gold leading-none mb-2">
-                    {m.value}
-                  </div>
-                  <div className="text-[11px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] uppercase text-ink-muted leading-snug">
-                    {m.label}
-                  </div>
-                </div>
-              ))}
-            </div>
 
           </motion.div>
 
