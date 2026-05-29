@@ -12,7 +12,6 @@ import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
 import PdfFlipBook from "@/components/pdf-flipbook";
 import PhoneThread from "@/components/phone-thread";
-import ServicesSection from "@/components/services-section";
 import FaqSection from "@/components/faq-section";
 
 import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
@@ -490,8 +489,6 @@ export default function Home() {
 
       <main>
         <HeroSection />
-
-        <ServicesSection />
 
         <div className="section-divider max-w-3xl mx-auto" />
 
