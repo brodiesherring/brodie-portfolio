@@ -222,9 +222,6 @@ export default function HeroSection() {
             <span className="text-[10px] tracking-[0.3em] uppercase text-ink-muted block">
               Brodie Sherring
             </span>
-            <span className="font-display italic text-base text-gold">
-              — est. 2014
-            </span>
           </motion.div>
         </motion.div>
       </div>
