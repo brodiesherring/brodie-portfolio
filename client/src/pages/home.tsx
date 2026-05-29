@@ -12,7 +12,6 @@ import ContactSection from "@/components/contact-section";
 import NavBar from "@/components/nav-bar";
 import PdfFlipBook from "@/components/pdf-flipbook";
 import PhoneThread from "@/components/phone-thread";
-import AboutSection from "@/components/about-section";
 import ServicesSection from "@/components/services-section";
 import StackStrip from "@/components/stack-strip";
 import FaqSection from "@/components/faq-section";
