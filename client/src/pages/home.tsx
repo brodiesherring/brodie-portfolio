@@ -196,9 +196,7 @@ function ProjectCard({
 
   const isReversed = index % 2 === 1;
   const hasExtras =
-    (!project.phoneThread?.length && !!project.additionalImages?.length) ||
-    !!project.loomEmbedUrl ||
-    !!project.videoEmbedUrl;
+    !project.phoneThread?.length && !!project.additionalImages?.length;
 
   const surfaceClass = index % 2 === 0 ? "case-surface-a" : "case-surface-b";
 
@@ -256,8 +254,8 @@ function ProjectCard({
           </div>
         </motion.div>
 
-        {project.pdfEmbedUrl ? (
-          /* PDF projects: stacked full-width layout */
+        {(project.pdfEmbedUrl || project.videoEmbedUrl || project.loomEmbedUrl || project.miroEmbedUrl) ? (
+          /* Stacked full-width layout for PDF / video / Loom / Miro projects */
           <>
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -270,15 +268,58 @@ function ProjectCard({
               </h3>
             </motion.div>
 
-            {/* Full-width PDF */}
+            {/* Full-width primary media */}
             <motion.div
               className="mb-10"
               style={{ y: mediaY, scale: mediaScale }}
             >
-              <PdfFlipBook
-                url={project.pdfEmbedUrl}
-                title={project.pdfTitle ?? project.title}
-              />
+              {project.pdfEmbedUrl ? (
+                <PdfFlipBook
+                  url={project.pdfEmbedUrl}
+                  title={project.pdfTitle ?? project.title}
+                />
+              ) : project.videoEmbedUrl ? (
+                <div
+                  className="rounded-2xl overflow-hidden aspect-video"
+                  style={{ border: "1px solid var(--line)" }}
+                >
+                  <iframe
+                    src={project.videoEmbedUrl}
+                    className="w-full h-full"
+                    style={{ border: 0 }}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    title={`${project.title} — Video`}
+                  />
+                </div>
+              ) : project.loomEmbedUrl ? (
+                <div
+                  className="rounded-2xl overflow-hidden aspect-video"
+                  style={{ border: "1px solid var(--line)" }}
+                >
+                  <iframe
+                    src={project.loomEmbedUrl}
+                    className="w-full h-full"
+                    style={{ border: 0 }}
+                    allow="fullscreen; autoplay; clipboard-write"
+                    allowFullScreen
+                    title={`${project.title} — Loom walkthrough`}
+                  />
+                </div>
+              ) : project.miroEmbedUrl ? (
+                <div
+                  className="rounded-2xl overflow-hidden aspect-[16/10]"
+                  style={{ border: "1px solid var(--line)" }}
+                >
+                  <iframe
+                    src={project.miroEmbedUrl}
+                    className="w-full h-full"
+                    style={{ border: 0 }}
+                    allowFullScreen
+                    title={`${project.title} — Miro board`}
+                  />
+                </div>
+              ) : null}
             </motion.div>
 
             {/* Text content below */}
@@ -468,8 +509,7 @@ function ProjectCard({
 
         {hasExtras && (
           <div className="pt-6 mt-6 sm:pt-8 sm:mt-8 border-t border-line-soft grid sm:grid-cols-2 gap-5 sm:gap-6">
-            {!project.phoneThread?.length &&
-              project.additionalImages?.map((img) => (
+            {project.additionalImages?.map((img) => (
               <div
                 key={img.url}
                 className="overflow-hidden rounded-xl"
@@ -483,36 +523,6 @@ function ProjectCard({
                 />
               </div>
             ))}
-            {project.videoEmbedUrl && (
-              <div
-                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
-                style={{ border: "1px solid var(--line)" }}
-              >
-                <iframe
-                  src={project.videoEmbedUrl}
-                  className="w-full h-full"
-                  style={{ border: 0 }}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  title={`${project.title} — Video`}
-                />
-              </div>
-            )}
-            {project.loomEmbedUrl && (
-              <div
-                className="sm:col-span-2 rounded-xl overflow-hidden aspect-video"
-                style={{ border: "1px solid var(--line)" }}
-              >
-                <iframe
-                  src={project.loomEmbedUrl}
-                  className="w-full h-full"
-                  style={{ border: 0 }}
-                  allow="fullscreen; autoplay; clipboard-write"
-                  allowFullScreen
-                  title={`${project.title} — Loom walkthrough`}
-                />
-              </div>
-            )}
           </div>
         )}
 
