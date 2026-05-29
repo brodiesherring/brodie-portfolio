@@ -256,138 +256,215 @@ function ProjectCard({
           </div>
         </motion.div>
 
-        <div
-          className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-start ${
-            isReversed ? "lg:[direction:rtl]" : ""
-          }`}
-        >
-          {/* Text column */}
-          <motion.div
-            className={`flex flex-col ${isReversed ? "lg:[direction:ltr]" : ""}`}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.7 }}
-          >
-            <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1] sm:leading-[0.95] tracking-tight text-ink mb-6 sm:mb-8">
-              {project.title}
-            </h3>
+        {project.pdfEmbedUrl ? (
+          /* PDF projects: stacked full-width layout */
+          <>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7 }}
+            >
+              <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1] sm:leading-[0.95] tracking-tight text-ink mb-8">
+                {project.title}
+              </h3>
+            </motion.div>
 
-            <div className="mb-6">
-              <span
-                className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
-                style={{ color: "var(--gold)" }}
-              >
-                The challenge
-              </span>
-              <div className="prose-card">
-                <p className="relative text-[15px] sm:text-base leading-relaxed text-ink-soft">
+            {/* Full-width PDF */}
+            <motion.div
+              className="mb-10"
+              style={{ y: mediaY, scale: mediaScale }}
+            >
+              <PdfFlipBook
+                url={project.pdfEmbedUrl}
+                title={project.pdfTitle ?? project.title}
+              />
+            </motion.div>
+
+            {/* Text content below */}
+            <motion.div
+              className="grid sm:grid-cols-3 gap-6 sm:gap-8"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7 }}
+            >
+              <div>
+                <span
+                  className="text-[11px] tracking-[0.3em] uppercase block mb-3"
+                  style={{ color: "var(--gold)" }}
+                >
+                  The challenge
+                </span>
+                <p className="text-[15px] sm:text-sm leading-relaxed text-ink-soft">
                   {project.challenge}
                 </p>
               </div>
-            </div>
-
-            <div className="mb-6">
-              <span
-                className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
-                style={{ color: "var(--gold)" }}
-              >
-                The solution
-              </span>
-              <div className="prose-card">
-                <p className="relative text-[15px] sm:text-base leading-relaxed text-ink-soft">
+              <div>
+                <span
+                  className="text-[11px] tracking-[0.3em] uppercase block mb-3"
+                  style={{ color: "var(--gold)" }}
+                >
+                  The solution
+                </span>
+                <p className="text-[15px] sm:text-sm leading-relaxed text-ink-soft">
                   {project.solution}
                 </p>
               </div>
-            </div>
+              {project.improvements && (
+                <div>
+                  <span
+                    className="text-[11px] tracking-[0.3em] uppercase block mb-3"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    What we shipped
+                  </span>
+                  <ul className="space-y-2">
+                    {project.improvements.map((imp) => (
+                      <li
+                        key={imp}
+                        className="text-[15px] sm:text-sm leading-relaxed text-ink-soft flex items-start gap-2"
+                      >
+                        <span
+                          className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
+                          style={{ background: "var(--gold)" }}
+                        />
+                        <span>{imp}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </motion.div>
+          </>
+        ) : (
+          /* All other projects: two-column grid */
+          <div
+            className={`grid lg:grid-cols-2 gap-10 lg:gap-16 items-start ${
+              isReversed ? "lg:[direction:rtl]" : ""
+            }`}
+          >
+            {/* Text column */}
+            <motion.div
+              className={`flex flex-col ${isReversed ? "lg:[direction:ltr]" : ""}`}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-100px" }}
+              transition={{ duration: 0.7 }}
+            >
+              <h3 className="font-display text-3xl sm:text-5xl lg:text-6xl leading-[1] sm:leading-[0.95] tracking-tight text-ink mb-6 sm:mb-8">
+                {project.title}
+              </h3>
 
-            {project.improvements && (
-              <div className="mb-8">
+              <div className="mb-6">
                 <span
                   className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
                   style={{ color: "var(--gold)" }}
                 >
-                  What we shipped
+                  The challenge
                 </span>
-                <ul
-                  className="rounded-xl p-5 space-y-3"
-                  style={{
-                    background: "var(--surface-raised)",
-                    border: "1px solid var(--line-soft)",
-                  }}
-                >
-                  {project.improvements.map((imp) => (
-                    <li
-                      key={imp}
-                      className="text-[15px] sm:text-sm leading-relaxed text-ink-soft flex items-start gap-3"
-                    >
-                      <span
-                        className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
-                        style={{ background: "var(--gold)" }}
-                      />
-                      <span>{imp}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-
-          </motion.div>
-
-          {/* Media column with sticky parallax */}
-          <div className={isReversed ? "lg:[direction:ltr]" : ""}>
-            <motion.div
-              className="relative"
-              style={{ y: mediaY, scale: mediaScale }}
-            >
-              {project.pdfEmbedUrl ? (
-                <PdfFlipBook
-                  url={project.pdfEmbedUrl}
-                  title={project.pdfTitle ?? project.title}
-                />
-              ) : project.phoneThread?.length ? (
-                <div className="py-4 sm:py-6">
-                  <PhoneThread
-                    images={project.phoneThread}
-                    caption={project.phoneCaption}
-                  />
+                <div className="prose-card">
+                  <p className="relative text-[15px] sm:text-base leading-relaxed text-ink-soft">
+                    {project.challenge}
+                  </p>
                 </div>
-              ) : project.miroEmbedUrl ? (
-                <>
-                  <div
-                    className="overflow-hidden rounded-2xl aspect-[16/10]"
-                    style={{ border: "1px solid var(--line)" }}
-                  >
-                    <iframe
-                      src={project.miroEmbedUrl}
-                      className="w-full h-full"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      title={`${project.title} — Miro board`}
-                    />
-                  </div>
-                  <div
-                    className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"
-                    style={{ border: "1px solid var(--gold)" }}
-                  />
-                </>
-              ) : (
-                <div
-                  className="overflow-hidden rounded-2xl"
-                  style={{ border: "1px solid var(--line)" }}
+              </div>
+
+              <div className="mb-6">
+                <span
+                  className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
+                  style={{ color: "var(--gold)" }}
                 >
-                  <img
-                    src={project.imageUrl}
-                    alt={project.imageAlt}
-                    className="w-full h-auto"
-                    loading="lazy"
-                  />
+                  The solution
+                </span>
+                <div className="prose-card">
+                  <p className="relative text-[15px] sm:text-base leading-relaxed text-ink-soft">
+                    {project.solution}
+                  </p>
+                </div>
+              </div>
+
+              {project.improvements && (
+                <div className="mb-8">
+                  <span
+                    className="text-[11px] sm:text-[10px] tracking-[0.3em] uppercase block mb-3"
+                    style={{ color: "var(--gold)" }}
+                  >
+                    What we shipped
+                  </span>
+                  <ul
+                    className="rounded-xl p-5 space-y-3"
+                    style={{
+                      background: "var(--surface-raised)",
+                      border: "1px solid var(--line-soft)",
+                    }}
+                  >
+                    {project.improvements.map((imp) => (
+                      <li
+                        key={imp}
+                        className="text-[15px] sm:text-sm leading-relaxed text-ink-soft flex items-start gap-3"
+                      >
+                        <span
+                          className="w-1.5 h-1.5 rounded-full mt-2 flex-shrink-0"
+                          style={{ background: "var(--gold)" }}
+                        />
+                        <span>{imp}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               )}
             </motion.div>
+
+            {/* Media column */}
+            <div className={isReversed ? "lg:[direction:ltr]" : ""}>
+              <motion.div
+                className="relative"
+                style={{ y: mediaY, scale: mediaScale }}
+              >
+                {project.phoneThread?.length ? (
+                  <div className="py-4 sm:py-6">
+                    <PhoneThread
+                      images={project.phoneThread}
+                      caption={project.phoneCaption}
+                    />
+                  </div>
+                ) : project.miroEmbedUrl ? (
+                  <>
+                    <div
+                      className="overflow-hidden rounded-2xl aspect-[16/10]"
+                      style={{ border: "1px solid var(--line)" }}
+                    >
+                      <iframe
+                        src={project.miroEmbedUrl}
+                        className="w-full h-full"
+                        style={{ border: 0 }}
+                        allowFullScreen
+                        title={`${project.title} — Miro board`}
+                      />
+                    </div>
+                    <div
+                      className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"
+                      style={{ border: "1px solid var(--gold)" }}
+                    />
+                  </>
+                ) : (
+                  <div
+                    className="overflow-hidden rounded-2xl"
+                    style={{ border: "1px solid var(--line)" }}
+                  >
+                    <img
+                      src={project.imageUrl}
+                      alt={project.imageAlt}
+                      className="w-full h-auto"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+              </motion.div>
+            </div>
           </div>
-        </div>
+        )}
 
         {hasExtras && (
           <div className="pt-6 mt-6 sm:pt-8 sm:mt-8 border-t border-line-soft grid sm:grid-cols-2 gap-5 sm:gap-6">
