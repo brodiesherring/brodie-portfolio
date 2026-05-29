@@ -373,17 +373,17 @@ function ProjectCard({
                   />
                 </>
               ) : (
-                <>
-                  <div
-                    className="overflow-hidden rounded-2xl"
-                    style={{ border: "1px solid var(--line)" }}
-                  >
-                  </div>
-                  <div
-                    className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"
-                    style={{ border: "1px solid var(--gold)" }}
+                <div
+                  className="overflow-hidden rounded-2xl"
+                  style={{ border: "1px solid var(--line)" }}
+                >
+                  <img
+                    src={project.imageUrl}
+                    alt={project.imageAlt}
+                    className="w-full h-auto"
+                    loading="lazy"
                   />
-                </>
+                </div>
               )}
             </motion.div>
           </div>
