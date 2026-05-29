@@ -149,27 +149,6 @@ export default function HeroSection() {
             CRM Systems · Conversational AI · Marketing Automation
           </motion.p>
 
-          <motion.div
-            className="flex flex-wrap gap-x-10 gap-y-5 mb-10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.85 }}
-          >
-            {[
-              { val: "50+", label: "Clients" },
-              { val: "5+", label: "Years" },
-              { val: "AI-first", label: "Approach" },
-            ].map((s) => (
-              <div key={s.label} className="flex flex-col gap-1">
-                <span className="font-display text-3xl sm:text-4xl font-semibold text-gold">
-                  {s.val}
-                </span>
-                <span className="text-[10px] tracking-[0.25em] uppercase text-ink-muted">
-                  {s.label}
-                </span>
-              </div>
-            ))}
-          </motion.div>
 
         </motion.div>
 
