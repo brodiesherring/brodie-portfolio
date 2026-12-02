@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import ExternalEmbed from "@/components/external-embed";
 import {
   motion,
   useScroll,
@@ -13,7 +14,7 @@ import PdfFlipBook from "@/components/pdf-flipbook";
 import PhoneThread from "@/components/phone-thread";
 
 import conversationalAI1 from "@assets/IMG_5608_1752508830001.png";
-const conversationalAIThread = "/conversational-ai-thread.png";
+const conversationalAIThread = `${import.meta.env.BASE_URL}conversational-ai-thread.png`;
 import costBreakdown from "@assets/cost_breakdown_1752510231109.png";
 import callLogDetails from "@assets/call_log_details_1752510231109.png";
 import weavyImage from "@assets/weavy-Magnific_Upscale-2025-10-24_at_13.39.28_1777735935590.png";
@@ -67,7 +68,7 @@ const projects: Project[] = [
     ],
     imageUrl: weavyImage,
     imageAlt: "AI Workflows for Creatives — sample output",
-    pdfEmbedUrl: "/ai-workflows.pdf",
+    pdfEmbedUrl: `${import.meta.env.BASE_URL}ai-workflows.pdf`,
     pdfTitle: "AI Workflows for Creative Agencies",
   },
   {
@@ -284,41 +285,21 @@ function ProjectCard({
                   className="rounded-2xl overflow-hidden aspect-video"
                   style={{ border: "1px solid var(--line)" }}
                 >
-                  <iframe
-                    src={project.videoEmbedUrl}
-                    className="w-full h-full"
-                    style={{ border: 0 }}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    title={`${project.title} — Video`}
-                  />
+                  <ExternalEmbed src={project.videoEmbedUrl} className="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" title={`${project.title} — Video`} posterUrl={project.imageUrl} />
                 </div>
               ) : project.loomEmbedUrl ? (
                 <div
                   className="rounded-2xl overflow-hidden aspect-video"
                   style={{ border: "1px solid var(--line)" }}
                 >
-                  <iframe
-                    src={project.loomEmbedUrl}
-                    className="w-full h-full"
-                    style={{ border: 0 }}
-                    allow="fullscreen; autoplay; clipboard-write"
-                    allowFullScreen
-                    title={`${project.title} — Loom walkthrough`}
-                  />
+                  <ExternalEmbed src={project.loomEmbedUrl} className="w-full h-full" allow="fullscreen; autoplay; clipboard-write" title={`${project.title} — Loom walkthrough`} posterUrl={project.imageUrl} />
                 </div>
               ) : project.miroEmbedUrl ? (
                 <div
                   className="rounded-2xl overflow-hidden aspect-[16/10]"
                   style={{ border: "1px solid var(--line)" }}
                 >
-                  <iframe
-                    src={project.miroEmbedUrl}
-                    className="w-full h-full"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    title={`${project.title} — Miro board`}
-                  />
+                  <ExternalEmbed src={project.miroEmbedUrl} className="w-full h-full" title={`${project.title} — Miro board`} posterUrl={project.imageUrl} />
                 </div>
               ) : null}
             </motion.div>
@@ -477,13 +458,7 @@ function ProjectCard({
                       className="overflow-hidden rounded-2xl aspect-[16/10]"
                       style={{ border: "1px solid var(--line)" }}
                     >
-                      <iframe
-                        src={project.miroEmbedUrl}
-                        className="w-full h-full"
-                        style={{ border: 0 }}
-                        allowFullScreen
-                        title={`${project.title} — Miro board`}
-                      />
+                      <ExternalEmbed src={project.miroEmbedUrl} className="w-full h-full" title={`${project.title} — Miro board`} posterUrl={project.imageUrl} />
                     </div>
                     <div
                       className="absolute -bottom-3 -right-3 w-full h-full rounded-2xl pointer-events-none -z-10 hidden sm:block"

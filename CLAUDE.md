@@ -38,7 +38,8 @@ Preferred communication style: Simple, everyday language.
 - `client/src/components/testimonials-section.tsx` — quote cards
 - `client/src/components/contact-section.tsx` — email + LinkedIn CTAs
 - `client/src/index.css` — light + dark CSS variable themes, utility classes
-- `client/index.html` — Google Fonts, pre-paint theme init, Vapi widget
+- `client/index.html` — Google Fonts, pre-paint theme init, Vapi widget (hidden)
+- `client/src/components/external-embed.tsx` — iframe embeds with an artifact-safe fallback
 - `client/public/ai-workflows.pdf` — embedded inline in the AI Workflows section
 - `tailwind.config.ts` — font families, brand color tokens
 
@@ -61,7 +62,18 @@ Consolidated the immersive scroll redesign + revisions into one pass:
 - Mobile nav drawer; fully responsive padding/typography
 - Removed unused legacy components
 
-## Deployment
+## Running and building
 
 - Dev: `npm run dev` (Express + Vite on port 5000)
-- Build: Vite → `dist/public`; ESBuild → server bundle
+- Build: `npm run build` (Vite → `dist/public`; ESBuild → server bundle in `dist/index.js`), then `npm start`
+- Artifact build: `npm run build:artifact` → `dist/artifact`, a static build with relative paths for publishing as a Claude artifact
+- `dist/public` is fully static, so it can also go straight to Netlify, Vercel or any static host
+
+## Moved out of Replit (Dec 2026)
+
+- `replit.md` renamed to this file
+- Vite `base` is `./` so the build works from any path; Replit vite plugins only load when `REPL_ID` is set
+- Replit dev banner script removed from `client/index.html`
+- Router also serves Home at `/index.html` (and as the fallback in the artifact build)
+- `client/src/components/external-embed.tsx` wraps the YouTube, Loom and Miro iframes. With `VITE_ARTIFACT=true` it renders a link card instead, because artifact sandboxes block third-party iframes
+- The Vapi widget in `client/index.html` is present but hidden (`display: none`)

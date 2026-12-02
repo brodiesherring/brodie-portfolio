@@ -11,7 +11,14 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route component={NotFound} />
+      {/* Single-page site: also serve Home at /index.html or under a sub-path
+          (e.g. when hosted as a Claude artifact or a static file host). */}
+      <Route path="/index.html" component={Home} />
+      {import.meta.env.VITE_ARTIFACT === "true" ? (
+        <Route component={Home} />
+      ) : (
+        <Route component={NotFound} />
+      )}
     </Switch>
   );
 }
