@@ -29,15 +29,6 @@ export default function PhoneThread({ images, caption }: PhoneThreadProps) {
         }}
       >
         {/* Soft warm glow behind the device */}
-        <div
-          aria-hidden
-          className="absolute -inset-8 -z-10 rounded-[3rem] pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(circle at 50% 35%, rgba(201,169,110,0.18), transparent 65%)",
-            filter: "blur(28px)",
-          }}
-        />
 
         {/* Device frame */}
         <div
@@ -102,7 +93,7 @@ export default function PhoneThread({ images, caption }: PhoneThreadProps) {
                     alt={img.alt}
                     className="w-full h-auto block select-none"
                     draggable={false}
-                    loading="lazy"
+                    loading="eager"
                   />
                 ))}
                 {/* Bottom spacer */}
@@ -124,7 +115,7 @@ export default function PhoneThread({ images, caption }: PhoneThreadProps) {
               className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-none"
             >
               <span
-                className="text-[10px] tracking-[0.28em] uppercase"
+                className="text-[13px]"
                 style={{ color: "var(--gold)" }}
               >
                 Scroll the thread
@@ -146,7 +137,7 @@ export default function PhoneThread({ images, caption }: PhoneThreadProps) {
       {caption && (
         <div className="lg:max-w-[180px] text-center lg:text-left mt-2 lg:mt-0">
           <span
-            className="text-[10px] tracking-[0.28em] uppercase block mb-3"
+            className="text-[13px] block mb-3"
             style={{ color: "var(--gold)" }}
           >
             The flow

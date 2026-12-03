@@ -96,7 +96,7 @@ export default function PdfFlipBook({ url, title }: PdfFlipBookProps) {
       <div className="flex items-center gap-1.5 flex-shrink-0">
         <button
           onClick={() => setFullscreen((v) => !v)}
-          className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-all hover:opacity-80"
+          className="hidden sm:inline-flex items-center gap-1.5 min-w-[44px] min-h-[44px] justify-center px-2.5 rounded-full text-[11px] font-medium transition-opacity hover:opacity-80"
           style={{
             border: "1px solid var(--line)",
             color: "var(--text-primary)",
@@ -114,7 +114,7 @@ export default function PdfFlipBook({ url, title }: PdfFlipBookProps) {
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium transition-all hover:opacity-80"
+          className="inline-flex items-center gap-1.5 min-w-[44px] min-h-[44px] justify-center px-2.5 rounded-full text-[11px] font-medium transition-opacity hover:opacity-80"
           style={{
             border: "1px solid var(--line)",
             color: "var(--text-primary)",
@@ -127,7 +127,7 @@ export default function PdfFlipBook({ url, title }: PdfFlipBookProps) {
         <a
           href={url}
           download
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-medium hover:opacity-90"
+          className="inline-flex items-center gap-1.5 min-w-[44px] min-h-[44px] justify-center px-2.5 rounded-full text-[11px] font-medium hover:opacity-90"
           style={{ background: "var(--gold)", color: "var(--cream-soft)" }}
           aria-label="Download PDF"
         >
@@ -145,7 +145,7 @@ export default function PdfFlipBook({ url, title }: PdfFlipBookProps) {
       <button
         onClick={goPrev}
         disabled={page <= 1}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80"
+        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs font-medium transition-opacity disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80"
         style={{
           border: "1px solid var(--line)",
           color: "var(--text-primary)",
@@ -156,17 +156,17 @@ export default function PdfFlipBook({ url, title }: PdfFlipBookProps) {
         <ChevronLeft className="w-3.5 h-3.5" />
         Prev
       </button>
-      <div className="flex items-center gap-2 text-xs text-ink-muted tracking-wider">
+      <div className="flex items-center gap-2 text-xs text-ink-muted">
         <span className="font-display text-ink text-base leading-none">
           {page}
         </span>
         <span>/</span>
-        <span>{numPages || "—"}</span>
+        <span>{numPages || "…"}</span>
       </div>
       <button
         onClick={goNext}
         disabled={!numPages || page >= numPages}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80"
+        className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full text-xs font-medium transition-opacity disabled:opacity-30 disabled:cursor-not-allowed hover:opacity-80"
         style={{
           border: "1px solid var(--line)",
           color: "var(--text-primary)",

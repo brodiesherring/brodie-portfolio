@@ -65,7 +65,7 @@ export default function ExternalEmbed({ src, title, className, allow, posterUrl 
       target="_blank"
       rel="noopener noreferrer"
       className="group relative flex w-full h-full items-center justify-center overflow-hidden"
-      style={{ background: "var(--surface, #111)" }}
+      style={{ background: "var(--color-paper-3)" }}
       aria-label={`${LABELS[provider]}: ${title}`}
     >
       {posterUrl && (
@@ -77,7 +77,7 @@ export default function ExternalEmbed({ src, title, className, allow, posterUrl 
       )}
       <span
         className="relative inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-medium"
-        style={{ background: "var(--gold)", color: "#fff" }}
+        style={{ background: "var(--color-accent)", color: "var(--color-accent-ink)" }}
       >
         {provider === "miro" ? <ExternalLink className="w-4 h-4" /> : <Play className="w-4 h-4" />}
         {LABELS[provider]}

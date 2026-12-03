@@ -20,7 +20,7 @@ import callLogDetails from "@assets/call_log_details_1752510231109.png";
 import weavyImage from "@assets/weavy-Magnific_Upscale-2025-10-24_at_13.39.28_1777735935590.png";
 import targetedElement from "@assets/targeted_element_1752501500846.png";
 
-interface Project {
+export interface Project {
   id: string;
   number: string;
   year: string;
@@ -43,7 +43,7 @@ interface Project {
   pdfTitle?: string;
 }
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     id: "ai-workflows-creatives",
     number: "01",

@@ -1,0 +1,496 @@
+import "@fontsource/hedvig-letters-serif/400.css";
+import "@fontsource/geist/400.css";
+import "@fontsource/geist/500.css";
+import "./hallmark.css";
+
+import { Fragment } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/hooks/use-theme";
+import { projects, type Project } from "@/pages/home";
+import ExternalEmbed from "@/components/external-embed";
+import PdfFlipBook from "@/components/pdf-flipbook";
+import PhoneThread from "@/components/phone-thread";
+import headshot from "@assets/headshot_brodie_1777736431387.png";
+import deckCover from "@assets/ai_workflows_deck_cover.jpg";
+
+const EMAIL = "brodiesherring@gmail.com";
+const LINKEDIN = "https://www.linkedin.com/in/brodiesherring";
+
+const byId = (id: string) => projects.find((p) => p.id === id)!;
+
+/* Hedvig Letters Serif metrics, read from the font file (units per em 1000). */
+const GUIDES = [
+  { name: "Ascender", units: 800 },
+  { name: "Cap height", units: 700 },
+  { name: "x-height", units: 520 },
+  { name: "Baseline", units: 0 },
+  { name: "Descender", units: -247 },
+];
+
+function Nav() {
+  const { theme, toggleTheme } = useTheme();
+  const dark = theme === "dark";
+  return (
+    <header className="nav-wrap">
+      <nav className="nav" aria-label="Main">
+        <a className="nav__mark" href="#top">
+          Brodie Sherring
+        </a>
+        <ul className="nav__links">
+          <li>
+            <a href="#about">About</a>
+          </li>
+          <li>
+            <a href="#work">Work</a>
+          </li>
+        </ul>
+        <button
+          type="button"
+          className="nav__icon"
+          onClick={toggleTheme}
+          aria-label="Toggle theme"
+          aria-pressed={dark}
+        >
+          {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+        </button>
+        <a className="btn btn--quiet btn--sm" href={`mailto:${EMAIL}`}>
+          Email me
+        </a>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero proof" id="top" aria-labelledby="hero-head">
+      <div className="container hero__inner">
+        <h1 id="hero-head" className="hero__head">
+          <span className="measured">
+            One marketer.
+            <span className="guides" aria-hidden="true">
+              {GUIDES.map((g) => (
+                <span
+                  key={g.name}
+                  className="guide"
+                  style={{ ["--u" as string]: g.units }}
+                >
+                  <span className="guide__readout">
+                    {g.name} {g.units}
+                  </span>
+                </span>
+              ))}
+            </span>
+          </span>
+          <span className="hero__second">The output of a whole team.</span>
+        </h1>
+        <div className="hero__foot">
+          <p className="lead">
+            Strategy and creative, plus the systems that run them.
+          </p>
+          <div className="actions">
+            <a className="btn btn--primary" href={`mailto:${EMAIL}`}>
+              Email me
+            </a>
+            <a className="btn btn--quiet" href="#work">
+              See the work
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section className="about" id="about" aria-labelledby="about-head">
+      <div className="container about__grid">
+        <figure className="about__photo crop crop--sheet">
+          <img
+            src={headshot}
+            alt="Brodie Sherring portrait"
+            width={1024}
+            height={1280}
+            fetchPriority="high"
+          />
+        </figure>
+        <div className="about__text">
+          <h2 id="about-head">Hi, I’m Brodie Sherring.</h2>
+          <p className="lead">
+            I design and build business systems, and these last few years I’ve
+            been using AI to make them do things that have typically required
+            full teams and expensive setups. I’ve done it across e-commerce,
+            B2B, B2C and retail.
+          </p>
+          <ul className="set about__list">
+            <li>
+              <h3>Strategy</h3>
+              <p>Most operators either think about strategy or build the systems. I do both.</p>
+            </li>
+            <li>
+              <h3>The build</h3>
+              <p>
+                When there’s a hard, high-stakes problem, I can work out what
+                needs to happen and then build the fix myself.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function WorkIndex() {
+  const tiles: Array<{ p: Project; img?: string; cls: string }> = [
+    { p: byId("ai-workflows-creatives"), img: deckCover, cls: "tile--lead" },
+    { p: byId("ai-voice-agent"), img: byId("ai-voice-agent").imageUrl, cls: "tile--side" },
+    { p: byId("conversational-ai"), img: byId("conversational-ai").imageUrl, cls: "tile--side" },
+    { p: byId("ai-b2b-outreach"), img: byId("ai-b2b-outreach").imageUrl, cls: "tile--half" },
+    { p: byId("pharmacy-customer-journey"), cls: "tile--half tile--type" },
+  ];
+  return (
+    <section className="work" id="work" aria-labelledby="work-head">
+      <div className="container">
+        <h2 id="work-head" className="work__head">
+          Case studies that ship and scale.
+        </h2>
+        <ul className="bento">
+          {tiles.map(({ p, img, cls }) => (
+            <li key={p.id} className={`tile crop ${cls}`}>
+              <a href={`#${p.id}`} className="tile__link">
+                {img ? (
+                  <span className="tile__pic">
+                    <img src={img} alt="" loading="lazy" />
+                  </span>
+                ) : (
+                  <span className="tile__figure" aria-hidden="true">
+                    7 personas
+                  </span>
+                )}
+                <span className="tile__text">
+                  <h3>{p.title}</h3>
+                  <span className="tile__meta">
+                    <time>{p.year}</time>
+                    <span>{p.subtitle}</span>
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+function CaseHead({ p, num }: { p: Project; num: number }) {
+  return (
+    <div className="case__head">
+      <h2 id={`${p.id}-head`}>{p.title}</h2>
+      <dl className="case__facts">
+        <div>
+          <dt>Case</dt>
+          <dd>{num} of {projects.length}</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>
+            <time>{p.year}</time>
+          </dd>
+        </div>
+        <div>
+          <dt>What it is</dt>
+          <dd>{p.subtitle}</dd>
+        </div>
+        <div>
+          <dt>My part</dt>
+          <dd>{p.role.replace(" · ", ", ")}</dd>
+        </div>
+      </dl>
+    </div>
+  );
+}
+
+function Story({ p }: { p: Project }) {
+  return (
+    <>
+      <div className="story">
+        <h3>The challenge</h3>
+        <p>{p.challenge}</p>
+      </div>
+      <div className="story">
+        <h3>The solution</h3>
+        <p>{p.solution}</p>
+      </div>
+      {p.improvements && (
+        <div className="story">
+          <h3>What we shipped</h3>
+          <ul className="shipped">
+            {p.improvements.map((i) => (
+              <li key={i}>{i}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </>
+  );
+}
+
+function Figures({ p }: { p: Project }) {
+  return (
+    <dl className="figures">
+      {p.metrics.map((m) => (
+        <div key={m.label}>
+          <dt>{m.label}</dt>
+          <dd className="num">{m.value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function NextCase({ p }: { p: Project }) {
+  const i = projects.findIndex((x) => x.id === p.id);
+  const next = projects[i + 1];
+  if (!next) return null;
+  return (
+    <a
+      className="next"
+      href={`#${next.id}`}
+      onClick={(e) => {
+        e.preventDefault();
+        document
+          .querySelector(`#${next.id}`)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }}
+    >
+      <span className="next__label">Next case</span>
+      <span className="next__title">{next.title}</span>
+    </a>
+  );
+}
+
+/* 01: Showcase. The deck on a sheet across the width, the story under it. */
+function CaseDeck({ p }: { p: Project }) {
+  return (
+    <section className="case case--deck" id={p.id} aria-labelledby={`${p.id}-head`}>
+      <div className="container">
+        <CaseHead p={p} num={1} />
+        <div className="sheet crop crop--sheet">
+          <PdfFlipBook url={p.pdfEmbedUrl!} title={p.pdfTitle ?? p.title} />
+        </div>
+        <div className="story-row">
+          <Story p={p} />
+        </div>
+        <Figures p={p} />
+        <NextCase p={p} />
+      </div>
+    </section>
+  );
+}
+
+/* 02: Pinned. The demo and its screens hold still while the story scrolls. */
+function CaseVoice({ p }: { p: Project }) {
+  return (
+    <section className="case case--pinned" id={p.id} aria-labelledby={`${p.id}-head`}>
+      <div className="container">
+        <CaseHead p={p} num={2} />
+        <div className="pinned">
+          <div className="pinned__media">
+            <div className="frame crop">
+              <ExternalEmbed
+                src={p.videoEmbedUrl!}
+                className="embed"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                title={`${p.title}, video`}
+                posterUrl={p.imageUrl}
+              />
+            </div>
+            <div className="pinned__shots">
+              {p.additionalImages?.map((img) => (
+                <figure key={img.url} className="shot crop">
+                  <img src={img.url} alt={img.alt} loading="lazy" />
+                </figure>
+              ))}
+            </div>
+          </div>
+          <div className="pinned__panels">
+            <Story p={p} />
+            <Figures p={p} />
+          </div>
+        </div>
+        <NextCase p={p} />
+      </div>
+    </section>
+  );
+}
+
+/* 03: Rows beside the thread itself, on the second paper. */
+function CaseThread({ p }: { p: Project }) {
+  return (
+    <section className="case case--rows band" id={p.id} aria-labelledby={`${p.id}-head`}>
+      <div className="container">
+        <CaseHead p={p} num={3} />
+        <div className="rows-split">
+          <figure className="rows-split__phone">
+            <PhoneThread images={p.phoneThread!} />
+            <figcaption>Form submission, AI qualification, booking confirmed.</figcaption>
+          </figure>
+          <div className="set rows">
+            <Story p={p} />
+            <div className="story">
+              <h3>The results</h3>
+              <Figures p={p} />
+            </div>
+          </div>
+        </div>
+        <NextCase p={p} />
+      </div>
+    </section>
+  );
+}
+
+/* 04: Showcase. The walkthrough, then what it does as rows. */
+function CaseOutreach({ p }: { p: Project }) {
+  return (
+    <section className="case case--walk" id={p.id} aria-labelledby={`${p.id}-head`}>
+      <div className="container">
+        <CaseHead p={p} num={4} />
+        <div className="walk">
+          <div className="frame crop walk__video">
+            <ExternalEmbed
+              src={p.loomEmbedUrl!}
+              className="embed"
+              allow="fullscreen; autoplay; clipboard-write"
+              title={`${p.title}, Loom walkthrough`}
+              posterUrl={p.imageUrl}
+            />
+          </div>
+          <div className="walk__side">
+            <Figures p={p} />
+          </div>
+        </div>
+        <div className="story-row">
+          <Story p={p} />
+        </div>
+        <NextCase p={p} />
+      </div>
+    </section>
+  );
+}
+
+/* 05: the board on the ink band. */
+function CaseBoard({ p }: { p: Project }) {
+  return (
+    <section className="case case--board ink" id={p.id} aria-labelledby={`${p.id}-head`}>
+      <div className="container">
+        <CaseHead p={p} num={5} />
+        <div className="frame crop board">
+          <ExternalEmbed
+            src={p.miroEmbedUrl!}
+            className="embed"
+            title={`${p.title}, Miro board`}
+            posterUrl={p.imageUrl}
+          />
+        </div>
+        <div className="story-row story-row--board">
+          <Story p={p} />
+          <Figures p={p} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  return (
+    <section className="contact" id="contact" aria-labelledby="contact-head">
+      <div className="container contact__grid">
+        <h2 id="contact-head" className="display-s">
+          Let’s build something remarkable.
+        </h2>
+        <div className="contact__side">
+          <p className="lead">
+            Open to new projects. I’m always excited to work on new challenges
+            and help bring innovative ideas to life. Let’s discuss how we can
+            collaborate.
+          </p>
+          <div className="actions">
+            <a className="btn btn--quiet" href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>
+            <a className="btn btn--quiet" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </div>
+          <p className="contact__phone">Phone: 0400 152 193</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="footer proof">
+      <div className="container">
+        <p className="footer__mark" aria-hidden="true">
+          Brodie Sherring
+        </p>
+        <div className="footer__row">
+          <p className="footer__line">
+            AI &amp; automation specialist. Building systems that make small
+            teams move like big ones.
+          </p>
+          <ul className="footer__links">
+            <li>
+              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href={`mailto:${EMAIL}`}>Email</a>
+            </li>
+          </ul>
+        </div>
+        <div className="footer__legal">
+          <p>© {new Date().getFullYear()} Brodie Sherring. Built with care.</p>
+          <p>Open to new projects, May 2026</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function HallmarkHome() {
+  return (
+    <div className="hm">
+      <a className="skip" href="#work">
+        Skip to the work
+      </a>
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <WorkIndex />
+        {(
+          [
+            [CaseDeck, "ai-workflows-creatives"],
+            [CaseVoice, "ai-voice-agent"],
+            [CaseThread, "conversational-ai"],
+            [CaseOutreach, "ai-b2b-outreach"],
+            [CaseBoard, "pharmacy-customer-journey"],
+          ] as const
+        ).map(([C, id]) => (
+          <Fragment key={id}>
+            <C p={byId(id)} />
+          </Fragment>
+        ))}
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
