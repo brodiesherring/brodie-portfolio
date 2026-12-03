@@ -98,7 +98,7 @@ export default function HeroSection() {
               className="w-8 h-px"
               style={{ background: "var(--gold)" }}
             />
-            AI &amp; Automation
+            AI-native marketer
           </motion.span>
 
           <motion.h1
@@ -108,13 +108,10 @@ export default function HeroSection() {
             transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.35 }}
           >
             <span className="block text-[clamp(2.6rem,5.5vw,4.8rem)] font-medium">
-              Building the things
+              One marketer.
             </span>
             <span className="block text-[clamp(2.6rem,5.5vw,4.8rem)] font-light italic text-gradient-gold">
-              you've been meaning
-            </span>
-            <span className="block text-[clamp(2.6rem,5.5vw,4.8rem)] font-medium">
-              to build.
+              The output of a{"\u00a0"}whole team.
             </span>
           </motion.h1>
 
@@ -124,7 +121,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
           >
-            <p>Email platform rollouts, conversational agents, marketing systems rebuilt from scratch. For my business and dozens of others.</p>
+            <p>Strategy and creative, plus the systems that run them. With AI doing the heavy lifting, I cover work that usually needs a full team.</p>
             <p>Hi, I'm <span className="text-ink font-medium">Brodie Sherring</span>. I design and build business systems, and these last few years I've been using AI to make them do things that have typically required full teams and expensive setups, and have delivered outputs that feel a bit like magic. I've done it across e-commerce, B2B, B2C and retail.</p>
             <p>Most operators either think about strategy or build the systems. I do both. So when there's a hard, high-stakes problem, I can work out what needs to happen and then build the fix myself.</p>
           </motion.div>
