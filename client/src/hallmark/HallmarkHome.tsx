@@ -143,12 +143,12 @@ function About() {
 }
 
 function WorkIndex() {
-  const tiles: Array<{ p: Project; img?: string; cls: string }> = [
+  const tiles: Array<{ p: Project; img?: string; figure?: string; cls: string }> = [
     { p: byId("ai-workflows-creatives"), img: deckCover, cls: "tile--lead" },
     { p: byId("ai-voice-agent"), img: byId("ai-voice-agent").imageUrl, cls: "tile--side" },
     { p: byId("conversational-ai"), img: byId("conversational-ai").imageUrl, cls: "tile--side" },
-    { p: byId("ai-b2b-outreach"), img: byId("ai-b2b-outreach").imageUrl, cls: "tile--half" },
-    { p: byId("pharmacy-customer-journey"), cls: "tile--half tile--type" },
+    { p: byId("ai-b2b-outreach"), figure: "60% more replies", cls: "tile--half tile--type" },
+    { p: byId("pharmacy-customer-journey"), figure: "7 personas", cls: "tile--half tile--type" },
   ];
   return (
     <section className="work" id="work" aria-labelledby="work-head">
@@ -157,7 +157,7 @@ function WorkIndex() {
           Case studies that ship and scale.
         </h2>
         <ul className="bento">
-          {tiles.map(({ p, img, cls }) => (
+          {tiles.map(({ p, img, figure, cls }) => (
             <li key={p.id} className={`tile crop ${cls}`}>
               <a href={`#${p.id}`} className="tile__link">
                 {img ? (
@@ -166,7 +166,7 @@ function WorkIndex() {
                   </span>
                 ) : (
                   <span className="tile__figure" aria-hidden="true">
-                    7 personas
+                    {figure}
                   </span>
                 )}
                 <span className="tile__text">
@@ -365,7 +365,6 @@ function CaseOutreach({ p }: { p: Project }) {
               className="embed"
               allow="fullscreen; autoplay; clipboard-write"
               title={`${p.title}, Loom walkthrough`}
-              posterUrl={p.imageUrl}
             />
           </div>
           <div className="walk__side">
