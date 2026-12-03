@@ -16,7 +16,9 @@ import deckCover from "@assets/ai_workflows_deck_cover.jpg";
 const EMAIL = "brodiesherring@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/brodiesherring";
 
-const byId = (id: string) => projects.find((p) => p.id === id)!;
+/* The Miro journey map case is held back from this version. */
+const cases = projects.filter((p) => p.id !== "pharmacy-customer-journey");
+const byId = (id: string) => cases.find((p) => p.id === id)!;
 
 /* Hedvig Letters Serif metrics, read from the font file (units per em 1000). */
 const GUIDES = [
@@ -147,8 +149,7 @@ function WorkIndex() {
     { p: byId("ai-workflows-creatives"), img: deckCover, cls: "tile--lead" },
     { p: byId("ai-voice-agent"), img: byId("ai-voice-agent").imageUrl, cls: "tile--side" },
     { p: byId("conversational-ai"), img: byId("conversational-ai").imageUrl, cls: "tile--side" },
-    { p: byId("ai-b2b-outreach"), figure: "60% more replies", cls: "tile--half tile--type" },
-    { p: byId("pharmacy-customer-journey"), figure: "7 personas", cls: "tile--half tile--type" },
+    { p: byId("ai-b2b-outreach"), figure: "60% more replies", cls: "tile--wide tile--type" },
   ];
   return (
     <section className="work" id="work" aria-labelledby="work-head">
@@ -192,7 +193,7 @@ function CaseHead({ p, num }: { p: Project; num: number }) {
       <dl className="case__facts">
         <div>
           <dt>Case</dt>
-          <dd>{num} of {projects.length}</dd>
+          <dd>{num} of {cases.length}</dd>
         </div>
         <div>
           <dt>Year</dt>
@@ -252,8 +253,8 @@ function Figures({ p }: { p: Project }) {
 }
 
 function NextCase({ p }: { p: Project }) {
-  const i = projects.findIndex((x) => x.id === p.id);
-  const next = projects[i + 1];
+  const i = cases.findIndex((x) => x.id === p.id);
+  const next = cases[i + 1];
   if (!next) return null;
   return (
     <a
@@ -480,7 +481,6 @@ export default function HallmarkHome() {
             [CaseVoice, "ai-voice-agent"],
             [CaseThread, "conversational-ai"],
             [CaseOutreach, "ai-b2b-outreach"],
-            [CaseBoard, "pharmacy-customer-journey"],
           ] as const
         ).map(([C, id]) => (
           <Fragment key={id}>
