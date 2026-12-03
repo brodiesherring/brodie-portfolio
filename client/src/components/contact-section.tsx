@@ -41,15 +41,15 @@ export default function ContactSection() {
           </div>
 
           <h2 className="font-display text-[clamp(2.8rem,6.5vw,5.5rem)] leading-[0.95] tracking-tight text-ink mb-8">
-            <span className="block font-medium">Let's build something</span>
+            <span className="block font-medium">Tell me what's</span>
             <span className="block font-light italic text-gradient-gold">
-              remarkable.
+              slowing your team down.
             </span>
           </h2>
 
           <p className="text-base sm:text-lg text-ink-soft mb-12 max-w-xl mx-auto leading-relaxed">
-            I'm always excited to work on new challenges and help bring innovative
-            ideas to life. Let's discuss how we can collaborate.
+            Email is the quickest way to reach me. Tell me what you're working on
+            and where it's stuck.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">

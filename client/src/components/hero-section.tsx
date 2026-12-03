@@ -121,9 +121,9 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
           >
-            <p>Strategy and creative, plus the systems that run them. With AI doing the heavy lifting, I cover work that usually needs a full team.</p>
-            <p>Hi, I'm <span className="text-ink font-medium">Brodie Sherring</span>. I design and build business systems, and these last few years I've been using AI to make them do things that have typically required full teams and expensive setups, and have delivered outputs that feel a bit like magic. I've done it across e-commerce, B2B, B2C and retail.</p>
-            <p>Most operators either think about strategy or build the systems. I do both. So when there's a hard, high-stakes problem, I can work out what needs to happen and then build the fix myself.</p>
+            <p>I plan the strategy and make the creative, then build the systems that run it. AI handles the work that would usually need a full team.</p>
+            <p>Hi, I'm <span className="text-ink font-medium">Brodie Sherring</span>. I've built business systems across e-commerce, B2B, B2C and retail, and for the last few years most of them have run on AI.</p>
+            <p>When a problem is hard and the stakes are high, I work out what needs to happen and then build the fix myself.</p>
           </motion.div>
 
 

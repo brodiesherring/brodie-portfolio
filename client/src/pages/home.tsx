@@ -49,17 +49,17 @@ const projects: Project[] = [
     number: "01",
     year: "2025",
     title: "AI Workflows for Creatives",
-    subtitle: "Productised offering for creative agencies",
+    subtitle: "Packaged service for creative agencies",
     role: "Lead build · Strategy + delivery",
     challenge:
-      "Creative agencies face two compounding pressures. Platforms like Meta and TikTok are building direct-to-brand AI tools that bypass agencies entirely, while AI design and copy tools are rapidly replacing routine creative work. The result is shrinking margins and a real risk of being cut out of the value chain.",
+      "Creative agencies are being squeezed from two sides. Meta and TikTok are building AI tools that let brands skip the agency, and AI design and copy tools are taking over routine creative work. Margins are shrinking, and some agencies risk being cut out altogether.",
     solution:
-      "Built a productised offering for creative agencies — pulling the best AI tooling (Midjourney, Runway, Higgsfield, Gemini, Weavy, Flora) into repeatable workflows that let creative teams move faster without sacrificing taste. The full deck below walks through the pitch, the workflows, and the rollout playbook.",
+      "I built a packaged service for agencies that turns Midjourney, Runway, Higgsfield, Gemini, Weavy and Flora into repeatable workflows, so creative teams produce more without lowering their standards. The deck covers the pitch, the workflows and the rollout plan.",
     improvements: [
       "Repeatable AI-assisted creative workflows",
-      "Tool selection across image, video, and copy",
+      "Tool selection for image, video and copy",
       "Pitch and positioning for agency leadership",
-      "Hands-on rollout playbook for creative teams",
+      "Rollout playbook for creative teams",
     ],
     metrics: [
       { value: "6+", label: "Tools integrated" },
@@ -76,12 +76,12 @@ const projects: Project[] = [
     number: "02",
     year: "2024",
     title: "AI Voice Agent",
-    subtitle: "AI Voice Agent Orchestration",
+    subtitle: "Phone bookings for a restaurant",
     role: "Solo build · Voice infra + CRM",
     challenge:
-      "For this client demo, their restaurant was missing calls, bookings were getting lost, and staff when they did answer calls had less time for guests in the restaurant. Messages left for managers and following shifts were also getting lost resulting in an increase in customer complaints.",
+      "I built this demo for a restaurant that kept missing calls. Bookings went astray, staff who did pick up had less time for guests on the floor, and messages left for managers and the next shift got lost, so complaints went up.",
     solution:
-      "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
+      "An AI voice agent now answers the phone, takes bookings and logs every call. Owners can see what customers keep asking for, and staff get back the time they spent on the phone during service.",
     metrics: [
       { value: "80%", label: "Reduction in report creation time" },
       { value: "150%", label: "Increase in data-driven decisions" },
@@ -101,12 +101,12 @@ const projects: Project[] = [
     number: "03",
     year: "2025",
     title: "Conversational AI",
-    subtitle: "Conversational AI Lead Qualification",
+    subtitle: "Lead qualification by text",
     role: "Solo build · Inside the client's CRM",
     challenge:
-      "This buyers agent client was relying on offshore VA's to follow up with new leads manually and qualify them for a call with a sales rep. This often took days to complete and leads would often forget they had even reached out resulting in a low booking conversion rate.",
+      "A buyers agent was paying offshore VAs to follow up new leads by hand and qualify them for a sales call. That often took days, and by then many leads had forgotten they'd enquired, so few of them booked.",
     solution:
-      "I built an AI conversation agent directly in their CRM to instantly reach out to leads after they submitted a form. This ran through a structured qualification call script, handled questions, and locked in bookings, completely autonomously.",
+      "I built an AI agent inside their CRM that messages each lead the moment they submit a form. It works through the qualification script, answers their questions and books the call with nobody stepping in.",
     metrics: [
       { value: "75%", label: "Faster lead qualification" },
       { value: "3×", label: "Increase in booking rate" },
@@ -127,16 +127,16 @@ const projects: Project[] = [
     number: "04",
     year: "2023",
     title: "AI Personalisation in B2B Outreach",
-    subtitle: "Agency Lead Generation",
+    subtitle: "Lead generation for my own agency",
     role: "Founder + builder · Hybrid Revenues",
     challenge:
-      "For my own agency, Hybrid Revenues, manually personalising outreach was slow, inconsistent, and couldn't scale. We needed a way to instantly pull clean industry data, find competitors, and tailor messaging for thousands of prospects.",
+      "At Hybrid Revenues, personalising outreach by hand was slow and patchy, and it couldn't keep up with thousands of prospects. We needed clean industry data, each prospect's competitors and a tailored message, without the manual research.",
     solution:
-      "Built an AI-powered system in Google Sheets that cleans data, identifies competitors, and auto-generates tailored outreach for prospects in seconds.",
+      "I built a Google Sheets system that uses AI to clean the data, find each prospect's competitors and write their email in seconds.",
     improvements: [
-      "Instantly pinpoints each brand's exact niche and top competitors to make emails feel one-to-one",
-      "Generates personalised PS lines that name-drop real competitors, boosting relevance and reply rates",
-      "Cuts hours of manual research down to seconds by running everything through a smart AI + Google Sheets setup",
+      "Finds each brand's niche and main competitors, so every email reads as if it was written for them",
+      "Writes a PS line that names the prospect's real competitors",
+      "Cuts hours of manual research down to seconds",
     ],
     metrics: [
       { value: "45%", label: "Reduction in research time" },
@@ -156,9 +156,9 @@ const projects: Project[] = [
     subtitle: "Marketing Automation",
     role: "Marketing lead · Strategy + delivery",
     challenge:
-      "At Wizard Pharmacy there was no clear lifecycle map, causing uncertainty and missed marketing opportunities across our 7 key customer personas.",
+      "Wizard Pharmacy had no lifecycle map for its seven key customer personas, so nobody was sure what to send to whom, and marketing opportunities slipped past.",
     solution:
-      "I created detailed persona journey maps for each of our 7 personas, bringing in insights from various departments. This enabled us to scale our marketing efforts with a clear roadmap at every stage of the journey.",
+      "I mapped the journey for each of the seven personas, with input from several departments. The maps gave marketing a plan for every stage, so we could run more campaigns without guessing.",
     metrics: [
       { value: "40%", label: "Increase in user engagement" },
       { value: "85%", label: "User satisfaction score" },
@@ -567,10 +567,10 @@ export default function Home() {
                 </span>
               </div>
               <h2 className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-[0.95] tracking-tight text-ink">
-                <span className="font-medium">Case studies that</span>
+                <span className="font-medium">Case studies</span>
                 <br />
                 <span className="font-light italic text-gradient-gold">
-                  ship and scale.
+                  from 2023 to 2025.
                 </span>
               </h2>
             </motion.div>
@@ -606,8 +606,8 @@ export default function Home() {
                 </span>
               </div>
               <p className="text-sm text-ink-muted leading-relaxed max-w-xs">
-                AI &amp; automation specialist. Building systems that make small
-                teams move like big ones.
+                AI-native marketer. I build the systems that let a small team
+                do the work of a big one.
               </p>
             </div>
 
@@ -638,10 +638,10 @@ export default function Home() {
             style={{ borderColor: "var(--line-soft)" }}
           >
             <p className="text-xs tracking-wider uppercase text-ink-muted">
-              © {new Date().getFullYear()} Brodie Sherring · Built with care
+              © {new Date().getFullYear()} Brodie Sherring
             </p>
             <p className="text-xs text-ink-muted">
-              Open to new projects — May 2026
+              Open to new projects
             </p>
           </div>
         </footer>
