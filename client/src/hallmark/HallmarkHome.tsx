@@ -457,7 +457,7 @@ function Footer() {
         </div>
         <div className="footer__legal">
           <p>© {new Date().getFullYear()} Brodie Sherring. Built with care.</p>
-          <p>Open to new projects, May 2026</p>
+          <p>Open to new projects, December 2026</p>
         </div>
       </div>
     </footer>
