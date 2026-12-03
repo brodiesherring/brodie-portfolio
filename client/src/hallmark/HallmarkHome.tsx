@@ -441,8 +441,8 @@ function Footer() {
         </p>
         <div className="footer__row">
           <p className="footer__line">
-            AI &amp; automation specialist. Building systems that make small
-            teams move like big ones.
+            AI-native marketer. I build the systems that let a small team do
+            the work of a big one.
           </p>
           <ul className="footer__links">
             <li>
