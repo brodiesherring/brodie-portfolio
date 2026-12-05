@@ -38,6 +38,7 @@ const pipeline: Project = {
   metrics: [
     { value: "6", label: "Skills in the pipeline" },
     { value: "1,247", label: "Reviews behind the voice profile" },
+    { value: "[X] hrs → [Y] min", label: "Time per campaign cycle (placeholder, to confirm)" },
   ],
   imageUrl: "",
   imageAlt: "",
@@ -422,10 +423,10 @@ function Slot({ id, what, size, ratio }: { id: string; what: string; size: strin
 }
 
 const STATIONS = [
-  { name: "Pre-campaign plan", input: "Campaign path, last year’s results, outside signals", output: "Digital and CRM plan for the pre-campaign meeting" },
-  { name: "Email brief", input: "Creative workbook and a theme for each slot", output: "Word brief ready for creative", branch: "Also: health emails, local area emails" },
-  { name: "Wireframe", input: "The approved brief", output: "Figma layout built from the brand’s email components" },
-  { name: "Subject lines", input: "The design and its offer", output: "Five options, compliance checks and an A/B plan" },
+  { name: "Pre-campaign plan", input: "Campaign path, last year’s results, outside signals", output: "Digital and CRM plan for the pre-campaign meeting", time: "Was [X] hrs, now [Y] min" },
+  { name: "Email brief", input: "Creative workbook and a theme for each slot", output: "Word brief ready for creative", branch: "Also: health emails, local area emails", time: "Was [X] hrs, now [Y] min" },
+  { name: "Wireframe", input: "The approved brief", output: "Figma layout built from the brand’s email components", time: "Was [X] hrs, now [Y] min" },
+  { name: "Subject lines", input: "The design and its offer", output: "Five options, compliance checks and an A/B plan", time: "Was [X] min, now [Y] min" },
 ];
 
 /* 05: the pipeline drawn as a process sheet, then the outputs. */
@@ -447,6 +448,7 @@ function CasePipeline({ p }: { p: Project }) {
                   <dd>{s.output}</dd>
                 </dl>
                 {s.branch && <p className="station__branch">{s.branch}</p>}
+                <p className="station__time">{s.time}</p>
               </li>
             ))}
           </ol>
