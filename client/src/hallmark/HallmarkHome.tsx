@@ -17,7 +17,33 @@ const EMAIL = "brodiesherring@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/brodiesherring";
 
 /* The Miro journey map case is held back from this version. */
-const cases = projects.filter((p) => p.id !== "pharmacy-customer-journey");
+/* Draft case, December 2026: copy for review, images still to come. */
+const pipeline: Project = {
+  id: "campaign-pipeline",
+  number: "05",
+  year: "2026",
+  title: "The Campaign Engine",
+  subtitle: "Claude skills that run fortnightly email production",
+  role: "Solo build · Strategy + delivery",
+  challenge:
+    "Wizard puts a new campaign into market every fortnight, alternating catalogue weeks and promo weeks. Every cycle needs a digital plan, email briefs, wireframes and subject lines, and with a two-person digital team each of those competes for the same hours.",
+  solution:
+    "I turned each step into a Claude skill with its own rules, templates and checks, then chained them so one step’s output becomes the next step’s input. A customer voice profile, built from 1,247 Google reviews, feeds the briefs and subject lines so the copy sounds like real customers.",
+  improvements: [
+    "Email briefs built from the creative workbook with my MASTER Method, delivered as Word documents ready for creative",
+    "Separate brief skills for health emails and store-funded local area emails",
+    "Wireframes laid out in Figma from the brand’s own email components",
+    "Five subject lines per send across five strategies, with spam, truncation and TGA checks and an A/B test plan",
+  ],
+  metrics: [
+    { value: "6", label: "Skills in the pipeline" },
+    { value: "1,247", label: "Reviews behind the voice profile" },
+  ],
+  imageUrl: "",
+  imageAlt: "",
+};
+
+const cases = [...projects.filter((p) => p.id !== "pharmacy-customer-journey"), pipeline];
 const byId = (id: string) => cases.find((p) => p.id === id)!;
 
 /* Hedvig Letters Serif metrics, read from the font file (units per em 1000). */
@@ -149,7 +175,8 @@ function WorkIndex() {
     { p: byId("ai-workflows-creatives"), img: deckCover, cls: "tile--lead" },
     { p: byId("ai-voice-agent"), img: byId("ai-voice-agent").imageUrl, cls: "tile--side" },
     { p: byId("conversational-ai"), img: byId("conversational-ai").imageUrl, cls: "tile--side" },
-    { p: byId("ai-b2b-outreach"), figure: "60% more replies", cls: "tile--wide tile--type" },
+    { p: byId("ai-b2b-outreach"), figure: "60% more replies", cls: "tile--half tile--type" },
+    { p: byId("campaign-pipeline"), figure: "6 skills, one pipeline", cls: "tile--half tile--type" },
   ];
   return (
     <section className="work" id="work" aria-labelledby="work-head">
@@ -381,6 +408,68 @@ function CaseOutreach({ p }: { p: Project }) {
   );
 }
 
+/* Placeholder for an image still to be made. Swap for <img> when it exists. */
+function Slot({ id, what, size, ratio }: { id: string; what: string; size: string; ratio: string }) {
+  return (
+    <figure className="slot" style={{ aspectRatio: ratio }} data-slot={id}>
+      <figcaption>
+        <span className="slot__id">Image {id}</span>
+        <span>{what}</span>
+        <span className="slot__size">{size}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+const STATIONS = [
+  { name: "Pre-campaign plan", input: "Campaign path, last year’s results, outside signals", output: "Digital and CRM plan for the pre-campaign meeting" },
+  { name: "Email brief", input: "Creative workbook and a theme for each slot", output: "Word brief ready for creative", branch: "Also: health emails, local area emails" },
+  { name: "Wireframe", input: "The approved brief", output: "Figma layout built from the brand’s email components" },
+  { name: "Subject lines", input: "The design and its offer", output: "Five options, compliance checks and an A/B plan" },
+];
+
+/* 05: the pipeline drawn as a process sheet, then the outputs. */
+function CasePipeline({ p }: { p: Project }) {
+  return (
+    <section className="case case--pipeline band" id={p.id} aria-labelledby={`${p.id}-head`}>
+      <div className="container">
+        <CaseHead p={p} num={5} />
+        <div className="sheet crop crop--sheet process">
+          <ol className="process__line">
+            {STATIONS.map((s, i) => (
+              <li key={s.name} className="station">
+                <span className="station__step">Step {i + 1}</span>
+                <h3>{s.name}</h3>
+                <dl>
+                  <dt>In</dt>
+                  <dd>{s.input}</dd>
+                  <dt>Out</dt>
+                  <dd>{s.output}</dd>
+                </dl>
+                {s.branch && <p className="station__branch">{s.branch}</p>}
+              </li>
+            ))}
+          </ol>
+          <div className="process__voice">
+            <h3>Customer voice profile</h3>
+            <p>1,247 Google reviews, distilled into how customers talk. Loaded into the brief and subject line steps.</p>
+          </div>
+        </div>
+        <div className="outputs">
+          <Slot id="A" what="Wireframe made by the skill, placeholder products and copy" size="1600 × 1000, desktop email in Figma" ratio="8 / 5" />
+          <Slot id="B" what="First page of a brief made by the skill, with Wizard details removed" size="1240 × 1754, A4 portrait" ratio="1240 / 1754" />
+          <Slot id="C" what="Subject line skill output: five options with checks" size="1600 × 1000, screenshot" ratio="8 / 5" />
+          <Slot id="D" what="Structure of the voice profile file, sample wording only" size="1600 × 1000, printed sheet" ratio="8 / 5" />
+        </div>
+        <div className="story-row">
+          <Story p={p} />
+        </div>
+        <Figures p={p} />
+      </div>
+    </section>
+  );
+}
+
 /* 05: the board on the ink band. */
 function CaseBoard({ p }: { p: Project }) {
   return (
@@ -481,6 +570,7 @@ export default function HallmarkHome() {
             [CaseVoice, "ai-voice-agent"],
             [CaseThread, "conversational-ai"],
             [CaseOutreach, "ai-b2b-outreach"],
+            [CasePipeline, "campaign-pipeline"],
           ] as const
         ).map(([C, id]) => (
           <Fragment key={id}>
