@@ -12,6 +12,13 @@ import PdfFlipBook from "@/components/pdf-flipbook";
 import PhoneThread from "@/components/phone-thread";
 import headshot from "@assets/headshot_brodie_1777736431387.png";
 import deckCover from "@assets/ai_workflows_deck_cover.jpg";
+import engineFilm from "@assets/engine_film.mp4";
+import enginePoster from "@assets/engine_film_poster.jpg";
+import engineWire from "@assets/engine_wireframe.jpg";
+import engineBrief from "@assets/engine_brief.jpg";
+import engineBriefFull from "@assets/engine_brief_full.jpg";
+import engineSubjects from "@assets/engine_subjects.jpg";
+import engineVoice from "@assets/engine_voice.jpg";
 
 const EMAIL = "brodiesherring@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/brodiesherring";
@@ -409,15 +416,15 @@ function CaseOutreach({ p }: { p: Project }) {
   );
 }
 
-/* Placeholder for an image still to be made. Swap for <img> when it exists. */
-function Slot({ id, what, size, ratio }: { id: string; what: string; size: string; ratio: string }) {
+/* One output from the pipeline, with a caption. */
+function Output({ src, alt, caption, href, scroll }: { src: string; alt: string; caption: string; href?: string; scroll?: boolean }) {
+  const img = <img src={src} alt={alt} loading="lazy" />;
   return (
-    <figure className="slot" style={{ aspectRatio: ratio }} data-slot={id}>
-      <figcaption>
-        <span className="slot__id">Image {id}</span>
-        <span>{what}</span>
-        <span className="slot__size">{size}</span>
-      </figcaption>
+    <figure className="output">
+      <div className={scroll ? "output__frame output__frame--scroll" : "output__frame"} tabIndex={scroll ? 0 : undefined} aria-label={scroll ? `${alt}, scrollable` : undefined}>
+        {href ? <a href={href} target="_blank" rel="noopener noreferrer">{img}</a> : img}
+      </div>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
@@ -457,12 +464,17 @@ function CasePipeline({ p }: { p: Project }) {
             <p>1,247 Google reviews, distilled into how customers talk. Loaded into the brief and subject line steps.</p>
           </div>
         </div>
+        <figure className="film">
+          <video src={engineFilm} poster={enginePoster} controls muted playsInline preload="none" />
+          <figcaption>One campaign through all four steps. The times are placeholders until the real numbers are in.</figcaption>
+        </figure>
         <div className="outputs">
-          <Slot id="A" what="Wireframe made by the skill, placeholder products and copy" size="1600 × 1000, desktop email in Figma" ratio="8 / 5" />
-          <Slot id="B" what="First page of a brief made by the skill, with Wizard details removed" size="1240 × 1754, A4 portrait" ratio="1240 / 1754" />
-          <Slot id="C" what="Subject line skill output: five options with checks" size="1600 × 1000, screenshot" ratio="8 / 5" />
-          <Slot id="D" what="Structure of the voice profile file, sample wording only" size="1600 × 1000, printed sheet" ratio="8 / 5" />
+          <Output src={engineSubjects} alt="Subject line sheet with five options, checks and an A/B test plan" caption="Subject lines: five strategies, every line checked, plus the test plan" />
+          <Output src={engineWire} alt="Full email wireframe for a summer skincare catalogue send" caption="Wireframe: built in Figma from the brand’s email components. Scroll it." scroll />
+          <Output src={engineBrief} href={engineBriefFull} alt="First page of an email brief" caption="Brief: campaign header and copy blocks, products pulled from the workbook" />
+          <Output src={engineVoice} alt="Customer voice profile sheet" caption="Voice profile: sample wording, the real file stays private" />
         </div>
+        <p className="outputs__note">Demo campaign. Brands, products, prices and dates are made up.</p>
         <div className="story-row">
           <Story p={p} />
         </div>
