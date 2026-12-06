@@ -19,6 +19,9 @@ import engineBrief from "@assets/engine_brief.jpg";
 import engineBriefFull from "@assets/engine_brief_full.jpg";
 import engineSubjects from "@assets/engine_subjects.jpg";
 import engineVoice from "@assets/engine_voice.jpg";
+import deckCalendar from "@assets/engine_slide_calendar.jpg";
+import deckLearned from "@assets/engine_slide_learned.jpg";
+import deckChanging from "@assets/engine_slide_changing.jpg";
 
 const EMAIL = "brodiesherring@gmail.com";
 const LINKEDIN = "https://www.linkedin.com/in/brodiesherring";
@@ -37,6 +40,7 @@ const pipeline: Project = {
   solution:
     "I turned each step into a Claude skill with its own rules, templates and checks, then chained them so one step’s output becomes the next step’s input. A customer voice profile, built from 1,247 Google reviews, feeds the briefs and subject lines so the copy sounds like real customers.",
   improvements: [
+    "A pre-campaign digital plan built from last year’s email, Meta, organic and website results, ending in a campaign calendar",
     "Email briefs built from the creative workbook with my MASTER Method, delivered as Word documents ready for creative",
     "Separate brief skills for health emails and store-funded local area emails",
     "Wireframes laid out in Figma from the brand’s own email components",
@@ -45,7 +49,7 @@ const pipeline: Project = {
   metrics: [
     { value: "6", label: "Skills in the pipeline" },
     { value: "1,247", label: "Reviews behind the voice profile" },
-    { value: "[X] hrs → [Y] min", label: "Time per campaign cycle (placeholder, to confirm)" },
+    { value: "7 hrs → 2 hrs", label: "Time per campaign cycle" },
   ],
   imageUrl: "",
   imageAlt: "",
@@ -430,10 +434,10 @@ function Output({ src, alt, caption, href, scroll }: { src: string; alt: string;
 }
 
 const STATIONS = [
-  { name: "Pre-campaign plan", input: "Campaign path, last year’s results, outside signals", output: "Digital and CRM plan for the pre-campaign meeting", time: "Was [X] hrs, now [Y] min" },
-  { name: "Email brief", input: "Creative workbook and a theme for each slot", output: "Word brief ready for creative", branch: "Also: health emails, local area emails", time: "Was [X] hrs, now [Y] min" },
-  { name: "Wireframe", input: "The approved brief", output: "Figma layout built from the brand’s email components", time: "Was [X] hrs, now [Y] min" },
-  { name: "Subject lines", input: "The design and its offer", output: "Five options, compliance checks and an A/B plan", time: "Was [X] min, now [Y] min" },
+  { name: "Pre-campaign plan", input: "Campaign path, last year’s results, outside signals", output: "Digital and CRM plan for the pre-campaign meeting" },
+  { name: "Email brief", input: "Creative workbook and a theme for each slot", output: "Word brief ready for creative", branch: "Also: health emails, local area emails" },
+  { name: "Wireframe", input: "The approved brief", output: "Figma layout built from the brand’s email components" },
+  { name: "Subject lines", input: "The design and its offer", output: "Five options, compliance checks and an A/B plan" },
 ];
 
 /* 05: the pipeline drawn as a process sheet, then the outputs. */
@@ -455,7 +459,6 @@ function CasePipeline({ p }: { p: Project }) {
                   <dd>{s.output}</dd>
                 </dl>
                 {s.branch && <p className="station__branch">{s.branch}</p>}
-                <p className="station__time">{s.time}</p>
               </li>
             ))}
           </ol>
@@ -466,11 +469,17 @@ function CasePipeline({ p }: { p: Project }) {
         </div>
         <figure className="film">
           <video src={engineFilm} poster={enginePoster} controls muted playsInline preload="none" />
-          <figcaption>One campaign through all four steps. The times are placeholders until the real numbers are in.</figcaption>
+          <figcaption>One campaign through all four steps: 7 hours by hand, 2 hours with the skills.</figcaption>
         </figure>
+        <div className="deck">
+          <h3 className="deck__head">Step 1 output: the plan deck</h3>
+          <Output src={deckCalendar} href={deckCalendar} alt="Campaign calendar slide showing emails, banners, Meta ads, health posts and screen heroes by day" caption="The calendar: every email, banner, ad, post and screen change by day, with public holidays marked" />
+          <Output src={deckLearned} href={deckLearned} alt="Slide listing what worked and what didn’t in last year’s campaign" caption="Last year’s results, read channel by channel" />
+          <Output src={deckChanging} href={deckChanging} alt="Slide listing last year against this year for each channel" caption="What changes this year, each tied to a result" />
+        </div>
         <div className="outputs">
           <Output src={engineSubjects} alt="Subject line sheet with five options, checks and an A/B test plan" caption="Subject lines: five strategies, every line checked, plus the test plan" />
-          <Output src={engineWire} alt="Full email wireframe for a summer skincare catalogue send" caption="Wireframe: built in Figma from the brand’s email components. Scroll it." scroll />
+          <Output src={engineWire} alt="Full email wireframe for a summer skincare catalogue send" caption="Wireframe: built in Figma from an email component library. Scroll it." scroll />
           <Output src={engineBrief} href={engineBriefFull} alt="First page of an email brief" caption="Brief: campaign header and copy blocks, products pulled from the workbook" />
           <Output src={engineVoice} alt="Customer voice profile sheet" caption="Voice profile: sample wording, the real file stays private" />
         </div>

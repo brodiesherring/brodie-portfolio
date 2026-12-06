@@ -261,7 +261,6 @@ html, body { overflow-x: clip; background: var(--color-paper); }
 .station dt { font-weight: 500; color: var(--color-muted); }
 .station dd { margin: 0; color: var(--color-ink-2); }
 .hm .station__branch { font-size: var(--text-sm); color: var(--color-muted); }
-.hm .station__time { margin-top: var(--space-xs); padding-top: var(--space-xs); border-top: var(--rule-hair) dashed var(--color-rule); font-size: var(--text-sm); font-weight: 500; color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .process__voice { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xs) var(--gap-columns); align-items: baseline; margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-accent); }
 .process__voice h3 { grid-column: 1 / span 4; }
 .process__voice p { grid-column: 5 / span 8; }
@@ -278,6 +277,10 @@ html, body { overflow-x: clip; background: var(--color-paper); }
 .output__frame--scroll { height: 42rem; overflow-y: auto; overscroll-behavior: contain; }
 .output__frame--scroll img { width: min(100%, 26rem); margin-inline: auto; }
 .output__frame:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.deck { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); margin-top: var(--space-2xl); align-items: start; }
+.deck__head { grid-column: 1 / -1; font-family: var(--font-display); font-weight: 400; font-size: var(--text-xl); }
+.deck > .output:nth-of-type(1) { grid-column: 1 / span 8; grid-row: span 2; }
+.deck > .output:nth-of-type(2), .deck > .output:nth-of-type(3) { grid-column: 9 / span 4; }
 .outputs__note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-muted); }
 @media (max-width: 60rem) {
   .process__line { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
@@ -285,5 +288,6 @@ html, body { overflow-x: clip; background: var(--color-paper); }
   .process__voice h3, .process__voice p { grid-column: 1 / -1; }
   .outputs > :nth-child(n) { grid-column: 1 / -1; grid-row: auto; }
   .output__frame--scroll { height: 32rem; }
+  .deck > .output:nth-of-type(n) { grid-column: 1 / -1; grid-row: auto; }
 }
 @media (max-width: 40rem) { .process__line { grid-template-columns: minmax(0, 1fr); } .process { padding: var(--space-md); } }
