@@ -157,21 +157,45 @@ function About() {
         <div className="about__text">
           <h2 id="about-head">Hi, I’m Brodie Sherring.</h2>
           <p className="lead">
-            I design and build business systems, and these last few years I’ve
-            been using AI to make them do things that have typically required
-            full teams and expensive setups. I’ve done it across e-commerce,
-            B2B, B2C and retail.
+            I lead loyalty and digital for a 34-store pharmacy group, reporting
+            to the CEO and sitting in the leadership team. In the same week I’m
+            setting direction with the executive team, I’m usually building the
+            journey, the report or the AI skill that carries it out.
+          </p>
+          <p>
+            My background takes in hospitality, loyalty, customer experience and
+            creative work as well as marketing and AI. That mix means I look at a
+            problem from the customer’s side, the store’s side and the systems
+            side before I decide what to build.
           </p>
           <ul className="set about__list">
             <li>
-              <h3>Strategy</h3>
-              <p>Most operators either think about strategy or build the systems. I do both.</p>
+              <h3>Leading</h3>
+              <p>
+                I run the digital and loyalty team and present to rooms of 60 or
+                more, from our franchisee conference to Salesforce customer events.
+              </p>
             </li>
             <li>
-              <h3>The build</h3>
+              <h3>Big problems</h3>
               <p>
-                When there’s a hard, high-stakes problem, I can work out what
-                needs to happen and then build the fix myself.
+                Give me something large, messy and high stakes. I’ll work out
+                what has to happen, get the right people behind it and see it
+                through.
+              </p>
+            </li>
+            <li>
+              <h3>In the weeds</h3>
+              <p>
+                I still build the work myself: SFMC journeys, Figma wireframes,
+                Claude skills and dashboards. Doing the work keeps my plans honest.
+              </p>
+            </li>
+            <li>
+              <h3>Lifting others</h3>
+              <p>
+                I run a monthly AI roundtable and coach colleagues one to one, so
+                what I build stays in the business after I hand it over.
               </p>
             </li>
           </ul>
