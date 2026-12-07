@@ -532,13 +532,12 @@ function Contact() {
     <section className="contact" id="contact" aria-labelledby="contact-head">
       <div className="container contact__grid">
         <h2 id="contact-head" className="display-s">
-          Let’s build something remarkable.
+          Let’s connect.
         </h2>
         <div className="contact__side">
           <p className="lead">
-            Open to new projects. I’m always excited to work on new challenges
-            and help bring innovative ideas to life. Let’s discuss how we can
-            collaborate.
+            Open to new roles and projects. Email me or send a message on
+            LinkedIn.
           </p>
           <div className="actions">
             <a className="btn btn--quiet" href={`mailto:${EMAIL}`}>
