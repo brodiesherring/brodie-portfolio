@@ -168,10 +168,6 @@ function About() {
             problem from the customer’s side, the store’s side and the systems
             side before I decide what to build.
           </p>
-          <p>
-            I run the digital and loyalty team, and I host a monthly AI
-            roundtable so the rest of the business can use what I build.
-          </p>
         </div>
       </div>
     </section>
