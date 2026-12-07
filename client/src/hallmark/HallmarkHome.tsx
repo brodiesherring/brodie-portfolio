@@ -168,37 +168,10 @@ function About() {
             problem from the customer’s side, the store’s side and the systems
             side before I decide what to build.
           </p>
-          <ul className="set about__list">
-            <li>
-              <h3>Leading</h3>
-              <p>
-                I run the digital and loyalty team and present to rooms of 60 or
-                more, from our franchisee conference to Salesforce customer events.
-              </p>
-            </li>
-            <li>
-              <h3>Big problems</h3>
-              <p>
-                Give me something large, messy and high stakes. I’ll work out
-                what has to happen, get the right people behind it and see it
-                through.
-              </p>
-            </li>
-            <li>
-              <h3>In the weeds</h3>
-              <p>
-                I still build the work myself: SFMC journeys, Figma wireframes,
-                Claude skills and dashboards. Doing the work keeps my plans honest.
-              </p>
-            </li>
-            <li>
-              <h3>Lifting others</h3>
-              <p>
-                I run a monthly AI roundtable and coach colleagues one to one, so
-                what I build stays in the business after I hand it over.
-              </p>
-            </li>
-          </ul>
+          <p>
+            I run the digital and loyalty team, and I host a monthly AI
+            roundtable so the rest of the business can use what I build.
+          </p>
         </div>
       </div>
     </section>
