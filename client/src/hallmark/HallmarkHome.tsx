@@ -157,16 +157,14 @@ function About() {
         <div className="about__text">
           <h2 id="about-head">Hi, I’m Brodie Sherring.</h2>
           <p className="lead">
-            I lead loyalty and digital for a 34-store pharmacy group, reporting
-            to the CEO and sitting in the leadership team. In the same week I’m
-            setting direction with the executive team, I’m usually building the
-            journey, the report or the AI skill that carries it out.
+            I’ve worked across hospitality, marketing, loyalty, customer
+            experience and creative. For the last few years AI has been at the
+            centre of how I work, and I use it to plan and build work that would
+            usually take a bigger team.
           </p>
           <p>
-            My background takes in hospitality, loyalty, customer experience and
-            creative work as well as marketing and AI. That mix means I look at a
-            problem from the customer’s side, the store’s side and the systems
-            side before I decide what to build.
+            I currently lead loyalty and digital for a pharmacy franchise group,
+            reporting to the CEO.
           </p>
         </div>
       </div>
