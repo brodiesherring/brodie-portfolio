@@ -82,11 +82,7 @@ export const projects: Project[] = [
       "For this client demo, their restaurant was missing calls, bookings were getting lost, and staff when they did answer calls had less time for guests in the restaurant. Messages left for managers and following shifts were also getting lost resulting in an increase in customer complaints.",
     solution:
       "Built an AI voice agent that answers calls, handles bookings, and logs every conversation, giving owners clear insights into customer trends and freeing up staff hours during service.",
-    metrics: [
-      { value: "80%", label: "Reduction in report creation time" },
-      { value: "150%", label: "Increase in data-driven decisions" },
-      { value: "92%", label: "User adoption rate" },
-    ],
+    metrics: [],
     imageUrl: callLogDetails,
     imageAlt: "Call log details — voice waveform and booking analysis",
     videoEmbedUrl:

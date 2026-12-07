@@ -265,6 +265,7 @@ function Story({ p }: { p: Project }) {
 }
 
 function Figures({ p }: { p: Project }) {
+  if (!p.metrics.length) return null;
   return (
     <dl className="figures">
       {p.metrics.map((m) => (
