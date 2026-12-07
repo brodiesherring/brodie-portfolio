@@ -60,6 +60,7 @@ export const projects: Project[] = [
       "Tool selection across image, video, and copy",
       "Pitch and positioning for agency leadership",
       "Hands-on rollout playbook for creative teams",
+      "Model-agnostic by design, so each step can switch to a stronger model as one pulls ahead and the work improves as the models do",
     ],
     metrics: [
       { value: "6+", label: "Tools integrated" },

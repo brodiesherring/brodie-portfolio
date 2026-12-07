@@ -243,7 +243,7 @@ function Story({ p }: { p: Project }) {
       </div>
       {p.improvements && (
         <div className="story">
-          <h3>What we shipped</h3>
+          <h3>What I shipped</h3>
           <ul className="shipped">
             {p.improvements.map((i) => (
               <li key={i}>{i}</li>
