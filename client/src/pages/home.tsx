@@ -97,8 +97,8 @@ export const projects: Project[] = [
     id: "conversational-ai",
     number: "03",
     year: "2025",
-    title: "Conversational AI",
-    subtitle: "Conversational AI Lead Qualification",
+    title: "SMS Lead Booking Agent",
+    subtitle: "Qualifies new leads by text and books the sales call",
     role: "Solo build · Inside the client's CRM",
     challenge:
       "This buyers agent client was relying on offshore VA's to follow up with new leads manually and qualify them for a call with a sales rep. This often took days to complete and leads would often forget they had even reached out resulting in a low booking conversion rate.",
@@ -110,7 +110,7 @@ export const projects: Project[] = [
       { value: "24/7", label: "Instant response time" },
     ],
     imageUrl: conversationalAI1,
-    imageAlt: "Conversational AI chat interface — lead qualification",
+    imageAlt: "SMS thread between the AI agent and a new lead",
     phoneThread: [
       {
         url: conversationalAIThread,
