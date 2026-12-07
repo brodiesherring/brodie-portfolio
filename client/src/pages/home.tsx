@@ -54,7 +54,7 @@ export const projects: Project[] = [
     challenge:
       "Creative agencies face two compounding pressures. Platforms like Meta and TikTok are building direct-to-brand AI tools that bypass agencies entirely, while AI design and copy tools are rapidly replacing routine creative work. The result is shrinking margins and a real risk of being cut out of the value chain.",
     solution:
-      "Built a productised offering for creative agencies — pulling the best AI tooling (Midjourney, Runway, Higgsfield, Gemini, Weavy, Flora) into repeatable workflows that let creative teams move faster without sacrificing taste. The full deck below walks through the pitch, the workflows, and the rollout playbook.",
+      "Built a productised offering for creative agencies. It pulls AI tools (Midjourney, Runway, Higgsfield, Gemini, Weavy, Flora) into repeatable workflows that let creative teams move faster while keeping their standards.",
     improvements: [
       "Repeatable AI-assisted creative workflows",
       "Tool selection across image, video, and copy",
