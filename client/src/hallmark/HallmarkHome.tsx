@@ -162,7 +162,7 @@ function About() {
             centre of how I work, and I use it to plan and build work that would
             usually take a bigger team.
           </p>
-          <p>
+          <p className="lead">
             I currently lead loyalty and digital for a pharmacy franchise group,
             reporting to the CEO.
           </p>
