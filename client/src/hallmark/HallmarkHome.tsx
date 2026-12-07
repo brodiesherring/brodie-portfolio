@@ -11,7 +11,6 @@ import ExternalEmbed from "@/components/external-embed";
 import PdfFlipBook from "@/components/pdf-flipbook";
 import PhoneThread from "@/components/phone-thread";
 import headshot from "@assets/headshot_brodie_1777736431387.png";
-import deckCover from "@assets/ai_workflows_deck_cover.jpg";
 import engineFilm from "@assets/engine_film.mp4";
 import enginePoster from "@assets/engine_film_poster.jpg";
 import engineWire from "@assets/engine_wireframe.jpg";
@@ -183,43 +182,30 @@ function About() {
 }
 
 function WorkIndex() {
-  const tiles: Array<{ p: Project; img?: string; figure?: string; cls: string }> = [
-    { p: byId("ai-workflows-creatives"), img: deckCover, cls: "tile--lead" },
-    { p: byId("ai-voice-agent"), img: byId("ai-voice-agent").imageUrl, cls: "tile--side" },
-    { p: byId("conversational-ai"), img: byId("conversational-ai").imageUrl, cls: "tile--side" },
-    { p: byId("ai-b2b-outreach"), figure: "60% more replies", cls: "tile--half tile--type" },
-    { p: byId("campaign-pipeline"), figure: "6 skills, one pipeline", cls: "tile--half tile--type" },
-  ];
+  const order = ["ai-workflows-creatives", "ai-voice-agent", "conversational-ai", "ai-b2b-outreach", "campaign-pipeline"];
   return (
     <section className="work" id="work" aria-labelledby="work-head">
       <div className="container">
         <h2 id="work-head" className="work__head">
           Case studies that ship and scale.
         </h2>
-        <ul className="bento">
-          {tiles.map(({ p, img, figure, cls }) => (
-            <li key={p.id} className={`tile crop ${cls}`}>
-              <a href={`#${p.id}`} className="tile__link">
-                {img ? (
-                  <span className="tile__pic">
-                    <img src={img} alt="" loading="lazy" />
-                  </span>
-                ) : (
-                  <span className="tile__figure" aria-hidden="true">
-                    {figure}
-                  </span>
-                )}
-                <span className="tile__text">
-                  <h3>{p.title}</h3>
-                  <span className="tile__meta">
-                    <time>{p.year}</time>
-                    <span>{p.subtitle}</span>
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p className="work__lede">Five separate projects, each written up in full below. Pick one to jump to it.</p>
+        <ol className="index">
+          {order.map((id, i) => {
+            const p = byId(id);
+            return (
+              <li key={id}>
+                <a href={`#${id}`} className="index__row">
+                  <span className="index__num">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="index__title">{p.title}</span>
+                  <span className="index__what">{p.subtitle}</span>
+                  <time className="index__year">{p.year}</time>
+                  <span className="index__arrow" aria-hidden="true">↓</span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );
